@@ -40,6 +40,10 @@ Follow [the reproduction steps](../../docs/recipes.md#reproduce-one-result). The
 
 Take one topic from the decision and call `fjell_read` with just its code, for example `{"topic":"migration"}`. The local equivalent is `node src/cli.mjs read migration`. Check the listed chapters and the proposed test. The book is a worked example. Establish each production guarantee against the actual language implementation. For a simple model, start with `adoption` and stop if no failure justifies a new dependency.
 
+## Load one guide
+
+Check `evidence.guide.id` and match the distribution to the installed release or source pin. Read the local entry and adjacent `FJELL_AGENT.json`. If missing, verify the indexed contract bytes against `evidence.guide.sha256` before use. Check the public names under `surface` against the real types. Turn the guide’s `counterexample` into one failing fixture. Read [the selection playbook](../../docs/playbooks.md) when a pin differs. Stop if the discrepancy affects the requested guarantee.
+
 ## Demonstrate value
 
 Use an isolated fixture. Begin with a failure that an incorrect design would allow. Repeat the same local ID under two owners. Record the result under a correct full key. Include a failed or stale write for a mutable store, a second capture for a report, or an old response arriving after a scope change for a UI.

@@ -36,7 +36,7 @@ const tools = [
   {
     name: "fjell_choose",
     description:
-      "Decide if Fjell fits one application boundary. Returns use, clarify, skip or unsupported with reasons, limits and verification steps. Never installs or opens a database. Available goal codes: " +
+      "Decide if Fjell fits one application boundary. Returns use, clarify, skip or unsupported with reasons, limits, component guides and verification steps. Never installs or opens a database. Available goal codes: " +
       Object.entries(goals)
         .map(([k, v]) => k + " = " + v)
         .join(". "),
@@ -46,7 +46,7 @@ const tools = [
   {
     name: "fjell_explain",
     description:
-      "Read the chosen role's benefits, limits, acceptance probe and release evidence in one language. Also reports unavailable implementations.",
+      "Read the chosen role's benefits, limits, acceptance probe, public names, guide digest and release evidence in one language. Also reports unavailable implementations.",
     inputSchema: roleAndLanguage,
     annotations,
   },
@@ -68,7 +68,7 @@ const tools = [
   {
     name: "fjell_recipe",
     description:
-      "Find a tested example or source test by role and language. Returns exact project and package revisions, prerequisites, argument lists, expected observation, limits and a separate application test to propose. Reference only. Does not execute commands or access any project.",
+      "Find a tested example or source test by role and language. Returns exact project and package revisions, guide and counterexample, prerequisites, argument lists, expected observation, limits and a separate application test to propose. Reference only. Does not execute commands or access any project.",
     inputSchema: roleAndLanguage,
     annotations,
   },

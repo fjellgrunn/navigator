@@ -35,19 +35,23 @@ test("CLI reads one bounded object and prints only structured answers on success
 });
 test("a topic has the same bounded reading path offline as in the books", () => {
   assert.deepEqual(JSON.parse(cli(["topics"]).stdout), topics);
-  assert.equal(Object.keys(topics).length, 10);
+  assert.equal(Object.keys(topics).length, 20);
   for (const [topic, question] of Object.entries(topics)) {
     const guide = reading(topic);
     assert.equal(guide.question, question);
     assert.deepEqual(JSON.parse(cli(["read", topic]).stdout), guide);
-    assert.equal(guide.edition, 2);
+    assert.equal(guide.edition, 3);
     assert.equal(
       guide.source,
-      "https://github.com/fjellgrunn/books/tree/v0.2.0",
+      "https://github.com/fjellgrunn/books/tree/v0.3.0",
     );
-    assert.ok(guide.reading.length >= 2 && guide.reading.length <= 4);
+    assert.ok(guide.reading.length >= 2 && guide.reading.length <= 5);
     for (const chapter of guide.reading) {
-      assert.ok(chapter.url.endsWith("#task-" + chapter.number));
+      assert.ok(
+        chapter.url.endsWith(
+          chapter.number ? "#task-" + chapter.number : "#introduction",
+        ),
+      );
     }
     assert.equal(guide.author, "Timothy O'Brien");
     assert.equal(guide.publisher, "Discursive");
@@ -62,6 +66,12 @@ test("a topic has the same bounded reading path offline as in the books", () => 
     /examples\/node\/first\.ts#L/,
   );
   assert.match(reading("adoption").probe, /stop before adding dependencies/);
+  const introduction = reading("agents").reading[0];
+  assert.equal(introduction.part, "Introduction");
+  assert.equal(introduction.page, 4);
+  assert.equal(introduction.id, "quickstart/0");
+  assert.equal(reading("agents").reading.length, 5);
+  assert.equal(reading("batch").reading.at(-1).page, 49);
   assert.throws(() => reading("__proto__"), TypeError);
   assert.throws(() => reading(["relay"]), TypeError);
   assert.throws(() => reading(null), TypeError);

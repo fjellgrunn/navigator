@@ -1,0 +1,65 @@
+{
+  "format": "fjell.agent/1",
+  "id": "navigator",
+  "title": "Navigator",
+  "role": "navigator",
+  "language": "typescript",
+  "distribution": {
+    "name": "@fjell/navigator",
+    "channel": "source",
+    "version": "0.4.0",
+    "entry": "AGENTS.md"
+  },
+  "decision": {
+    "when": "A feature request can span several libraries. Compare a small set of goals against the implementations and release channels actually available.",
+    "skip": "For a single local value already represented safely, keeping the existing code is a valid decision.",
+    "boundary": "A recommendation describes an observed capability. Review the application's topology, requirements and performance independently."
+  },
+  "integration": {
+    "surface": [
+      "plan",
+      "explain",
+      "recipe",
+      "reading"
+    ],
+    "approach": "Start with a goal and policy. Use explain to inspect an option, recipe for a concrete check and reading for a chapter. Never turn unsupported combinations into inferred packages.",
+    "discovery": "Start at the root of the checked-out project. Match its revision to the consuming lockfile or the example's edition."
+  },
+  "exercise": {
+    "task": "Run one selection for a stack that permits source previews. Repeat with a registry-only policy and inspect which goals still have evidence.",
+    "accept": "Supported choices name their implementation and test. An unsatisfied requirement remains visible when the policy is narrowed.",
+    "reject": "Request an unsupported language and store pair. Require a refusal or a gap instead of a fabricated installation command.",
+    "report": "Supply both requests, the selected packages, skipped alternatives and one next test for the highest-risk assumption."
+  },
+  "evidence": {
+    "repository": "https://github.com/fjellgrunn/navigator",
+    "revision": "e656f317a5b2cacbd9a4743195857c8ecbb1d544",
+    "referenceVersion": "0.3.1",
+    "path": "tests/choose.test.mjs",
+    "sha256": "592c78c5552a122e75dcc62971e794601ef699dbf723e67791554068be34ce8c",
+    "url": "https://github.com/fjellgrunn/navigator/blob/e656f317a5b2cacbd9a4743195857c8ecbb1d544/tests/choose.test.mjs",
+    "requirements": "Inspect a plan before recommending any dependencies. A source project may be unsuitable for a registry-only consumer.",
+    "sourceCommands": [
+      "npm ci",
+      "npm test",
+      "node src/cli.mjs explain core typescript"
+    ]
+  },
+  "related": [
+    "doctor",
+    "books",
+    "specification"
+  ],
+  "reading": {
+    "integration": "agent/use.md",
+    "test": "agent/verify.md",
+    "workflow": "agent/SKILL.md",
+    "api": "agent/api.md"
+  },
+  "permissions": {
+    "instructions": "advisory",
+    "externalWrites": false,
+    "productionData": false,
+    "exampleData": "synthetic"
+  }
+}

@@ -4,6 +4,15 @@
 
 The input uses a service `language` of `typescript`, `python` or `rust`. `frontend` is independently `none`, `react`, `vue` or `streamlit`. `policy` is `review-source` or `registry-only`. Request `interface` for a UI alone. A named database without storage goals adds a point read. Other optional fields default to the least prescriptive choice.
 
+## Match the guide to the dependency
+
+1. Read `evidence.package` and the installed version, integrity or Git commit. Find `evidence.guide.entry` relative to the distribution root. For Python, use the distribution’s file list. For a Git checkout start at the repository root. Look beside the entry for `FJELL_AGENT.json`. Older artifacts may omit it.
+2. If the local files are absent, `evidence.guide.contract` points to the matching guide in a pinned [agent-guides](https://github.com/fjellgrunn/agent-guides) revision. Verify the SHA-256 of those bytes against `evidence.guide.sha256` before using it. A mismatch means stop and resolve the discrepancy. The evidence revision in that document identifies a test baseline. Check the installed package independently.
+3. Choose one operation in `surface`. Read `agent/api.md` for its source, `agent/use.md` for the integration and `agent/verify.md` for the test. Translate `counterexample` into an assertion. Preserve the application's permissions and test limits. These instructions confer no authority to install, contact services or write data.
+4. Ask the agent to predict the failure first. Run only approved isolated checks. Compare that prediction with the actual behavior and record any missing prerequisites.
+
+To refresh the links, review a specific agent-guides commit and compare its manifest with the catalog. Run `node scripts/sync-guides.mjs ../agent-guides COMMIT` with Git 2.45+ in a maintainer checkout. The script reads Git blobs by full revision and checks identity, distribution, integrity or source revision and the contract digest before replacing the catalog. Run `npm test` and inspect the diff.
+
 ## Read the store evidence
 
 | Store selector | Demonstrated storage goals in the selector |
@@ -36,7 +45,7 @@ Check exact package versions and registry integrity, or pinned source revisions,
 ## Match a recommendation to a chapter
 
 1. Run `node src/cli.mjs topics` and `node src/cli.mjs read identity`. Use your expected parent chain before you inspect the returned record.
-2. Use `read concurrency` for a stale change, `read relay` to compare three readers of one file and `read frontend` to limit the fields shown on screen. The second edition uses two accounts with the same entry number. The recommended adapter may differ from the one in the chapter.
+2. Use `read concurrency` for a stale change, `read relay` to compare three readers of one file and `read frontend` to limit the fields shown on screen. The third edition uses two accounts with the same entry number. The recommended adapter may differ from the one in the chapter.
 3. Review the linked lines in [the books repository](https://github.com/fjellgrunn/books). In a checked-out edition, `python scripts/lookup.py concurrency --include-text` reads the text and examples without a network request. Compare tests of the actual driver with the chapter’s assumptions.
 4. Report what was observed separately from expected results. If a store cannot supply the required guarantee, return that gap to the planner.
 
