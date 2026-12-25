@@ -20,6 +20,18 @@ const proof = (item) => {
       item.release ===
         "https://www.npmjs.com/package/" + item.package + "/v/" + item.version,
     );
+    if (item.package !== "@fjell/common-config") {
+      for (const dep of item.dependencies)
+        assert.ok(Object.hasOwn(item.runtimePins, dep));
+      for (const [role, version] of Object.entries(item.runtimePins)) {
+        assert.match(version, /^[0-9]+\.[0-9]+\.[0-9]+$/);
+        assert.equal(
+          catalog.roles[role].implementations.typescript.distribution,
+          "npm",
+        );
+        assert.notEqual(item.package, "@fjell/" + role);
+      }
+    }
     assert.match(item.integrity, /^sha512-[A-Za-z0-9+/]{86}==$/);
   } else {
     assert.match(commit, /^[0-9a-f]{40}$/);
@@ -55,7 +67,16 @@ for (const [role, { implementations }] of Object.entries(catalog.roles)) {
     counts[item.distribution]++;
   }
 }
-for (const item of Object.values(catalog.resources)) proof(item);
+for (const item of Object.values(catalog.resources)) {
+  proof(item);
+  assert.ok(!ids.has(item.repository));
+}
+assert.equal(Object.keys(catalog.resources).length, 12);
+for (const repo of ["books", "example-crossing", "example-matchday"]) {
+  const entry = catalog.resources[repo];
+  assert.equal(entry.repository, "https://github.com/fjellgrunn/" + repo);
+  assert.equal(entry.release, entry.repository + "/releases/tag/v0.1.0");
+}
 const load = (file) => JSON.parse(readFileSync(new URL(file, import.meta.url)));
 assert.deepEqual(selectionSchema, load("../request.schema.json"));
 const cases = load("../fixtures/tasks.json");
@@ -77,4 +98,44 @@ console.log(
   "resources",
   cases.length,
   "decision cases",
+);
+
+const { edition, routes: readingRoutes, chapters, source } = catalog.library;
+assert.equal(catalog.version, load("../package.json").version);
+assert.equal(catalog.version, load("../docs/decision.json").version);
+assert.equal(edition, 1);
+assert.equal(source, "https://github.com/fjellgrunn/books/tree/v0.1.0");
+const seen = new Set();
+for (const [id, route] of Object.entries(readingRoutes)) {
+  assert.match(id, /^[a-z]+$/);
+  assert.ok(
+    [route.why, route.question, route.probe].every((x) => x.trim().length > 15),
+  );
+  assert.equal(route.chapters.length, new Set(route.chapters).size);
+  for (const key of route.chapters) {
+    seen.add(key);
+    const chapter = chapters[key];
+    assert.equal(chapter.id, key);
+    const [book, number] = key.split("/");
+    assert.match(book, /^(overview|node|python|rust|quickstart)$/);
+    assert.equal(String(chapter.number), number);
+    assert.equal(
+      chapter.url,
+      catalog.guide + "library/html/" + book + ".html#chapter-" + number,
+    );
+    for (const code of chapter.excerpts) {
+      assert.match(
+        code.url,
+        /^https:\/\/github\.com\/fjellgrunn\/books\/blob\/v0\.1\.0\/examples\/[a-z0-9/.\-_]+#L\d+-L\d+$/i,
+      );
+      assert.match(code.sha256, /^[a-f0-9]{64}$/);
+    }
+  }
+}
+assert.deepEqual(seen, new Set(Object.keys(chapters)));
+console.log(
+  Object.keys(readingRoutes).length,
+  "reading paths",
+  seen.size,
+  "distinct chapters",
 );

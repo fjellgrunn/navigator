@@ -3,7 +3,13 @@ import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
 import { Client } from "@modelcontextprotocol/sdk/client/index.js";
 import { StdioClientTransport } from "@modelcontextprotocol/sdk/client/stdio.js";
-import { plan, explain, selectionSchema } from "../src/index.mjs";
+import {
+  plan,
+  explain,
+  selectionSchema,
+  reading,
+  topics,
+} from "../src/index.mjs";
 const task = { language: "rust", goals: ["guard", "expiry"] };
 function cli(args, input = "") {
   return spawnSync(process.execPath, ["src/cli.mjs", ...args], {
@@ -24,6 +30,41 @@ test("CLI reads one bounded object and prints only structured answers on success
   assert.deepEqual(JSON.parse(cli(["schema"]).stdout), selectionSchema);
   assert.match(cli(["--help"]).stdout, /Navigator/);
 });
+test("a topic has the same bounded reading path offline as in the books", () => {
+  assert.deepEqual(JSON.parse(cli(["topics"]).stdout), topics);
+  assert.equal(Object.keys(topics).length, 10);
+  for (const [topic, question] of Object.entries(topics)) {
+    const guide = reading(topic);
+    assert.equal(guide.question, question);
+    assert.deepEqual(JSON.parse(cli(["read", topic]).stdout), guide);
+    assert.ok(guide.reading.length >= 2);
+    assert.equal(guide.author, "Timothy O'Brien");
+    assert.equal(guide.publisher, "Discursive");
+    assert.ok(guide.probe.length > 50);
+  }
+  assert.deepEqual(
+    reading("relay").reading.map((c) => c.id),
+    [1, 7, 8, 9, 12, 13].map((n) => "quickstart/" + n),
+  );
+  assert.match(
+    reading("relay").reading[1].excerpts[0].url,
+    /examples\/node\/quick.ts#L/,
+  );
+  assert.match(reading("adoption").probe, /stop before adding dependencies/);
+  assert.throws(() => reading("__proto__"), TypeError);
+  assert.throws(() => reading(["relay"]), TypeError);
+  assert.throws(() => reading(null), TypeError);
+});
+test("more than one selection is joined in English, independently of the locale", () => {
+  assert.equal(
+    plan({
+      language: "python",
+      goals: ["children", "guard", "shared"],
+      frontend: "streamlit",
+    }).summary,
+    "Start with Streamlit panels and MongoDB. Test each boundary independently.",
+  );
+});
 test("malformed input or surplus arguments do not echo user data", () => {
   for (const [args, input] of [
     [["plan"], "secret"],
@@ -31,6 +72,10 @@ test("malformed input or surplus arguments do not echo user data", () => {
     [["plan"], Buffer.from([0x80])],
     [["plan", "secret"], JSON.stringify(task)],
     [["explain", "unknown", "rust"], ""],
+    [["topics", "secret"], ""],
+    [["read"], ""],
+    [["read", "toString"], ""],
+    [["read", "relay", "secret"], ""],
   ]) {
     const { status, stderr, stdout } = cli(args, input);
     assert.equal(status, 2);
@@ -50,14 +95,24 @@ test("official MCP client, CLI and library agree over a real stdio connection", 
     const { tools } = await client.listTools();
     assert.deepEqual(
       tools.map((t) => t.name),
-      ["fjell_choose", "fjell_explain"],
+      ["fjell_choose", "fjell_explain", "fjell_read"],
     );
     assert.ok(
       tools.every(
         (t) => t.annotations.readOnlyHint && !t.annotations.openWorldHint,
       ),
     );
+    assert.deepEqual(
+      tools.find((t) => t.name === "fjell_read").inputSchema.properties.topic
+        .enum,
+      Object.keys(topics),
+    );
     for (const [name, args, expected] of [
+      ...Object.keys(topics).map((topic) => [
+        "fjell_read",
+        { topic },
+        reading(topic),
+      ]),
       ["fjell_choose", task, plan(task)],
       [
         "fjell_choose",
@@ -87,6 +142,11 @@ test("official MCP client, CLI and library agree over a real stdio connection", 
         { language: "rust", role: "lib-redis", path: "hidden" },
       ],
       ["fjell_explain", {}],
+      ["fjell_read", {}],
+      ["fjell_read", { topic: "constructor" }],
+      ["fjell_read", { topic: "hidden" }],
+      ["fjell_read", { topic: "api", record: "hidden" }],
+      ["fjell_read", { topic: ["api"] }],
       ["unlisted", { key: "hidden" }],
     ]) {
       const result = await client.callTool({ name, arguments: args });

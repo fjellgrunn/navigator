@@ -172,7 +172,8 @@ function valid(input) {
 export function describe(catalog, role, language) {
   if (!member(catalog.roles, role) || !member(languages, language))
     throw new TypeError("Unknown component or language");
-  const { title, why, limit, probe, implementations } = catalog.roles[role];
+  const { title, why, limit, probe, topic, implementations } =
+    catalog.roles[role];
   if (!Object.hasOwn(implementations, language)) {
     return {
       available: false,
@@ -189,6 +190,7 @@ export function describe(catalog, role, language) {
     why,
     limit,
     probe,
+    topic,
     evidence: implementations[language],
   };
 }
@@ -199,6 +201,72 @@ export function capabilities(language, store) {
   const [role, common] = stores[store];
   const extra = language === "typescript" ? "" : (extraNative[store] ?? "");
   return { role, supports: (common + " " + extra).trim().split(" ") };
+}
+
+// The selection and the reading list are independent. Lead with a costly
+// operation, then offer at most two other questions about this boundary.
+function suggestedTopics(wants, frontend) {
+  const any = (...codes) => codes.some((code) => wants.includes(code));
+  if (any("atomic", "simple")) return ["adoption"];
+  const topics = [
+    any("answers", "transfer") && "migration",
+    any("totals", "history") && "report",
+    any("create") && "create",
+    any("guard", "offline") && "concurrency",
+    any("shared", "envelope") && "relay",
+    any("cache", "expiry") && "cache",
+    any(
+      "projection",
+      "http",
+      "server",
+      "client",
+      "graph",
+      "budget",
+      "logging",
+    ) && "api",
+    (frontend !== "none" || any("interface")) && "frontend",
+    any(
+      "identity",
+      "validation",
+      "operations",
+      "routing",
+      "point",
+      "children",
+      "rules",
+    ) && "identity",
+  ].filter(Boolean);
+  return topics.length ? topics.slice(0, 3) : ["adoption"];
+}
+
+// Project exact first-party pins for one combined npm installation. Return
+// only differences from the reviewed release set, grouped by selected root.
+// This never reads an actual consumer project or assumes a shared deployment.
+function reviewPins(catalog, selected) {
+  const requested = new Map();
+  function include(root, role, version) {
+    if (!requested.has(role)) requested.set(role, new Map());
+    const versions = requested.get(role);
+    if (!versions.has(version)) versions.set(version, new Set());
+    versions.get(version).add(root);
+  }
+  for (const { role, evidence } of selected) {
+    if (evidence.distribution !== "npm") continue;
+    include(role, role, evidence.version);
+    for (const [key, version] of Object.entries(evidence.runtimePins ?? {}))
+      include(role, key, version);
+  }
+  const output = [];
+  for (const role of [...requested.keys()].sort()) {
+    const actual = requested.get(role);
+    const { version: current, package: name } =
+      catalog.roles[role].implementations.typescript;
+    if (actual.size === 1 && actual.has(current)) continue;
+    const versions = [...actual.keys()]
+      .sort()
+      .map((version) => ({ version, via: [...actual.get(version)].sort() }));
+    output.push({ package: name, current, versions });
+  }
+  return output;
 }
 
 export function choose(catalog, input) {
@@ -218,6 +286,7 @@ export function choose(catalog, input) {
     version: catalog.version,
     language,
     goals: wants,
+    topics: suggestedTopics(wants, frontend),
     frontend,
     database,
     policy,
@@ -230,6 +299,7 @@ export function choose(catalog, input) {
     candidates: [],
     limits: [],
     resources: [],
+    npmReview: [],
     ...more,
   });
   if (wants.includes("atomic"))
@@ -388,6 +458,16 @@ export function choose(catalog, input) {
     limits.push(
       "Validate untrusted input before constructing an Item. Type declarations alone cannot enforce a runtime contract.",
     );
+  const npmReview = reviewPins(catalog, selected);
+  if (npmReview.length) {
+    const prefix = npmReview.some((x) => x.versions.length > 1)
+      ? "Combining these npm packages requires multiple exact versions of a Fjell dependency."
+      : "At least one npm dependency pins an earlier Fjell release.";
+    limits.push(
+      prefix +
+        " Inspect npm ls --all in each actual application. Check error handling and logs with synthetic data. A top-level update does not replace a nested pin.",
+    );
+  }
   const related = new Set();
   if (
     wants.some((x) =>
@@ -397,6 +477,8 @@ export function choose(catalog, input) {
     related.add("conformance");
   if (wants.some((x) => ["transfer", "answers", "graph", "budget"].includes(x)))
     related.add("doctor");
+  if (wants.includes("transfer") || wants.includes("answers"))
+    related.add("example-crossing");
   if (frontend === "react" && language === "rust")
     related.add("example-rust-react");
   if (
@@ -412,13 +494,35 @@ export function choose(catalog, input) {
     selected.length === 1
       ? selected[0].why
       : "Start with " +
-        selected.map((c) => c.title).join(", ") +
+        new Intl.ListFormat("en-US", { type: "conjunction" }).format(
+          selected.map((c) => c.title),
+        ) +
         ". Test each boundary independently.";
   return result("use", summary, {
     database: chosen?.database ?? database,
     components: selected,
+    npmReview,
     candidates,
     limits,
     resources,
   });
+}
+
+// Resolve vetted routes locally. Only the fixed topic is supplied by the caller.
+export function readingPath(catalog, topic) {
+  const { author, publisher, edition, source, routes, chapters } =
+    catalog.library;
+  if (!member(routes, topic)) throw new TypeError("Unknown reading topic");
+  const route = routes[topic];
+  return {
+    topic,
+    question: route.question,
+    why: route.why,
+    probe: route.probe,
+    author,
+    publisher,
+    edition,
+    source,
+    reading: route.chapters.map((id) => chapters[id]),
+  };
 }

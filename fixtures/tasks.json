@@ -344,5 +344,54 @@
       "lib-sequelize"
     ],
     "database": "sqlite"
+  },
+  {
+    "task": "Cache file reads and protect existing files on create. Check whether the two roots share Core.",
+    "request": {
+      "language": "typescript",
+      "goals": [
+        "cache",
+        "create"
+      ],
+      "database": "filesystem"
+    },
+    "outcome": "use",
+    "repositories": [
+      "cache",
+      "lib-fs"
+    ],
+    "database": "filesystem"
+  },
+  {
+    "task": "Read one object. Flag earlier pins without assuming duplicate versions.",
+    "request": {
+      "language": "typescript",
+      "goals": [
+        "point"
+      ],
+      "database": "gcs"
+    },
+    "outcome": "use",
+    "repositories": [
+      "lib-gcs"
+    ],
+    "database": "gcs"
+  },
+  {
+    "task": "Validate an incoming record before a filesystem create with aligned pins.",
+    "request": {
+      "language": "typescript",
+      "goals": [
+        "create",
+        "validation"
+      ],
+      "database": "filesystem"
+    },
+    "outcome": "use",
+    "repositories": [
+      "validation",
+      "lib-fs"
+    ],
+    "database": "filesystem"
   }
 ]

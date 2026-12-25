@@ -1,12 +1,21 @@
 #!/usr/bin/env node
-import { plan, explain, selectionSchema, catalog } from "./index.mjs";
+import {
+  plan,
+  explain,
+  selectionSchema,
+  catalog,
+  topics,
+  reading,
+} from "./index.mjs";
 const help = `Fjell Navigator
   node src/cli.mjs plan < request.json
   node src/cli.mjs explain lib-redis rust
-  node src/cli.mjs schema
+  node src/cli.mjs topics\n  node src/cli.mjs read identity\n  node src/cli.mjs schema
   node src/cli.mjs roles`;
 async function perform(args) {
   const [command, role, language] = args;
+  if (command === "topics" && args.length === 1) return topics;
+  if (command === "read" && args.length === 2) return reading(role);
   if (command === "roles" && args.length === 1)
     return Object.entries(catalog.roles).map(([role, r]) => ({
       role,
@@ -36,7 +45,7 @@ else {
     console.log(JSON.stringify(await perform(args), null, 2));
   } catch {
     console.error(
-      "Invalid request. Use one documented JSON object of at most 4096 bytes.\n" +
+      "Invalid request. Use a listed command. Plan takes one JSON object of at most 4096 bytes.\n" +
         help,
     );
     process.exitCode = 2;

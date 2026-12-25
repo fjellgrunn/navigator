@@ -14,11 +14,19 @@ try {
     arguments: task,
   });
   if (result.isError || !result.structuredContent) throw new Error("No plan");
-  const { outcome, components } = result.structuredContent;
+  const { outcome, components, topics } = result.structuredContent;
   console.log(
     outcome,
     components.map((c) => c.evidence.package),
   );
+  const follow = await client.callTool({
+    name: "fjell_read",
+    arguments: { topic: topics[0] },
+  });
+  if (follow.isError || !follow.structuredContent)
+    throw new Error("No reading path");
+  const { question, probe, reading } = follow.structuredContent;
+  console.log(question, probe, reading[0].url);
 } finally {
   await client.close();
 }
