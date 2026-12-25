@@ -15,15 +15,21 @@ const { author, publisher, edition, source, volumes } = fromBooks(
   "output/catalog.json",
 );
 const routes = fromBooks("docs/routes.json");
-assert.equal(edition, 2);
-assert.equal(source, "https://github.com/fjellgrunn/books/tree/v0.2.0");
+assert.equal(edition, 3);
+assert.equal(source, "https://github.com/fjellgrunn/books/tree/v0.3.0");
 const chapters = {};
 const wanted = new Set(Object.values(routes).flatMap((r) => r.chapters));
 for (const volume of volumes) {
   for (const { href, ...chapter } of volume.chapters) {
     const id = volume.id + "/" + chapter.number;
     if (!wanted.has(id)) continue;
-    assert.equal(href, "html/" + volume.id + ".html#task-" + chapter.number);
+    assert.equal(
+      href,
+      "html/" +
+        volume.id +
+        ".html" +
+        (chapter.number ? "#task-" + chapter.number : "#introduction"),
+    );
     assert.ok(!Object.hasOwn(chapters, id));
     chapters[id] = {
       ...chapter,

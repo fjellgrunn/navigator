@@ -73,6 +73,11 @@ for (const [role, { implementations }] of Object.entries(catalog.roles)) {
     );
     assert.match(check.sha256, /^[0-9a-f]{64}$/);
     const item = card.evidence;
+    assert.equal(item.guide.id, item.repository.split("/").at(-1));
+    assert.equal(check.evidence.guide.contract, item.guide.contract);
+    assert.ok(item.guide.source.startsWith(item.repository + "/tree/"));
+    assert.match(item.guide.source.split("/").at(-1), /^[0-9a-f]{40}$/);
+    assert.match(item.guide.sha256, /^[a-f0-9]{64}$/);
     if (item.distribution === "npm") {
       assert.equal(check.kind, "consumer");
       assert.equal(
@@ -130,7 +135,8 @@ for (const repo of [
 ]) {
   const entry = catalog.resources[repo];
   assert.equal(entry.repository, "https://github.com/fjellgrunn/" + repo);
-  const tag = repo === "books" ? "v0.2.0" : "v0.1.0";
+  const tag =
+    repo === "books" ? "v0.3.0" : repo === "example-node" ? "v0.2.0" : "v0.1.0";
   assert.equal(entry.release, entry.repository + "/releases/tag/" + tag);
 }
 const load = (file) => JSON.parse(readFileSync(new URL(file, import.meta.url)));
@@ -159,8 +165,8 @@ console.log(
 const { edition, routes: readingRoutes, chapters, source } = catalog.library;
 assert.equal(catalog.version, load("../package.json").version);
 assert.equal(catalog.version, load("../docs/decision.json").version);
-assert.equal(edition, 2);
-assert.equal(source, "https://github.com/fjellgrunn/books/tree/v0.2.0");
+assert.equal(edition, 3);
+assert.equal(source, "https://github.com/fjellgrunn/books/tree/v0.3.0");
 const seen = new Set();
 for (const [id, route] of Object.entries(readingRoutes)) {
   assert.match(id, /^[a-z]+$/);
@@ -177,12 +183,16 @@ for (const [id, route] of Object.entries(readingRoutes)) {
     assert.equal(String(chapter.number), number);
     assert.equal(
       chapter.url,
-      catalog.guide + "library/html/" + book + ".html#task-" + number,
+      catalog.guide +
+        "library/html/" +
+        book +
+        ".html" +
+        (number === "0" ? "#introduction" : "#task-" + number),
     );
     for (const code of chapter.excerpts) {
       assert.match(
         code.url,
-        /^https:\/\/github\.com\/fjellgrunn\/books\/blob\/v0\.2\.0\/examples\/[a-z0-9/.\-_]+#L\d+-L\d+$/i,
+        /^https:\/\/github\.com\/fjellgrunn\/books\/blob\/v0\.3\.0\/examples\/[a-z0-9/.\-_]+#L\d+-L\d+$/i,
       );
       assert.match(code.sha256, /^[a-f0-9]{64}$/);
     }

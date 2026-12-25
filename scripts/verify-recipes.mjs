@@ -16,7 +16,7 @@ if (!root || process.argv.length !== 3)
 function at(repository, sha, file) {
   assert.match(repository, /^https:\/\/github.com\/fjellgrunn\/[a-z0-9-]+$/);
   assert.match(sha, /^[0-9a-f]{40}$/);
-  assert.match(file, /^(?:(?:guide|examples|tests?)\/)?[a-zA-Z0-9_.-]+\.\w+$/);
+  assert.match(file, /^(?:(?:guide|agent|examples|tests?)\/)?[a-zA-Z0-9_.-]+\.\w+$/);
   return execFileSync(
     "git",
     [
@@ -48,6 +48,16 @@ for (const [role, row] of Object.entries(catalog.roles)) {
       check.sha256,
       check.source,
     );
+    const { guide, repository: project } = check.evidence;
+    const guideRevision = guide.source.split("/").at(-1);
+    assert.equal(guide.source, project + "/tree/" + guideRevision);
+    const contract = at(project, guideRevision, "FJELL_AGENT.json");
+    assert.equal(
+      createHash("sha256").update(contract).digest("hex"),
+      guide.sha256,
+      guide.id,
+    );
+    assert.equal(JSON.parse(contract).id, guide.id);
     if (check.kind === "consumer") {
       const {
         package: name,
@@ -62,6 +72,14 @@ for (const [role, row] of Object.entries(catalog.roles)) {
       assert.equal(examples[role].sha256, check.sha256);
       assert.equal(examples[role].expected, check.expected);
       assert.equal(examples[role].tagSource, tagSource);
+      assert.equal(guide.source, tagSource);
+      assert.equal(check.evidence.agent, pkg + "/blob/" + guideRevision + "/AGENTS.md");
+      const files = Object.entries(examples[role].agentFiles);
+      assert.equal(files.length, 6);
+      for (const [file, hash] of files) {
+        const data = at(pkg, guideRevision, file);
+        assert.equal(createHash("sha256").update(data).digest("hex"), hash);
+      }
       const manifest = JSON.parse(
         at(pkg, tagSource.split("/").at(-1), "package.json"),
       );

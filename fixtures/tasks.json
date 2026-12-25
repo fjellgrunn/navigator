@@ -363,7 +363,7 @@
     "database": "filesystem"
   },
   {
-    "task": "Read one object. Flag earlier pins without assuming duplicate versions.",
+    "task": "Read one object. Verify that the store now uses the same dependencies as the catalog.",
     "request": {
       "language": "typescript",
       "goals": [

@@ -1,6 +1,18 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { plan, explain } from "../src/index.mjs";
+import { plan, catalog, explain } from "../src/index.mjs";
+
+import { choose } from "../src/engine.mjs";
+import previous from "../fixtures/previous-pins.json" with { type: "json" };
+
+// Keep the split graph from the last catalog as a regression fixture. Only
+// use it to exercise the version comparison. It is never returned by plan().
+function earlier(request) {
+  const snapshot = structuredClone(catalog);
+  for (const [role, pins] of Object.entries(previous.packages))
+    Object.assign(snapshot.roles[role].implementations.typescript, pins);
+  return choose(snapshot, request);
+}
 
 const filesystem = {
   language: "typescript",
@@ -13,15 +25,41 @@ test("the aligned filesystem path includes validation through Core and needs no 
   assert.deepEqual(p.npmReview, []);
   assert.equal(
     explain("lib-fs", "typescript").evidence.runtimePins.validation,
-    "5.0.2",
+    "5.0.3",
   );
   assert.equal(
     explain("lib-fs", "typescript").evidence.runtimePins.lib,
-    "5.0.3",
+    "5.0.4",
   );
 });
-test("a frontend cache and file store require different Core versions when installed together", () => {
-  const p = plan({ ...filesystem, goals: ["cache", "create"] });
+test("all published roots now agree, including the cache and file store", () => {
+  assert.equal(previous.source, "0.3.1");
+  assert.equal(Object.keys(previous.packages).length, 16);
+  for (const role of Object.keys(previous.packages)) {
+    const current = explain(role, "typescript").evidence;
+    assert.notEqual(current.version, previous.packages[role].version);
+    for (const [dependency, version] of Object.entries(
+      current.runtimePins ?? {},
+    ))
+      assert.equal(
+        explain(dependency, "typescript").evidence.version,
+        version,
+        role,
+      );
+  }
+  for (const req of [
+    { ...filesystem, goals: ["cache", "create"] },
+    { language: "typescript", goals: ["point"], database: "gcs" },
+    { language: "rust", goals: ["point"], database: "gcs", frontend: "react" },
+  ]) {
+    const result = plan(req);
+    assert.equal(result.outcome, "use");
+    assert.deepEqual(result.npmReview, []);
+    assert.ok(earlier(req).npmReview.length > 0);
+  }
+});
+test("previous pins — a frontend cache and file store require different Core versions when installed together", () => {
+  const p = earlier({ ...filesystem, goals: ["cache", "create"] });
   assert.deepEqual(
     p.npmReview.find((x) => x.package === "@fjell/core"),
     {
@@ -42,15 +80,19 @@ test("a frontend cache and file store require different Core versions when insta
     p.npmReview.every((r) => r.versions.some((x) => x.version !== r.current)),
   );
 });
-test("one older dependency warrants a check without implying multiple copies", () => {
-  const p = plan({ language: "typescript", goals: ["point"], database: "gcs" });
+test("previous pins — one older dependency warrants a check without implying multiple copies", () => {
+  const p = earlier({
+    language: "typescript",
+    goals: ["point"],
+    database: "gcs",
+  });
   assert.deepEqual(
     p.npmReview.find((x) => x.package === "@fjell/lib").versions,
     [{ version: "5.0.0", via: ["lib-gcs"] }],
   );
   assert.ok(p.limits.some((s) => s.includes("earlier")));
   assert.ok(!p.limits.some((s) => s.includes("multiple exact versions")));
-  const mixed = plan({
+  const mixed = earlier({
     language: "rust",
     goals: ["point"],
     database: "gcs",

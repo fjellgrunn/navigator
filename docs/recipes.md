@@ -30,7 +30,7 @@ node src/cli.mjs recipe lib-sequelize typescript
 node src/cli.mjs recipe lib-sequelize rust
 ~~~
 
-The TypeScript check uses the [Node.js Lab](https://github.com/fjellgrunn/example-node/tree/v0.1.0) as a consumer. Its lockfile pins the published npm package. The check exercises a hook guard and rollback with a single PostgreSQL session on PGlite. It does not establish multi-session isolation. The Rust project is named `rust-lib-sql`. Its selected check races two SQLite connections inside the adapter’s own integration suite. The common role is a starting point for comparison. The checks make different claims.
+The TypeScript check uses the [Node.js Lab](https://github.com/fjellgrunn/example-node/tree/v0.2.0) as a consumer. Its lockfile pins the published npm package. The check exercises a hook guard and rollback with a single PostgreSQL session on PGlite. It does not establish multi-session isolation. The Rust project is named `rust-lib-sql`. Its selected check races two SQLite connections inside the adapter’s own integration suite. The common role is a starting point for comparison. The checks make different claims.
 
 For a consumer case, `evidence.tagSource` is the actual npm tag’s source. The new agent and usage guides are linked at their own reviewed documentation commit. Several repositories still open on older branches. The lab checkout is a synthetic fixture. Keep it separate from application dependencies, including when a plan permits only registry releases.
 

@@ -55,7 +55,17 @@ Run `node src/cli.mjs read concurrency`. It returns the question, a proposed tes
 
 For a first lookup, try [one entry in two accounts](https://getfjell.com/library/html/quickstart.html#task-1) or run `node src/cli.mjs read relay`. Pick the page for Node.js, Python or Rust.
 
-Each plan offers up to three topic codes. Each available implementation includes a topic too. `node src/cli.mjs topics` lists all ten questions. The index works offline and includes page numbers, source ranges and excerpt digests. The optional links open the complete text.
+Each plan offers up to three topic codes. Each available implementation includes a topic too. `node src/cli.mjs topics` lists all twenty questions. The index works offline and includes page numbers, source ranges and excerpt digests. The optional links open the complete text.
+
+## Give the coding agent one package
+
+`node src/cli.mjs explain core python` returns `evidence.guide`. Look for `copy_verified` in its `surface`. For TypeScript, the same role points to key comparators. This difference affects the test you ask for. A useful request for Claude Code or ChatGPT is
+
+`evidence.guide.source` links to the reviewed checkout that carries these files. A source preview can use an earlier commit for its reference test. Keep the application's actual pin when matching an existing project. A new project can compare the two commits before deciding which one to use. To prepare one portable skill from the [guide reader](https://github.com/fjellgrunn/agent-guides), run `python3 guide.py export-skill python-core ./fjell-python-core.zip` for the Python example.
+
+> Inspect the installed Core package and its lockfile first. Report its exact name, version or Git revision and the local guide path. With synthetic data, compare account A / entry 0 to account B / entry 0. Pick one public operation from the guide. Show the smallest change that makes a wrong-parent response fail. List commands actually run, observed output and remaining uncertainty. Stop if the package or operation differs from the guide.
+
+Start with `node src/cli.mjs read agents` for an introduction to specifying a task. Use `read discovery` to find installed instructions, then `read review` to evaluate the result.
 
 ## Pick one test
 
@@ -118,7 +128,7 @@ The catalog is a snapshot. Verify release and dependency status again before ado
 
 ## Read the dependency check
 
-Try `node src/cli.mjs plan < examples/file-cache.json`. A TypeScript filesystem and cache **in the same installation** can require different versions of Core. For a full-screen client and a separate server, check the two deployments independently. The `npmReview` results identify each exact request, the selected roots that bring it in and the current version in this catalog. A single earlier pin and multiple versions have different meanings.
+Try `node src/cli.mjs plan < examples/file-cache.json`. The TypeScript filesystem and cache now select the same Core version. The [earlier graph](fixtures/previous-pins.json) shows the difference that produced a warning in Navigator 0.3.1. For a full-screen client and a separate server, check the two deployments independently. The `npmReview` results identify each exact request, the selected roots that bring it in and the current version in this catalog. A single earlier pin and multiple versions have different meanings.
 
 An entry’s `runtimePins` covers exact direct and transitive Fjell runtime requirements from the public npm packages. The check says nothing about third-party pins, the installed lockfile, a build tool or an unpublished source tree. After choosing a project, review `npm ls --all`, actual errors across boundaries and the log output of a synthetic duplicate create. An empty list gives no general compatibility or audit guarantee.
 
