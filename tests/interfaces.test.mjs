@@ -6,6 +6,9 @@ import { StdioClientTransport } from "@modelcontextprotocol/sdk/client/stdio.js"
 import {
   plan,
   explain,
+  recipe,
+  catalog,
+  languages,
   selectionSchema,
   reading,
   topics,
@@ -95,7 +98,7 @@ test("official MCP client, CLI and library agree over a real stdio connection", 
     const { tools } = await client.listTools();
     assert.deepEqual(
       tools.map((t) => t.name),
-      ["fjell_choose", "fjell_explain", "fjell_read"],
+      ["fjell_choose", "fjell_explain", "fjell_read", "fjell_recipe"],
     );
     assert.ok(
       tools.every(
@@ -108,6 +111,13 @@ test("official MCP client, CLI and library agree over a real stdio connection", 
       Object.keys(topics),
     );
     for (const [name, args, expected] of [
+      ...Object.keys(catalog.roles).flatMap((role) =>
+        Object.keys(languages).map((language) => [
+          "fjell_recipe",
+          { role, language },
+          recipe(role, language),
+        ]),
+      ),
       ...Object.keys(topics).map((topic) => [
         "fjell_read",
         { topic },
@@ -142,6 +152,10 @@ test("official MCP client, CLI and library agree over a real stdio connection", 
         { language: "rust", role: "lib-redis", path: "hidden" },
       ],
       ["fjell_explain", {}],
+      ["fjell_recipe", {}],
+      ["fjell_recipe", { role: "__proto__", language: "python" }],
+      ["fjell_recipe", { role: "cache", language: "rust", path: "hidden" }],
+      ["fjell_recipe", { role: "cache", language: ["python"] }],
       ["fjell_read", {}],
       ["fjell_read", { topic: "constructor" }],
       ["fjell_read", { topic: "hidden" }],

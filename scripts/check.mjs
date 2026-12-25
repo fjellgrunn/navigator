@@ -4,6 +4,7 @@ import {
   catalog,
   languages,
   explain,
+  recipe,
   plan,
   selectionSchema,
 } from "../src/index.mjs";
@@ -55,7 +56,50 @@ for (const [role, { implementations }] of Object.entries(catalog.roles)) {
     assert.equal(card.available, !!implementations[lang]);
     if (!card.available) continue;
     assert.ok([card.why, card.limit, card.probe].every((s) => s.length > 36));
+    const check = recipe(role, lang);
+    assert.equal(check.status, "reference-only");
+    assert.equal(check.available, true);
+    assert.ok(
+      check.case.length > 0 &&
+        check.skip.length > 28 &&
+        check.expected.length > 28,
+    );
+    assert.ok(Number.isSafeInteger(check.line) && check.line > 0);
+    assert.ok(Number.isSafeInteger(check.passed) && check.passed > 0);
+    assert.ok(check.runtimes.length > 0 && !check.runtimes.includes("pending"));
+    assert.match(
+      check.path,
+      /^(?:test|tests|examples)\/[\w.-]+\.(?:mjs|mts|tsx|rs|py)$/,
+    );
+    assert.match(check.sha256, /^[0-9a-f]{64}$/);
     const item = card.evidence;
+    if (item.distribution === "npm") {
+      assert.equal(check.kind, "consumer");
+      assert.equal(
+        check.checkout.commit,
+        catalog.resources["example-node"].commit,
+      );
+      assert.ok(item.tagSource.startsWith(item.repository + "/tree/"));
+      for (const prop of ["agent", "playbook", "usage"])
+        assert.ok(item[prop].startsWith(item.repository + "/blob/"));
+      assert.deepEqual(check.steps, [
+        ["npm", "ci"],
+        ["npm", "run", "build"],
+        ["node", "scripts/run.mjs", "--json", role],
+      ]);
+    } else {
+      assert.equal(check.kind, "repository");
+      assert.equal(check.checkout.commit, item.commit);
+      assert.equal(check.checkout.repository, item.repository);
+      assert.ok(
+        check.steps
+          .at(-1)
+          .some(
+            (a) =>
+              a.includes(check.case) || a.startsWith("--test-name-pattern=^"),
+          ),
+      );
+    }
     proof(item);
     for (const dep of item.dependencies)
       assert.ok(
@@ -67,12 +111,23 @@ for (const [role, { implementations }] of Object.entries(catalog.roles)) {
     counts[item.distribution]++;
   }
 }
+assert.deepEqual(Object.keys(catalog.recipes), Object.keys(catalog.roles));
+for (const [role, row] of Object.entries(catalog.recipes))
+  assert.deepEqual(
+    Object.keys(row),
+    Object.keys(catalog.roles[role].implementations),
+  );
 for (const item of Object.values(catalog.resources)) {
   proof(item);
   assert.ok(!ids.has(item.repository));
 }
-assert.equal(Object.keys(catalog.resources).length, 12);
-for (const repo of ["books", "example-crossing", "example-matchday"]) {
+assert.equal(Object.keys(catalog.resources).length, 13);
+for (const repo of [
+  "books",
+  "example-crossing",
+  "example-matchday",
+  "example-node",
+]) {
   const entry = catalog.resources[repo];
   assert.equal(entry.repository, "https://github.com/fjellgrunn/" + repo);
   assert.equal(entry.release, entry.repository + "/releases/tag/v0.1.0");

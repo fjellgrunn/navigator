@@ -19,6 +19,14 @@ try {
     outcome,
     components.map((c) => c.evidence.package),
   );
+  // Look up the check in the component's own language, even for a mixed stack.
+  for (const step of components) {
+    const r = await client.callTool(step.recipe);
+    if (r.isError || !r.structuredContent?.available)
+      throw new Error("No reference check");
+    const { source, scope, expected } = r.structuredContent;
+    console.log(source, expected, scope);
+  }
   const follow = await client.callTool({
     name: "fjell_read",
     arguments: { topic: topics[0] },

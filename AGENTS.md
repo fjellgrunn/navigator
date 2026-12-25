@@ -18,3 +18,8 @@ npm pack --dry-run
 ```
 
 Report actual commands and outcomes, unverified capabilities and any remaining release policy conflict. A passing selection test cannot substitute for a real database or consumer test.
+
+For a verification request, start with [the reference checks](docs/recipes.md).
+Return the scope, prerequisites and evidence separately from a proposed application
+test. Maintain [the exact source checks](docs/playbooks.md#refresh-the-reference-checks)
+whenever you update a library revision. Keep the selector read-only.

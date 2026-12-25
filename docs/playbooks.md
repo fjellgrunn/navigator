@@ -47,3 +47,14 @@ For maintainers, verify the books commit and tag recorded under `resources.books
 For `transfer` or `answers`, use the Python [Database Crossing exercise](https://github.com/fjellgrunn/example-crossing/tree/v0.1.0) as a separate lab. It uses Docker and two disposable databases. Other language plans link to the same reference fixture. Do not install it as an application dependency.
 
 Ask for the SQL report, the complete Items and the rollback result. A short join produces twelve rows for six appearances. A different mistake changes the scorer while preserving 27 keys. Confirm which check catches each case and why the SQL rollback does not revert MongoDB. Carry the checks into your chosen language before proposing a live copy.
+
+## Refresh the reference checks
+
+Keep one entry in `catalog.recipes[role][language]` per available implementation. Use one discriminating test, a small consumer program or a parameterized family. Include a human-readable expectation, prerequisites, an explicit limitation and a concrete follow-up in the role's `probe`.
+
+- Pin the source checkout and a test file with its SHA-256 and one-based line number. For npm, pin the lab as a related project and verify the package tarball integrity through its lockfile. The separate guide commit must reproduce the consumer listing exactly.
+- Inspect any new test’s fixtures, environment variables and service access before running it. Run the exact argument arrays from a clean snapshot. For Python use a fresh virtual environment per project. Test TypeScript cases on Node.js 22 and 24. Keep Cargo locked. Never silently substitute a different implementation when a prerequisite is absent.
+- Confirm the specific test matched, record the runtime versions and passing case count, then run the full Navigator checks and the official MCP client. Avoid calling a skipped service test a pass.
+- With the local Git repositories in one directory named after their GitHub slugs, run `node scripts/verify-recipes.mjs /path/to/repositories` using Git 2.45 or newer. The script reads pinned Git blobs and checks file hashes, case names, lockfile identities and consumer listings. It makes no installs and runs no upstream code. Keep the source verification separate from actual execution results.
+
+If a new commit changes a test without changing its name, update the check only after verifying the changed behavior. If the source moves ahead of a tagged package, retain the release-specific pointer.
