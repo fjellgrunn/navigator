@@ -28,6 +28,14 @@ Use `fjell_choose` if connected, or the [CLI](../../src/cli.mjs) in this checkou
 
 Review `npmReview` when present. Distinguish earlier pins from multiple versions in one combined npm tree. Use `versions[].via` to identify the direct roots. Inspect each deployment independently. Verify package identity and error handling against the actual lockfile. Do not override dependencies to eliminate a warning.
 
+## Turn each choice into a check
+
+Use the `recipe` object on each selected component as the next read-only call. For example `fjell_recipe` accepts `{"role":"lib-sequelize","language":"rust"}`. The local equivalent is `node src/cli.mjs recipe lib-sequelize rust`. Use the implementation language, even when a Rust service has a TypeScript front end. If `available` is false, explain the gap and stop before installing anything.
+
+Read `skip` alongside `why`. Explain which actual failure justifies the dependency. If the reference case checks a narrower property, record that difference. The 16 npm examples have separate package, documentation and lab revisions. Compare them with the consumer lockfile. Never add the lab as a dependency.
+
+Follow [the reproduction steps](../../docs/recipes.md#reproduce-one-result). The reference run is evidence about a fixture. A result in the user's environment needs a fresh observation. A successful exit with zero matched cases does not count. Keep commands and credentials out of tool requests.
+
 ## Find an experiment
 
 Take one topic from the decision and call `fjell_read` with just its code, for example `{"topic":"migration"}`. The local equivalent is `node src/cli.mjs read migration`. Check the listed chapters and the proposed test. The book is a worked example. Establish each production guarantee against the actual language implementation. For a simple model, start with `adoption` and stop if no failure justifies a new dependency.

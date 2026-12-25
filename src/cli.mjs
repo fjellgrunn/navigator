@@ -2,6 +2,7 @@
 import {
   plan,
   explain,
+  recipe,
   selectionSchema,
   catalog,
   topics,
@@ -10,6 +11,7 @@ import {
 const help = `Fjell Navigator
   node src/cli.mjs plan < request.json
   node src/cli.mjs explain lib-redis rust
+  node src/cli.mjs recipe lib-redis rust
   node src/cli.mjs topics\n  node src/cli.mjs read identity\n  node src/cli.mjs schema
   node src/cli.mjs roles`;
 async function perform(args) {
@@ -23,6 +25,7 @@ async function perform(args) {
       languages: Object.keys(r.implementations),
     }));
   if (command === "schema" && args.length === 1) return selectionSchema;
+  if (command === "recipe" && args.length === 3) return recipe(role, language);
   if (command === "explain" && args.length === 3)
     return explain(role, language);
   if (command !== "plan" || args.length !== 1) throw new Error();

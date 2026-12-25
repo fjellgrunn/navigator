@@ -188,10 +188,56 @@ export function describe(catalog, role, language) {
     language,
     title,
     why,
+    skip: catalog.roles[role].skip,
+    recipe: { name: "fjell_recipe", arguments: { role, language } },
     limit,
     probe,
     topic,
     evidence: implementations[language],
+  };
+}
+
+const setup = {
+  python:
+    "Use a new Python 3.11+ virtual environment with pip and Git. Activate it before running the listed steps.",
+  rust: "Use Rust 1.89+ with Cargo and a native build toolchain. Keep the supplied Cargo.lock.",
+  typescript:
+    "Use Node.js 22.14+ or 24 with npm. Keep the supplied package-lock.json.",
+};
+
+/**
+ * Describe a pinned check without executing it. The 16 npm checks are run in
+ * a separate consumer project. All other checks live in the implementation.
+ */
+export function lookupRecipe(catalog, role, language) {
+  const card = describe(catalog, role, language);
+  if (!card.available) return card;
+  const record = catalog.recipes?.[role]?.[language];
+  if (!record) throw new TypeError("Missing reference check");
+  const checkout =
+    record.kind === "consumer"
+      ? catalog.resources["example-node"]
+      : card.evidence;
+  const { repository, commit, agent, playbook, check } = checkout;
+  return {
+    format: "fjell.recipe/1",
+    version: catalog.version,
+    available: true,
+    status: "reference-only",
+    role,
+    language,
+    title: card.title,
+    why: card.why,
+    skip: card.skip,
+    limit: card.limit,
+    evidence: card.evidence,
+    setup: setup[language],
+    checkout: { repository, commit, agent, playbook, check },
+    source:
+      repository + "/blob/" + commit + "/" + record.path + "#L" + record.line,
+    ...record,
+    proposed: card.probe,
+    reading: { name: "fjell_read", arguments: { topic: card.topic } },
   };
 }
 
@@ -469,6 +515,8 @@ export function choose(catalog, input) {
     );
   }
   const related = new Set();
+  if (selected.some((c) => c.evidence.distribution === "npm"))
+    related.add("example-node");
   if (
     wants.some((x) =>
       ["identity", "envelope", "shared", "projection"].includes(x),

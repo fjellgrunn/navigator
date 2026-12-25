@@ -1,6 +1,6 @@
 {
   "format": "fjell.catalog/1",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "guide": "https://getfjell.com/",
   "roles": {
     "bridge": {
@@ -55,7 +55,8 @@
           "distribution": "source"
         }
       },
-      "topic": "migration"
+      "topic": "migration",
+      "skip": "Use the database’s own restore tooling for a whole-store backup between identical engines. Bridge works at the Item level."
     },
     "cache": {
       "title": "Application cache",
@@ -114,10 +115,15 @@
             "registry": "5.0.1",
             "types": "5.0.0",
             "validation": "5.0.1"
-          }
+          },
+          "tagSource": "https://github.com/fjellgrunn/cache/tree/1e9b2652290a25e017183e8edb5958e5bdf6c78b",
+          "agent": "https://github.com/fjellgrunn/cache/blob/39f1ee80a5c5eb640d6cb32ac54e32b8955fc74d/AGENTS.md",
+          "playbook": "https://github.com/fjellgrunn/cache/blob/39f1ee80a5c5eb640d6cb32ac54e32b8955fc74d/guide/playbooks.md",
+          "usage": "https://github.com/fjellgrunn/cache/blob/39f1ee80a5c5eb640d6cb32ac54e32b8955fc74d/guide/usage.md"
         }
       },
-      "topic": "cache"
+      "topic": "cache",
+      "skip": "Read from the authoritative source when freshness cannot lag or repeating a read is inexpensive."
     },
     "client-api": {
       "title": "Remote reader",
@@ -179,10 +185,15 @@
             "registry": "5.0.1",
             "types": "5.0.0",
             "validation": "5.0.1"
-          }
+          },
+          "tagSource": "https://github.com/fjellgrunn/client-api/tree/909c7fca8fa71bfd693d19b18484853b4b462881",
+          "agent": "https://github.com/fjellgrunn/client-api/blob/bc8fae1832d54df101b8d921236a2afae20b04ff/AGENTS.md",
+          "playbook": "https://github.com/fjellgrunn/client-api/blob/bc8fae1832d54df101b8d921236a2afae20b04ff/guide/playbooks.md",
+          "usage": "https://github.com/fjellgrunn/client-api/blob/bc8fae1832d54df101b8d921236a2afae20b04ff/guide/usage.md"
         }
       },
-      "topic": "api"
+      "topic": "api",
+      "skip": "Use a direct typed route for a single fixed endpoint if there are no shared Item operations or aliases."
     },
     "common-config": {
       "title": "TypeScript tooling",
@@ -197,10 +208,15 @@
           "repository": "https://github.com/fjellgrunn/common-config",
           "version": "1.1.44",
           "distribution": "npm",
-          "release": "https://www.npmjs.com/package/@fjell/common-config/v/1.1.44"
+          "release": "https://www.npmjs.com/package/@fjell/common-config/v/1.1.44",
+          "tagSource": "https://github.com/fjellgrunn/common-config/tree/d8e34f8afc0e9742d25d619980f5ed47a62af6f0",
+          "agent": "https://github.com/fjellgrunn/common-config/blob/0528e747d3452c80b876ecc3096aecda85d10ada/AGENTS.md",
+          "playbook": "https://github.com/fjellgrunn/common-config/blob/0528e747d3452c80b876ecc3096aecda85d10ada/guide/playbooks.md",
+          "usage": "https://github.com/fjellgrunn/common-config/blob/0528e747d3452c80b876ecc3096aecda85d10ada/guide/usage.md"
         }
       },
-      "topic": "adoption"
+      "topic": "adoption",
+      "skip": "A single application with its own stable build configuration may gain little from shared presets."
     },
     "contracts": {
       "title": "Answer checks",
@@ -254,7 +270,8 @@
           "distribution": "source"
         }
       },
-      "topic": "migration"
+      "topic": "migration",
+      "skip": "If one reader owns the answer and there is no second representation, test the query directly in that reader."
     },
     "core": {
       "title": "Core operations",
@@ -304,10 +321,15 @@
             "logging": "5.0.1",
             "types": "5.0.0",
             "validation": "5.0.2"
-          }
+          },
+          "tagSource": "https://github.com/fjellgrunn/core/tree/67edb37604714f4361a25a2c462486b11b4b060d",
+          "agent": "https://github.com/fjellgrunn/core/blob/2469fcab8cfa9101b25518b3ce3c28c1abcd7c56/AGENTS.md",
+          "playbook": "https://github.com/fjellgrunn/core/blob/2469fcab8cfa9101b25518b3ce3c28c1abcd7c56/guide/playbooks.md",
+          "usage": "https://github.com/fjellgrunn/core/blob/2469fcab8cfa9101b25518b3ce3c28c1abcd7c56/guide/usage.md"
         }
       },
-      "topic": "identity"
+      "topic": "identity",
+      "skip": "Use ordinary equality for a single scalar in a program that has no conversion boundary."
     },
     "express-router": {
       "title": "HTTP endpoint",
@@ -370,10 +392,15 @@
             "registry": "5.0.1",
             "types": "5.0.0",
             "validation": "5.0.1"
-          }
+          },
+          "tagSource": "https://github.com/fjellgrunn/express-router/tree/caba3c3fc2914266295ca199439c6c131a16ccda",
+          "agent": "https://github.com/fjellgrunn/express-router/blob/e9749b5d83f9a7163a6601ffc84618e5e3dceb95/AGENTS.md",
+          "playbook": "https://github.com/fjellgrunn/express-router/blob/e9749b5d83f9a7163a6601ffc84618e5e3dceb95/guide/playbooks.md",
+          "usage": "https://github.com/fjellgrunn/express-router/blob/e9749b5d83f9a7163a6601ffc84618e5e3dceb95/guide/usage.md"
         }
       },
-      "topic": "api"
+      "topic": "api",
+      "skip": "Keep your existing endpoint if it already enforces the complete key and response policy. Check the native read-only interface before choosing it for a write API."
     },
     "graph-api": {
       "title": "Graph queries",
@@ -423,7 +450,8 @@
           "distribution": "preview"
         }
       },
-      "topic": "api"
+      "topic": "api",
+      "skip": "Keep an ordinary point read when a screen needs one record. Choose a separate GraphQL server if the client needs a GraphQL protocol."
     },
     "graph-planner": {
       "title": "Read planning",
@@ -477,7 +505,8 @@
           "distribution": "source"
         }
       },
-      "topic": "api"
+      "topic": "api",
+      "skip": "Call the reader directly for a bounded single lookup. Add a plan when nested reads need an explicit cost ceiling."
     },
     "http-api": {
       "title": "HTTP contract",
@@ -527,10 +556,15 @@
             "logging": "5.0.1",
             "types": "5.0.0",
             "validation": "5.0.1"
-          }
+          },
+          "tagSource": "https://github.com/fjellgrunn/http-api/tree/8be0b465f8f8cb71c60ebcb65d3d6b7e85aa89d8",
+          "agent": "https://github.com/fjellgrunn/http-api/blob/4fd1c176c94c5c9bfc5cb4b3c88ef77ec6faff03/AGENTS.md",
+          "playbook": "https://github.com/fjellgrunn/http-api/blob/4fd1c176c94c5c9bfc5cb4b3c88ef77ec6faff03/guide/playbooks.md",
+          "usage": "https://github.com/fjellgrunn/http-api/blob/4fd1c176c94c5c9bfc5cb4b3c88ef77ec6faff03/guide/usage.md"
         }
       },
-      "topic": "api"
+      "topic": "api",
+      "skip": "A single fetch call may be enough when the project already has a transport and consistent failure mapping."
     },
     "lib": {
       "title": "Domain library",
@@ -588,10 +622,15 @@
             "registry": "5.0.2",
             "types": "5.0.0",
             "validation": "5.0.2"
-          }
+          },
+          "tagSource": "https://github.com/fjellgrunn/lib/tree/cb6a7859b0146862c32c0b1639798c24035e8fd5",
+          "agent": "https://github.com/fjellgrunn/lib/blob/203f87f89f045752dd9f84fadf18ceb7356626b0/AGENTS.md",
+          "playbook": "https://github.com/fjellgrunn/lib/blob/203f87f89f045752dd9f84fadf18ceb7356626b0/guide/playbooks.md",
+          "usage": "https://github.com/fjellgrunn/lib/blob/203f87f89f045752dd9f84fadf18ceb7356626b0/guide/usage.md"
         }
       },
-      "topic": "create"
+      "topic": "create",
+      "skip": "Call the store directly for a value with no reusable operation or policy. Define rules that must survive a move between stores before adding a layer."
     },
     "lib-duckdb": {
       "title": "DuckDB",
@@ -654,7 +693,8 @@
           "expected": "The November edition contains five Items. Two entries in the same statement sum to −3550 USD minor units. Neither the account nor the merchant contributes to the sum."
         }
       },
-      "topic": "report"
+      "topic": "report",
+      "skip": "Choose a live store for edits or shared concurrent writes. Use an existing warehouse if its snapshots already meet the reporting contract."
     },
     "lib-firestore": {
       "title": "Firestore",
@@ -716,10 +756,15 @@
             "registry": "5.0.0",
             "types": "5.0.0",
             "validation": "5.0.0"
-          }
+          },
+          "tagSource": "https://github.com/fjellgrunn/lib-firestore/tree/77f279f8e574a36af02852fab3192cb6e4354905",
+          "agent": "https://github.com/fjellgrunn/lib-firestore/blob/6f8c90b62b0d4b8d17b04e892947d017cf516e2f/AGENTS.md",
+          "playbook": "https://github.com/fjellgrunn/lib-firestore/blob/6f8c90b62b0d4b8d17b04e892947d017cf516e2f/guide/playbooks.md",
+          "usage": "https://github.com/fjellgrunn/lib-firestore/blob/6f8c90b62b0d4b8d17b04e892947d017cf516e2f/guide/usage.md"
         }
       },
-      "topic": "create"
+      "topic": "create",
+      "skip": "Use a plain Firestore document when the native model already fits, no cross-store representation is needed and no reference expansion is shared."
     },
     "lib-fs": {
       "title": "Filesystem",
@@ -778,10 +823,15 @@
             "registry": "5.0.2",
             "types": "5.0.0",
             "validation": "5.0.2"
-          }
+          },
+          "tagSource": "https://github.com/fjellgrunn/lib-fs/tree/0a0c2c0aad95726b12854fa537a1c7c0599caab7",
+          "agent": "https://github.com/fjellgrunn/lib-fs/blob/f7fee037a0f2d4ee8abd5ccc12f016d12f124057/AGENTS.md",
+          "playbook": "https://github.com/fjellgrunn/lib-fs/blob/f7fee037a0f2d4ee8abd5ccc12f016d12f124057/guide/playbooks.md",
+          "usage": "https://github.com/fjellgrunn/lib-fs/blob/f7fee037a0f2d4ee8abd5ccc12f016d12f124057/guide/usage.md"
         }
       },
-      "topic": "create"
+      "topic": "create",
+      "skip": "Use your database for multiple cooperating writers when local filesystem semantics cannot guarantee what the application needs."
     },
     "lib-gcs": {
       "title": "Cloud Storage",
@@ -842,10 +892,15 @@
             "registry": "5.0.0",
             "types": "5.0.0",
             "validation": "5.0.0"
-          }
+          },
+          "tagSource": "https://github.com/fjellgrunn/lib-gcs/tree/944dec82cc850611e876c815b45b6436fc70b356",
+          "agent": "https://github.com/fjellgrunn/lib-gcs/blob/cf2c60f887afa6a11b36542015e682a48031f3f0/AGENTS.md",
+          "playbook": "https://github.com/fjellgrunn/lib-gcs/blob/cf2c60f887afa6a11b36542015e682a48031f3f0/guide/playbooks.md",
+          "usage": "https://github.com/fjellgrunn/lib-gcs/blob/cf2c60f887afa6a11b36542015e682a48031f3f0/guide/usage.md"
         }
       },
-      "topic": "create"
+      "topic": "create",
+      "skip": "Store an opaque asset directly with the native SDK if it has no Item identity or shared operation contract."
     },
     "lib-mongodb": {
       "title": "MongoDB",
@@ -908,7 +963,8 @@
           "expected": "The first team’s 2026 season returns shirts 7, 1, 9 and 4 in token order. This page includes historical registrations, including ones that have ended."
         }
       },
-      "topic": "concurrency"
+      "topic": "concurrency",
+      "skip": "Use a simpler key store if there is no child traversal. Use a transactional design if several documents have to change together."
     },
     "lib-redis": {
       "title": "Redis",
@@ -971,7 +1027,8 @@
           "expected": "The example updates registration zero to shirt 17, reads it back and removes only its own matching record."
         }
       },
-      "topic": "cache"
+      "topic": "cache",
+      "skip": "Keep a process-local cache for a single short-lived reader. For child queries or multi-record transactions, choose another store."
     },
     "lib-sequelize": {
       "title": "Relational storage",
@@ -1031,10 +1088,15 @@
             "registry": "5.0.1",
             "types": "5.0.0",
             "validation": "5.0.1"
-          }
+          },
+          "tagSource": "https://github.com/fjellgrunn/lib-sequelize/tree/9bde258dbc81aaef18c6a15874601fbca62bc97c",
+          "agent": "https://github.com/fjellgrunn/lib-sequelize/blob/453c6e174499e5f65d89a4439c49b517f1feceeb/AGENTS.md",
+          "playbook": "https://github.com/fjellgrunn/lib-sequelize/blob/453c6e174499e5f65d89a4439c49b517f1feceeb/guide/playbooks.md",
+          "usage": "https://github.com/fjellgrunn/lib-sequelize/blob/453c6e174499e5f65d89a4439c49b517f1feceeb/guide/usage.md"
         }
       },
-      "topic": "concurrency"
+      "topic": "concurrency",
+      "skip": "Keep a direct model or query for an operation with no shared Item behavior. Existing normalized tables need a separate mapping in the native implementations."
     },
     "logging": {
       "title": "Operation logging",
@@ -1072,10 +1134,15 @@
           "version": "5.0.1",
           "distribution": "npm",
           "release": "https://www.npmjs.com/package/@fjell/logging/v/5.0.1",
-          "runtimePins": {}
+          "runtimePins": {},
+          "tagSource": "https://github.com/fjellgrunn/logging/tree/97110ba327ed47ae19e32289ef3b6859bc80b359",
+          "agent": "https://github.com/fjellgrunn/logging/blob/0b322e4313437caee5d4f203148e40ab00651317/AGENTS.md",
+          "playbook": "https://github.com/fjellgrunn/logging/blob/0b322e4313437caee5d4f203148e40ab00651317/guide/playbooks.md",
+          "usage": "https://github.com/fjellgrunn/logging/blob/0b322e4313437caee5d4f203148e40ab00651317/guide/usage.md"
         }
       },
-      "topic": "api"
+      "topic": "api",
+      "skip": "Use an existing structured logger when its output contract already meets the application’s needs."
     },
     "providers": {
       "title": "React providers",
@@ -1106,10 +1173,15 @@
             "registry": "5.0.1",
             "types": "5.0.0",
             "validation": "5.0.1"
-          }
+          },
+          "tagSource": "https://github.com/fjellgrunn/providers/tree/4364524e49dcb3ac184cce6eec482bdc995c62c1",
+          "agent": "https://github.com/fjellgrunn/providers/blob/442cd92df6988bd3c30888ca9fa9fa21ce78bbd4/AGENTS.md",
+          "playbook": "https://github.com/fjellgrunn/providers/blob/442cd92df6988bd3c30888ca9fa9fa21ce78bbd4/guide/playbooks.md",
+          "usage": "https://github.com/fjellgrunn/providers/blob/442cd92df6988bd3c30888ca9fa9fa21ce78bbd4/guide/usage.md"
         }
       },
-      "topic": "frontend"
+      "topic": "frontend",
+      "skip": "Use ordinary React state if one component owns a local field and there is no shared Item or cache lifecycle."
     },
     "registry": {
       "title": "Reader registry",
@@ -1164,10 +1236,15 @@
             "logging": "5.0.1",
             "types": "5.0.0",
             "validation": "5.0.2"
-          }
+          },
+          "tagSource": "https://github.com/fjellgrunn/registry/tree/fac09df7c3d6397c2e3c8b497de1e243bb613523",
+          "agent": "https://github.com/fjellgrunn/registry/blob/47d578cf23215490204e04a57546596edf6d171e/AGENTS.md",
+          "playbook": "https://github.com/fjellgrunn/registry/blob/47d578cf23215490204e04a57546596edf6d171e/guide/playbooks.md",
+          "usage": "https://github.com/fjellgrunn/registry/blob/47d578cf23215490204e04a57546596edf6d171e/guide/usage.md"
         }
       },
-      "topic": "identity"
+      "topic": "identity",
+      "skip": "Pass one fixed reader directly if callers never resolve a different implementation."
     },
     "schema": {
       "title": "Portable schema",
@@ -1215,7 +1292,8 @@
           "distribution": "source"
         }
       },
-      "topic": "api"
+      "topic": "api",
+      "skip": "Keep the application schema if one runtime already validates every writer and no other implementation has to read the same records."
     },
     "store-codec": {
       "title": "Storage format",
@@ -1274,7 +1352,8 @@
           "expected": "The example returns five rows and reads −1250 minor units from entry zero in statement 2026-11, account acct-7."
         }
       },
-      "topic": "relay"
+      "topic": "relay",
+      "skip": "Keep the existing representation if one process owns all reads and writes and there is no need for byte-level compatibility."
     },
     "streamlit": {
       "title": "Streamlit panels",
@@ -1303,7 +1382,8 @@
           "expected": "Change Harbor’s first shirt from 7 to 17. The match sheet stays at 7, Summit’s registration zero stays at 7, and switching off coach access removes the form."
         }
       },
-      "topic": "frontend"
+      "topic": "frontend",
+      "skip": "Use an existing form for one local value. Choose a browser framework if the interaction needs client-side routing or offline work."
     },
     "sync": {
       "title": "Offline edits",
@@ -1357,7 +1437,8 @@
           "distribution": "source"
         }
       },
-      "topic": "concurrency"
+      "topic": "concurrency",
+      "skip": "Call the authoritative service directly for a connected edit that never needs a proposal or retry after a disconnect."
     },
     "time": {
       "title": "Two clocks",
@@ -1411,7 +1492,8 @@
           "distribution": "source"
         }
       },
-      "topic": "report"
+      "topic": "report",
+      "skip": "Store just the current record if the product never asks what was known on an earlier date."
     },
     "types": {
       "title": "Item identity",
@@ -1449,10 +1531,15 @@
           "version": "5.0.0",
           "distribution": "npm",
           "release": "https://www.npmjs.com/package/@fjell/types/v/5.0.0",
-          "runtimePins": {}
+          "runtimePins": {},
+          "tagSource": "https://github.com/fjellgrunn/types/tree/33d0bcf046746e91f8fee864c3bb07fd0815b86b",
+          "agent": "https://github.com/fjellgrunn/types/blob/cb721612b243e46f7d0cb30bfc6251fdcaa6ef00/AGENTS.md",
+          "playbook": "https://github.com/fjellgrunn/types/blob/cb721612b243e46f7d0cb30bfc6251fdcaa6ef00/guide/playbooks.md",
+          "usage": "https://github.com/fjellgrunn/types/blob/cb721612b243e46f7d0cb30bfc6251fdcaa6ef00/guide/usage.md"
         }
       },
-      "topic": "identity"
+      "topic": "identity",
+      "skip": "Keep a plain identifier for a single collection where ownership never affects identity."
     },
     "validation": {
       "title": "Input validation",
@@ -1500,10 +1587,15 @@
           "runtimePins": {
             "logging": "5.0.1",
             "types": "5.0.0"
-          }
+          },
+          "tagSource": "https://github.com/fjellgrunn/validation/tree/a6d3e15d36719fb4db6f99672be3842fd85e641e",
+          "agent": "https://github.com/fjellgrunn/validation/blob/e2bad3478e1a455917ae7b5a8273be1c7a9ecaf7/AGENTS.md",
+          "playbook": "https://github.com/fjellgrunn/validation/blob/e2bad3478e1a455917ae7b5a8273be1c7a9ecaf7/guide/playbooks.md",
+          "usage": "https://github.com/fjellgrunn/validation/blob/e2bad3478e1a455917ae7b5a8273be1c7a9ecaf7/guide/usage.md"
         }
       },
-      "topic": "identity"
+      "topic": "identity",
+      "skip": "An existing boundary validator may already enforce the full key and its parent sequence. Add a second pass only for a demonstrated gap."
     },
     "vue": {
       "title": "Vue readers",
@@ -1528,7 +1620,8 @@
           "expected": "The server example prints `<span>7</span>`. In the Vite demo, switch to Summit FC, then press **Race two reads**. The older reply arrives last. Eli Nord still holds Summit’s registration zero. [Open the component](examples/Sheet.vue) to see how it works."
         }
       },
-      "topic": "frontend"
+      "topic": "frontend",
+      "skip": "Keep an ordinary component for static props. Add a scoped reader when async selections and late replies can conflict."
     }
   },
   "resources": {
@@ -1623,6 +1716,14 @@
       "agent": "https://github.com/fjellgrunn/books/blob/e4ef3425131cf06948bfc4de3b679f9211d00ed8/AGENTS.md",
       "playbook": "https://github.com/fjellgrunn/books/blob/e4ef3425131cf06948bfc4de3b679f9211d00ed8/docs/playbooks.md",
       "check": "https://github.com/fjellgrunn/books/actions/runs/51728128897"
+    },
+    "example-node": {
+      "repository": "https://github.com/fjellgrunn/example-node",
+      "commit": "a67a9797ed28874a4d0cb6c7c2512ea2673ae076",
+      "release": "https://github.com/fjellgrunn/example-node/releases/tag/v0.1.0",
+      "agent": "https://github.com/fjellgrunn/example-node/blob/a67a9797ed28874a4d0cb6c7c2512ea2673ae076/AGENTS.md",
+      "playbook": "https://github.com/fjellgrunn/example-node/blob/a67a9797ed28874a4d0cb6c7c2512ea2673ae076/docs/playbooks.md",
+      "check": "https://github.com/fjellgrunn/example-node/actions/runs/51738051706"
     }
   },
   "library": {
@@ -2425,6 +2526,2511 @@
         "focus": "Rust",
         "id": "rust/15",
         "url": "https://getfjell.com/library/html/rust.html#chapter-15"
+      }
+    }
+  },
+  "recipes": {
+    "bridge": {
+      "python": {
+        "kind": "repository",
+        "case": "test_sqlite_reopen_and_rollback",
+        "path": "tests/test_bridge.py",
+        "line": 103,
+        "sha256": "d077b9877ccea2b8b1374af37c5ffd4d58b04c6ba75871c7f29f7e1c672e991c",
+        "steps": [
+          [
+            "python",
+            "-m",
+            "pip",
+            "install",
+            "-e",
+            ".[dev]"
+          ],
+          [
+            "python",
+            "-m",
+            "pip",
+            "check"
+          ],
+          [
+            "python",
+            "-m",
+            "pytest",
+            "-q",
+            "tests/test_bridge.py::test_sqlite_reopen_and_rollback"
+          ]
+        ],
+        "expected": "A SQLite transfer survives reopening the store.",
+        "scope": "Use disposable SQLite storage.",
+        "passed": 1,
+        "runtimes": [
+          "Python 3.12.14"
+        ]
+      },
+      "rust": {
+        "kind": "repository",
+        "case": "sqlite",
+        "path": "tests/transfer.rs",
+        "line": 63,
+        "sha256": "17ee8aa57676e700b33c048dff15cf82cd1abb69bfd6a83412db5bd83967c730",
+        "steps": [
+          [
+            "cargo",
+            "test",
+            "--locked",
+            "--features",
+            "sqlite",
+            "--test",
+            "transfer",
+            "sqlite",
+            "--",
+            "--exact"
+          ]
+        ],
+        "expected": "A SQLite transfer survives reopening the store.",
+        "scope": "Use disposable SQLite storage.",
+        "passed": 1,
+        "runtimes": [
+          "rustc 1.100.1 (20ddd0171 2026-11-25)"
+        ]
+      },
+      "typescript": {
+        "kind": "repository",
+        "case": "SQLite persists full typed keys across reopen and protects other tenants",
+        "path": "tests/bridge.test.mjs",
+        "line": 112,
+        "sha256": "6d9502925c923f1b1ae8d774d60aa75240748909f59c3123f1d6de03ee3819d0",
+        "steps": [
+          [
+            "npm",
+            "ci"
+          ],
+          [
+            "npm",
+            "run",
+            "build"
+          ],
+          [
+            "node",
+            "--test",
+            "--test-reporter=tap",
+            "--test-name-pattern=^SQLite persists full typed keys across reopen and protects other tenants$",
+            "tests/bridge.test.mjs"
+          ]
+        ],
+        "expected": "A SQLite transfer survives reopening the store.",
+        "scope": "Use disposable SQLite storage.",
+        "passed": 1,
+        "runtimes": [
+          "v22.24.0",
+          "v24.24.0"
+        ]
+      }
+    },
+    "cache": {
+      "python": {
+        "kind": "repository",
+        "case": "test_invalidate_during_load_prevents_stale_fill",
+        "path": "tests/test_contract.py",
+        "line": 69,
+        "sha256": "819b1793e1adcb4570faf4b9d4fc3e9ee13260b98efeb4dec1c87f6de9de8b35",
+        "steps": [
+          [
+            "python",
+            "-m",
+            "pip",
+            "install",
+            "-e",
+            ".[dev]"
+          ],
+          [
+            "python",
+            "-m",
+            "pip",
+            "check"
+          ],
+          [
+            "python",
+            "-m",
+            "pytest",
+            "-q",
+            "tests/test_contract.py::test_invalidate_during_load_prevents_stale_fill"
+          ]
+        ],
+        "expected": "Invalidating a key during a read prevents the old result from refilling the cache.",
+        "scope": "No database service or application credentials are required.",
+        "passed": 1,
+        "runtimes": [
+          "Python 3.12.14"
+        ]
+      },
+      "rust": {
+        "kind": "repository",
+        "case": "invalidate_on_uncertain_writes",
+        "path": "tests/contract.rs",
+        "line": 62,
+        "sha256": "2ffb92da82b2e348df8b3128549030ea20d2af48b343761a58a58e53005bb139",
+        "steps": [
+          [
+            "cargo",
+            "test",
+            "--locked",
+            "--test",
+            "contract",
+            "invalidate_on_uncertain_writes",
+            "--",
+            "--exact"
+          ]
+        ],
+        "expected": "An uncertain write invalidates the cached value before the next read.",
+        "scope": "No database service or application credentials are required.",
+        "passed": 1,
+        "runtimes": [
+          "rustc 1.100.1 (20ddd0171 2026-11-25)"
+        ]
+      },
+      "typescript": {
+        "kind": "consumer",
+        "case": "Can an invalidated roster still return a hit?",
+        "path": "examples/cache.mts",
+        "line": 1,
+        "sha256": "8a5d4113de49776fcf374b7267de736e5e6026396fa7108005972f036c0ab04e",
+        "steps": [
+          [
+            "npm",
+            "ci"
+          ],
+          [
+            "npm",
+            "run",
+            "build"
+          ],
+          [
+            "node",
+            "scripts/run.mjs",
+            "--json",
+            "cache"
+          ]
+        ],
+        "expected": "The roster cache missed, hit and missed again after invalidation.",
+        "scope": "This checks the map. The full cache adds API calls, in-flight request handling, expiration and events. Test those independently, including numeric and string spellings.",
+        "passed": 1,
+        "runtimes": [
+          "v22.24.0",
+          "v24.24.0"
+        ]
+      }
+    },
+    "client-api": {
+      "python": {
+        "kind": "repository",
+        "case": "test_wrong_scope_or_shape",
+        "path": "tests/test_contract.py",
+        "line": 44,
+        "sha256": "d443b2dfde09c4922da1ece497c02bcae0dcf7d38d2ee697c73c408316a746b2",
+        "steps": [
+          [
+            "python",
+            "-m",
+            "pip",
+            "install",
+            "-e",
+            ".[dev]"
+          ],
+          [
+            "python",
+            "-m",
+            "pip",
+            "check"
+          ],
+          [
+            "python",
+            "-m",
+            "pytest",
+            "-q",
+            "tests/test_contract.py::test_wrong_scope_or_shape"
+          ]
+        ],
+        "expected": "A client rejects a response with the wrong identity.",
+        "scope": "No database service or application credentials are required.",
+        "passed": 1,
+        "runtimes": [
+          "Python 3.12.14"
+        ]
+      },
+      "rust": {
+        "kind": "repository",
+        "case": "mismatch_and_errors",
+        "path": "tests/contract.rs",
+        "line": 34,
+        "sha256": "cd47e3c5c35820e2ed41fb82516151d8546407651c1a4d2bf0ba841ec4aaf328",
+        "steps": [
+          [
+            "cargo",
+            "test",
+            "--locked",
+            "--test",
+            "contract",
+            "mismatch_and_errors",
+            "--",
+            "--exact"
+          ]
+        ],
+        "expected": "A client rejects a response with the wrong identity.",
+        "scope": "No database service or application credentials are required.",
+        "passed": 1,
+        "runtimes": [
+          "rustc 1.100.1 (20ddd0171 2026-11-25)"
+        ]
+      },
+      "typescript": {
+        "kind": "consumer",
+        "case": "Can an alias or slash change the owner in a URL?",
+        "path": "examples/client-api.mts",
+        "line": 1,
+        "sha256": "44dfcd8910c6c69b0bdd0a3b65e37aeed316f007e6ad3128a84da2d59fd56a63",
+        "steps": [
+          [
+            "npm",
+            "ci"
+          ],
+          [
+            "npm",
+            "run",
+            "build"
+          ],
+          [
+            "node",
+            "scripts/run.mjs",
+            "--json",
+            "client-api"
+          ]
+        ],
+        "expected": "One request preserved the slash and zero. Reversed parents never reached HTTP.",
+        "scope": "The HTTP endpoint binds only to loopback. Its no-op authorization callback is specific to this synthetic fixture.",
+        "passed": 1,
+        "runtimes": [
+          "v22.24.0",
+          "v24.24.0"
+        ]
+      }
+    },
+    "common-config": {
+      "typescript": {
+        "kind": "consumer",
+        "case": "Will builder options leak into esbuild?",
+        "path": "examples/common-config.mjs",
+        "line": 1,
+        "sha256": "ee484959edfebc275cb26cdce0d1a3c65cb8281ed1c859a37ac337069e13661b",
+        "steps": [
+          [
+            "npm",
+            "ci"
+          ],
+          [
+            "npm",
+            "run",
+            "build"
+          ],
+          [
+            "node",
+            "scripts/run.mjs",
+            "--json",
+            "common-config"
+          ]
+        ],
+        "expected": "One executable JavaScript file was built in memory.",
+        "scope": "This is a development helper with a JavaScript export. Applications do not need to load it at runtime.",
+        "passed": 1,
+        "runtimes": [
+          "v22.24.0",
+          "v24.24.0"
+        ]
+      }
+    },
+    "contracts": {
+      "python": {
+        "kind": "repository",
+        "case": "test_wrong_scorer",
+        "path": "tests/test_contracts.py",
+        "line": 84,
+        "sha256": "bcbb97b70db5ae7c3f034ea9a5e200dd08f7f16133e2b67a0f0ad36b4ad4481a",
+        "steps": [
+          [
+            "python",
+            "-m",
+            "pip",
+            "install",
+            "-e",
+            ".[dev]"
+          ],
+          [
+            "python",
+            "-m",
+            "pip",
+            "check"
+          ],
+          [
+            "python",
+            "-m",
+            "pytest",
+            "-q",
+            "tests/test_contracts.py::test_wrong_scorer"
+          ]
+        ],
+        "expected": "The comparison detects a change in goal credit even though the final score agrees.",
+        "scope": "No database service or application credentials are required.",
+        "passed": 1,
+        "runtimes": [
+          "Python 3.12.14"
+        ]
+      },
+      "rust": {
+        "kind": "repository",
+        "case": "equal_score_different_credit",
+        "path": "tests/contracts.rs",
+        "line": 32,
+        "sha256": "b147b6e5975a673c95188cdb333cf56df23326ec0c6f82fda29cc225e824a29f",
+        "steps": [
+          [
+            "cargo",
+            "test",
+            "--locked",
+            "--test",
+            "contracts",
+            "equal_score_different_credit",
+            "--",
+            "--exact"
+          ]
+        ],
+        "expected": "The comparison detects a change in goal credit even though the final score agrees.",
+        "scope": "No database service or application credentials are required.",
+        "passed": 1,
+        "runtimes": [
+          "rustc 1.100.1 (20ddd0171 2026-11-25)"
+        ]
+      },
+      "typescript": {
+        "kind": "repository",
+        "case": "goals swapped without changing totals",
+        "path": "tests/contracts.test.mjs",
+        "line": 46,
+        "sha256": "0d5720defd6c347197520a2777c71e7aeee52e8c48ddc0364db556bc18987e21",
+        "steps": [
+          [
+            "npm",
+            "ci"
+          ],
+          [
+            "npm",
+            "run",
+            "build"
+          ],
+          [
+            "node",
+            "--test",
+            "--test-reporter=tap",
+            "--test-name-pattern=^goals swapped without changing totals$",
+            "tests/contracts.test.mjs"
+          ]
+        ],
+        "expected": "The comparison detects a change in goal credit even though the final score agrees.",
+        "scope": "No database service or application credentials are required.",
+        "passed": 1,
+        "runtimes": [
+          "v22.24.0",
+          "v24.24.0"
+        ]
+      }
+    },
+    "core": {
+      "python": {
+        "kind": "repository",
+        "case": "test_copy_retry_and_divergence",
+        "path": "tests/test_contract.py",
+        "line": 25,
+        "sha256": "0cddf48d61a2a671d65692cc334856ebc5bb0ea099bfeab476d716a59402bb44",
+        "steps": [
+          [
+            "python",
+            "-m",
+            "pip",
+            "install",
+            "-e",
+            ".[dev]"
+          ],
+          [
+            "python",
+            "-m",
+            "pip",
+            "check"
+          ],
+          [
+            "python",
+            "-m",
+            "pytest",
+            "-q",
+            "tests/test_contract.py::test_copy_retry_and_divergence"
+          ]
+        ],
+        "expected": "Repeating a verified transfer preserves the existing destination.",
+        "scope": "No database service or application credentials are required.",
+        "passed": 1,
+        "runtimes": [
+          "Python 3.12.14"
+        ]
+      },
+      "rust": {
+        "kind": "repository",
+        "case": "copy_and_retry",
+        "path": "tests/contract.rs",
+        "line": 29,
+        "sha256": "d8861df7767f69a6f805bafa16cfbda12cb7fea72624562e11c2c494d891f004",
+        "steps": [
+          [
+            "cargo",
+            "test",
+            "--locked",
+            "--test",
+            "contract",
+            "copy_and_retry",
+            "--",
+            "--exact"
+          ]
+        ],
+        "expected": "Repeating a verified transfer preserves the existing destination.",
+        "scope": "No database service or application credentials are required.",
+        "passed": 1,
+        "runtimes": [
+          "rustc 1.100.1 (20ddd0171 2026-11-25)"
+        ]
+      },
+      "typescript": {
+        "kind": "consumer",
+        "case": "Does the number 0 mean the same thing as the text 0?",
+        "path": "examples/core.mts",
+        "line": 1,
+        "sha256": "6ec4aa1870a465bd32944910f3f12af3a15d3e8e4e5dc41192ba78bc59508b81",
+        "steps": [
+          [
+            "npm",
+            "ci"
+          ],
+          [
+            "npm",
+            "run",
+            "build"
+          ],
+          [
+            "node",
+            "scripts/run.mjs",
+            "--json",
+            "core"
+          ]
+        ],
+        "expected": "Explicit normalization matches 0 with its URL spelling. The clubs remain distinct.",
+        "scope": "A normalized match can combine identifiers. The comparison does not change the types in storage.",
+        "passed": 1,
+        "runtimes": [
+          "v22.24.0",
+          "v24.24.0"
+        ]
+      }
+    },
+    "express-router": {
+      "python": {
+        "kind": "repository",
+        "case": "test_check_before_read",
+        "path": "tests/test_contract.py",
+        "line": 39,
+        "sha256": "42c40356b670761c406723da0f89bbedd2fe00a5c8de883210e36556208b0b8e",
+        "steps": [
+          [
+            "python",
+            "-m",
+            "pip",
+            "install",
+            "-e",
+            ".[dev]"
+          ],
+          [
+            "python",
+            "-m",
+            "pip",
+            "check"
+          ],
+          [
+            "python",
+            "-m",
+            "pytest",
+            "-q",
+            "tests/test_contract.py::test_check_before_read"
+          ]
+        ],
+        "expected": "A denied request does not call the data reader.",
+        "scope": "No database service or application credentials are required.",
+        "passed": 1,
+        "runtimes": [
+          "Python 3.12.14"
+        ]
+      },
+      "rust": {
+        "kind": "repository",
+        "case": "projections_and_independent_reference_grants",
+        "path": "tests/contract.rs",
+        "line": 45,
+        "sha256": "0c30087430bb2e8e8aab0a29f83c41dbe5bf81b44b35539d5df6d8483b9f7a36",
+        "steps": [
+          [
+            "cargo",
+            "test",
+            "--locked",
+            "--test",
+            "contract",
+            "projections_and_independent_reference_grants",
+            "--",
+            "--exact"
+          ]
+        ],
+        "expected": "The response projection respects a separate grant on a reference.",
+        "scope": "No database service or application credentials are required.",
+        "passed": 1,
+        "runtimes": [
+          "rustc 1.100.1 (20ddd0171 2026-11-25)"
+        ]
+      },
+      "typescript": {
+        "kind": "consumer",
+        "case": "Who checks that the route and body agree?",
+        "path": "examples/express-router.mts",
+        "line": 1,
+        "sha256": "c55ff7526ecdeb33bab773cc73dc425c55d4afc21b2618256d83e824cc175960",
+        "steps": [
+          [
+            "npm",
+            "ci"
+          ],
+          [
+            "npm",
+            "run",
+            "build"
+          ],
+          [
+            "node",
+            "scripts/run.mjs",
+            "--json",
+            "express-router"
+          ]
+        ],
+        "expected": "The app parsed JSON and set a request ID. Our route rejected conflicting IDs.",
+        "scope": "The identity policy is implemented by the example route. A request ID supports tracing and cannot authenticate a caller.",
+        "passed": 1,
+        "runtimes": [
+          "v22.24.0",
+          "v24.24.0"
+        ]
+      }
+    },
+    "graph-api": {
+      "python": {
+        "kind": "repository",
+        "case": "test_other_owner_and_permitted_paging",
+        "path": "tests/test_contract.py",
+        "line": 83,
+        "sha256": "0d2d4317a984e6c8734fb951000bf36941fd6a30e04686b5d4b5e906ae22b3e8",
+        "steps": [
+          [
+            "python",
+            "-m",
+            "pip",
+            "install",
+            "-e",
+            ".[dev]"
+          ],
+          [
+            "python",
+            "-m",
+            "pip",
+            "check"
+          ],
+          [
+            "python",
+            "-m",
+            "pytest",
+            "-q",
+            "tests/test_contract.py::test_other_owner_and_permitted_paging"
+          ]
+        ],
+        "expected": "A page applies visibility within the parent that owns the row.",
+        "scope": "No database service or application credentials are required.",
+        "passed": 1,
+        "runtimes": [
+          "Python 3.12.14"
+        ]
+      },
+      "rust": {
+        "kind": "repository",
+        "case": "per_parent_pages_and_visibility_before_paging",
+        "path": "tests/contract.rs",
+        "line": 76,
+        "sha256": "cfa1ab149c7d56afe790c04ec065c2a3a9a7494433fc34e4419ac8ed47a06a8b",
+        "steps": [
+          [
+            "cargo",
+            "test",
+            "--locked",
+            "--test",
+            "contract",
+            "per_parent_pages_and_visibility_before_paging",
+            "--",
+            "--exact"
+          ]
+        ],
+        "expected": "A page applies visibility within the parent that owns the row.",
+        "scope": "No database service or application credentials are required.",
+        "passed": 1,
+        "runtimes": [
+          "rustc 1.100.1 (20ddd0171 2026-11-25)"
+        ]
+      },
+      "typescript": {
+        "kind": "repository",
+        "case": "fixture query follows both containment and a batched shared reference",
+        "path": "test/graph.test.mjs",
+        "line": 41,
+        "sha256": "99aa37a4b138b7a53ea168c124dffbe26509004d29e6fd3a100564d676c35a7f",
+        "steps": [
+          [
+            "npm",
+            "ci"
+          ],
+          [
+            "npm",
+            "run",
+            "build"
+          ],
+          [
+            "node",
+            "--test",
+            "--test-reporter=tap",
+            "--test-name-pattern=^fixture query follows both containment and a batched shared reference$",
+            "test/graph.test.mjs"
+          ]
+        ],
+        "expected": "A single query follows both contained records and a batched reference.",
+        "scope": "No database service or application credentials are required.",
+        "passed": 1,
+        "runtimes": [
+          "v22.24.0",
+          "v24.24.0"
+        ]
+      }
+    },
+    "graph-planner": {
+      "python": {
+        "kind": "repository",
+        "case": "test_paging_per_parent",
+        "path": "tests/test_planner.py",
+        "line": 75,
+        "sha256": "1145329f00c3d47c959d3e58fdd46bb13ddd99ae9999d35a637aa20e49f27dea",
+        "steps": [
+          [
+            "python",
+            "-m",
+            "pip",
+            "install",
+            "-e",
+            ".[dev]"
+          ],
+          [
+            "python",
+            "-m",
+            "pip",
+            "check"
+          ],
+          [
+            "python",
+            "-m",
+            "pytest",
+            "-q",
+            "tests/test_planner.py::test_paging_per_parent"
+          ]
+        ],
+        "expected": "Each parent gets its own page of children.",
+        "scope": "No database service or application credentials are required.",
+        "passed": 1,
+        "runtimes": [
+          "Python 3.12.14"
+        ]
+      },
+      "rust": {
+        "kind": "repository",
+        "case": "policy_and_paging",
+        "path": "tests/graph.rs",
+        "line": 71,
+        "sha256": "1d99345bcce79bf967eb37a25258f8008299a8bd1919a7689b73ee0a54ed7809",
+        "steps": [
+          [
+            "cargo",
+            "test",
+            "--locked",
+            "--test",
+            "graph",
+            "policy_and_paging",
+            "--",
+            "--exact"
+          ]
+        ],
+        "expected": "Filtering and paging respect the scope of the reader.",
+        "scope": "No database service or application credentials are required.",
+        "passed": 1,
+        "runtimes": [
+          "rustc 1.100.1 (20ddd0171 2026-11-25)"
+        ]
+      },
+      "typescript": {
+        "kind": "repository",
+        "case": "filter and policy run before paging, hidden references resolve empty",
+        "path": "tests/planner.test.mjs",
+        "line": 59,
+        "sha256": "546b7de5ce2e96270d3c20906922eeb5dddad5d2dd3789b1f35f451aa3cd9e0d",
+        "steps": [
+          [
+            "npm",
+            "ci"
+          ],
+          [
+            "npm",
+            "run",
+            "build"
+          ],
+          [
+            "node",
+            "--test",
+            "--test-reporter=tap",
+            "--test-name-pattern=^filter and policy run before paging, hidden references resolve empty$",
+            "tests/planner.test.mjs"
+          ]
+        ],
+        "expected": "Filtering and paging respect the scope of the reader.",
+        "scope": "No database service or application credentials are required.",
+        "passed": 1,
+        "runtimes": [
+          "v22.24.0",
+          "v24.24.0"
+        ]
+      }
+    },
+    "http-api": {
+      "python": {
+        "kind": "repository",
+        "case": "test_roundtrip",
+        "path": "tests/test_contract.py",
+        "line": 22,
+        "sha256": "bae7d106a33440db461d11a67430da64e0dc357e2d499a3bf7b32a828663be91",
+        "steps": [
+          [
+            "python",
+            "-m",
+            "pip",
+            "install",
+            "-e",
+            ".[dev]"
+          ],
+          [
+            "python",
+            "-m",
+            "pip",
+            "check"
+          ],
+          [
+            "python",
+            "-m",
+            "pytest",
+            "-q",
+            "tests/test_contract.py::test_roundtrip"
+          ]
+        ],
+        "expected": "A root-first HTTP route round-trips the typed key, including numeric zero.",
+        "scope": "No database service or application credentials are required.",
+        "passed": 1,
+        "runtimes": [
+          "Python 3.12.14"
+        ]
+      },
+      "rust": {
+        "kind": "repository",
+        "case": "paths_are_root_first_and_typed",
+        "path": "tests/contract.rs",
+        "line": 15,
+        "sha256": "99dfd23650787e37337fe9404d04aa22857459dac767f6b476043f2fcb47063d",
+        "steps": [
+          [
+            "cargo",
+            "test",
+            "--locked",
+            "--test",
+            "contract",
+            "paths_are_root_first_and_typed",
+            "--",
+            "--exact"
+          ]
+        ],
+        "expected": "A root-first HTTP route round-trips the typed key, including numeric zero.",
+        "scope": "No database service or application credentials are required.",
+        "passed": 1,
+        "runtimes": [
+          "rustc 1.100.1 (20ddd0171 2026-11-25)"
+        ]
+      },
+      "typescript": {
+        "kind": "consumer",
+        "case": "Can the caller tell a missing player from a successful response?",
+        "path": "examples/http-api.mts",
+        "line": 1,
+        "sha256": "255944f69bd971f10c2290588216ba6106187ceff165273fb11bb889a45774bf",
+        "steps": [
+          [
+            "npm",
+            "ci"
+          ],
+          [
+            "npm",
+            "run",
+            "build"
+          ],
+          [
+            "node",
+            "scripts/run.mjs",
+            "--json",
+            "http-api"
+          ]
+        ],
+        "expected": "Player 0 loaded. The second request returned a missing-player error.",
+        "scope": "A warning about a non-structured response is expected for the plain 404. The test uses no authentication or external endpoint.",
+        "passed": 1,
+        "runtimes": [
+          "v22.24.0",
+          "v24.24.0"
+        ]
+      }
+    },
+    "lib": {
+      "python": {
+        "kind": "repository",
+        "case": "test_concurrent_replace",
+        "path": "tests/test_contract.py",
+        "line": 63,
+        "sha256": "257ee5db491512ae0e70bf01c73d06baffca7263bb898f63e2e21c2ed9e90923",
+        "steps": [
+          [
+            "python",
+            "-m",
+            "pip",
+            "install",
+            "-e",
+            ".[dev]"
+          ],
+          [
+            "python",
+            "-m",
+            "pip",
+            "check"
+          ],
+          [
+            "python",
+            "-m",
+            "pytest",
+            "-q",
+            "tests/test_contract.py::test_concurrent_replace"
+          ]
+        ],
+        "expected": "A replacement derived from a stale in-memory version loses the race.",
+        "scope": "No database service or application credentials are required.",
+        "passed": 1,
+        "runtimes": [
+          "Python 3.12.14"
+        ]
+      },
+      "rust": {
+        "kind": "repository",
+        "case": "lifecycle_and_listing",
+        "path": "tests/contract.rs",
+        "line": 56,
+        "sha256": "9943812be335cf201814a5b5d36f2aac6d75f2f0beb4862a395e5ce1211620d8",
+        "steps": [
+          [
+            "cargo",
+            "test",
+            "--locked",
+            "--test",
+            "contract",
+            "lifecycle_and_listing",
+            "--",
+            "--exact"
+          ]
+        ],
+        "expected": "The library exercises record lifecycle and listing with an in-memory store.",
+        "scope": "No database service or application credentials are required.",
+        "passed": 1,
+        "runtimes": [
+          "rustc 1.100.1 (20ddd0171 2026-11-25)"
+        ]
+      },
+      "typescript": {
+        "kind": "consumer",
+        "case": "What if two requests expand player zero together?",
+        "path": "examples/lib.mts",
+        "line": 1,
+        "sha256": "ca2a056b825af68cb437b0a233128b4f3cfcbd77a56fb2d145b8f30eea9423bb",
+        "steps": [
+          [
+            "npm",
+            "ci"
+          ],
+          [
+            "npm",
+            "run",
+            "build"
+          ],
+          [
+            "node",
+            "scripts/run.mjs",
+            "--json",
+            "lib"
+          ]
+        ],
+        "expected": "Two overlapping requests tracked player 0 independently.",
+        "scope": "An operation context tracks work inside one request. It provides neither cross-process coordination nor a transaction.",
+        "passed": 1,
+        "runtimes": [
+          "v22.24.0",
+          "v24.24.0"
+        ]
+      }
+    },
+    "lib-duckdb": {
+      "typescript": {
+        "kind": "repository",
+        "case": "a partial write failure rolls back both header and rows",
+        "path": "tests/archive.test.mjs",
+        "line": 112,
+        "sha256": "15384bc7814735daec55350094024001a7a9912992ad46d91c299146439363fd",
+        "steps": [
+          [
+            "npm",
+            "ci"
+          ],
+          [
+            "npm",
+            "run",
+            "build"
+          ],
+          [
+            "node",
+            "--test",
+            "--test-reporter=tap",
+            "--test-name-pattern=^a partial write failure rolls back both header and rows$",
+            "tests/archive.test.mjs"
+          ]
+        ],
+        "expected": "An interrupted edition leaves neither a published header nor a partial set of rows.",
+        "scope": "Use a disposable local DuckDB database with the native driver.",
+        "passed": 1,
+        "runtimes": [
+          "v22.24.0",
+          "v24.24.0"
+        ]
+      },
+      "python": {
+        "kind": "repository",
+        "case": "test_interrupted_capture_rolls_back_both_tables",
+        "path": "tests/test_archive.py",
+        "line": 84,
+        "sha256": "37f4f00529f882a03a063a45b3f64250e269d1944e53c358c620c5595173eed5",
+        "steps": [
+          [
+            "python",
+            "-m",
+            "pip",
+            "install",
+            "-e",
+            ".[dev]"
+          ],
+          [
+            "python",
+            "-m",
+            "pip",
+            "check"
+          ],
+          [
+            "python",
+            "-m",
+            "pytest",
+            "-q",
+            "tests/test_archive.py::test_interrupted_capture_rolls_back_both_tables"
+          ]
+        ],
+        "expected": "An interrupted edition leaves neither a published header nor a partial set of rows.",
+        "scope": "Use a disposable local DuckDB database with the native driver.",
+        "passed": 1,
+        "runtimes": [
+          "Python 3.12.14"
+        ]
+      },
+      "rust": {
+        "kind": "repository",
+        "case": "partial_failure_rolls_back_the_header_and_items",
+        "path": "tests/archive.rs",
+        "line": 97,
+        "sha256": "afb52a7a767718846e9367b6c42cc90c9b32b4e5df91e0d704712624bbe642cb",
+        "steps": [
+          [
+            "cargo",
+            "test",
+            "--locked",
+            "--test",
+            "archive",
+            "partial_failure_rolls_back_the_header_and_items",
+            "--",
+            "--exact"
+          ]
+        ],
+        "expected": "An interrupted edition leaves neither a published header nor a partial set of rows.",
+        "scope": "Use a disposable local DuckDB database with the native driver. Follow the project CI instructions for a verified DuckDB 2.0.1 native library.",
+        "passed": 1,
+        "runtimes": [
+          "rustc 1.100.1 (20ddd0171 2026-11-25)"
+        ]
+      }
+    },
+    "lib-firestore": {
+      "python": {
+        "kind": "repository",
+        "case": "test_invalid_namespace_or_wrong_key",
+        "path": "tests/test_contract.py",
+        "line": 49,
+        "sha256": "cb9b0b11565a48d80ff2407a6e2ffa76bc276672e11cad721c08d7ae837c592b",
+        "steps": [
+          [
+            "python",
+            "-m",
+            "pip",
+            "install",
+            "-e",
+            ".[dev]"
+          ],
+          [
+            "python",
+            "-m",
+            "pip",
+            "check"
+          ],
+          [
+            "python",
+            "-m",
+            "pytest",
+            "-q",
+            "tests/test_contract.py::test_invalid_namespace_or_wrong_key"
+          ]
+        ],
+        "expected": "Invalid namespaces and mismatched replacement keys are rejected locally.",
+        "scope": "This check needs no service account. Use an emulator to verify service behavior separately.",
+        "passed": 1,
+        "runtimes": [
+          "Python 3.12.14"
+        ]
+      },
+      "rust": {
+        "kind": "repository",
+        "case": "changed_update_time_blocks_replace_and_delete",
+        "path": "tests/contract.rs",
+        "line": 125,
+        "sha256": "644dd580378cf0ffee6917420a7a95807d928d8691594687f94a57fba56dc55c",
+        "steps": [
+          [
+            "cargo",
+            "test",
+            "--locked",
+            "--test",
+            "contract",
+            "changed_update_time_blocks_replace_and_delete",
+            "--",
+            "--exact"
+          ]
+        ],
+        "expected": "A changed update time prevents a stale replacement or deletion.",
+        "scope": "This check needs no service account. Use an emulator to verify service behavior separately.",
+        "passed": 1,
+        "runtimes": [
+          "rustc 1.100.1 (20ddd0171 2026-11-25)"
+        ]
+      },
+      "typescript": {
+        "kind": "consumer",
+        "case": "Which part of a populated reference belongs in a document?",
+        "path": "examples/lib-firestore.mts",
+        "line": 1,
+        "sha256": "6a233825cbf401994833f4261c533646639e4e62c3fce25d3ec64c8af65067ab",
+        "steps": [
+          [
+            "npm",
+            "ci"
+          ],
+          [
+            "npm",
+            "run",
+            "build"
+          ],
+          [
+            "node",
+            "scripts/run.mjs",
+            "--json",
+            "lib-firestore"
+          ]
+        ],
+        "expected": "The stored reference keeps player 0. The view keeps Mira’s name.",
+        "scope": "The program runs the projection locally. It never opens a Firestore connection and cannot show transaction, permission or index behavior.",
+        "passed": 1,
+        "runtimes": [
+          "v22.24.0",
+          "v24.24.0"
+        ]
+      }
+    },
+    "lib-fs": {
+      "python": {
+        "kind": "repository",
+        "case": "test_only_one_concurrent_file_writer",
+        "path": "tests/test_contract.py",
+        "line": 53,
+        "sha256": "e87b940f51ca7e9d3bcae8e37f2e7a3c961e52885c383ed3ac94fafaa25bca2e",
+        "steps": [
+          [
+            "python",
+            "-m",
+            "pip",
+            "install",
+            "-e",
+            ".[dev]"
+          ],
+          [
+            "python",
+            "-m",
+            "pip",
+            "check"
+          ],
+          [
+            "python",
+            "-m",
+            "pytest",
+            "-q",
+            "tests/test_contract.py::test_only_one_concurrent_file_writer"
+          ]
+        ],
+        "expected": "When creates race for a file, only one writer wins.",
+        "scope": "Use a writable local temporary filesystem. Verify the intended deployment filesystem separately.",
+        "passed": 1,
+        "runtimes": [
+          "Python 3.12.14"
+        ]
+      },
+      "rust": {
+        "kind": "repository",
+        "case": "concurrent_creates_keep_one_winner",
+        "path": "tests/contract.rs",
+        "line": 56,
+        "sha256": "3ecf2b0f9c443cd690d697c33b3bba0a5071b0e791baac4138a7ee2a6e4f07c0",
+        "steps": [
+          [
+            "cargo",
+            "test",
+            "--locked",
+            "--test",
+            "contract",
+            "concurrent_creates_keep_one_winner",
+            "--",
+            "--exact"
+          ]
+        ],
+        "expected": "When creates race for a file, only one writer wins.",
+        "scope": "Use a writable local temporary filesystem. Verify the intended deployment filesystem separately.",
+        "passed": 1,
+        "runtimes": [
+          "rustc 1.100.1 (20ddd0171 2026-11-25)"
+        ]
+      },
+      "typescript": {
+        "kind": "consumer",
+        "case": "Will a repeated create overwrite shirt 7?",
+        "path": "examples/lib-fs.mts",
+        "line": 1,
+        "sha256": "d98849ed8b84115dbdf40a42e18360281ed0a1a499839def7eb20d1941de23ac",
+        "steps": [
+          [
+            "npm",
+            "ci"
+          ],
+          [
+            "npm",
+            "run",
+            "build"
+          ],
+          [
+            "node",
+            "scripts/run.mjs",
+            "--json",
+            "lib-fs"
+          ]
+        ],
+        "expected": "The second create failed. Registration 0 still wears shirt 7.",
+        "scope": "The duplicate emits expected error diagnostics. One local filesystem does not establish behavior on a network mount.",
+        "passed": 1,
+        "runtimes": [
+          "v22.24.0",
+          "v24.24.0"
+        ]
+      }
+    },
+    "lib-gcs": {
+      "python": {
+        "kind": "repository",
+        "case": "test_reject_oversize_and_unversioned",
+        "path": "tests/test_contract.py",
+        "line": 45,
+        "sha256": "68142018dbba724c54f7fd831eeb0ae70d9ab7cdd1724f594c9d1a2c2c44856b",
+        "steps": [
+          [
+            "python",
+            "-m",
+            "pip",
+            "install",
+            "-e",
+            ".[dev]"
+          ],
+          [
+            "python",
+            "-m",
+            "pip",
+            "check"
+          ],
+          [
+            "python",
+            "-m",
+            "pytest",
+            "-q",
+            "tests/test_contract.py::test_reject_oversize_and_unversioned"
+          ]
+        ],
+        "expected": "An oversized path or missing generation cannot authorize a guarded object change.",
+        "scope": "No bucket credentials are needed. Verify cloud permissions and preconditions separately.",
+        "passed": 1,
+        "runtimes": [
+          "Python 3.12.14"
+        ]
+      },
+      "rust": {
+        "kind": "repository",
+        "case": "changed_generation_is_a_conflict",
+        "path": "tests/contract.rs",
+        "line": 113,
+        "sha256": "c403de7d2f522b90a83f5571fe4644d81d94c685de16dab9611d8ac32768ba60",
+        "steps": [
+          [
+            "cargo",
+            "test",
+            "--locked",
+            "--test",
+            "contract",
+            "changed_generation_is_a_conflict",
+            "--",
+            "--exact"
+          ]
+        ],
+        "expected": "A generation change makes a guarded mutation fail with a conflict.",
+        "scope": "No bucket credentials are needed. Verify cloud permissions and preconditions separately.",
+        "passed": 1,
+        "runtimes": [
+          "rustc 1.100.1 (20ddd0171 2026-11-25)"
+        ]
+      },
+      "typescript": {
+        "kind": "consumer",
+        "case": "Where does a contained key land in object storage?",
+        "path": "examples/lib-gcs.mts",
+        "line": 1,
+        "sha256": "a12cc68f7d43ea060080cf38acbf38106f1e12237d82a1e70dfc9192ccd44be7",
+        "steps": [
+          [
+            "npm",
+            "ci"
+          ],
+          [
+            "npm",
+            "run",
+            "build"
+          ],
+          [
+            "node",
+            "scripts/run.mjs",
+            "--json",
+            "lib-gcs"
+          ]
+        ],
+        "expected": "cup/season/2026/team/harbor/registration/0.json",
+        "scope": "This example checks path construction only. Its generated prefix cannot enforce bucket permissions or prove generation preconditions.",
+        "passed": 1,
+        "runtimes": [
+          "v22.24.0",
+          "v24.24.0"
+        ]
+      }
+    },
+    "lib-mongodb": {
+      "typescript": {
+        "kind": "repository",
+        "case": "racing clients produce one winner per distinct edit",
+        "path": "tests/store.test.mjs",
+        "line": 84,
+        "sha256": "fff5a6f47144d89248f6bb78388baacfbe155d202941eb6a5cfe41fb9c90a07f",
+        "steps": [
+          [
+            "npm",
+            "ci"
+          ],
+          [
+            "npm",
+            "run",
+            "build"
+          ],
+          [
+            "node",
+            "--test",
+            "--test-reporter=tap",
+            "--test-name-pattern=^racing clients produce one winner per distinct edit$",
+            "tests/store.test.mjs"
+          ]
+        ],
+        "expected": "Competing writers cannot both win the same create or stale replacement.",
+        "scope": "Run an empty, disposable MongoDB 8 instance on loopback. Set FJELL_MONGO_URL in the test process.",
+        "passed": 1,
+        "runtimes": [
+          "v22.24.0",
+          "v24.24.0"
+        ]
+      },
+      "python": {
+        "kind": "repository",
+        "case": "test_races",
+        "path": "tests/test_store.py",
+        "line": 74,
+        "sha256": "8264f7f20b5f2e4e982ef127260b58cae09656f0126ba4335f21fde2e2bbcf82",
+        "steps": [
+          [
+            "python",
+            "-m",
+            "pip",
+            "install",
+            "-e",
+            ".[dev]"
+          ],
+          [
+            "python",
+            "-m",
+            "pip",
+            "check"
+          ],
+          [
+            "python",
+            "-m",
+            "pytest",
+            "-q",
+            "tests/test_store.py::test_races"
+          ]
+        ],
+        "expected": "Competing writers cannot both win the same create or stale replacement.",
+        "scope": "Run an empty, disposable MongoDB 8 instance on loopback. Set FJELL_MONGO_URL in the test process.",
+        "passed": 1,
+        "runtimes": [
+          "Python 3.12.14"
+        ]
+      },
+      "rust": {
+        "kind": "repository",
+        "case": "concurrent_create_and_compare",
+        "path": "tests/store.rs",
+        "line": 87,
+        "sha256": "fe99e16938d8d71c3c04643682c8c28aa9ab0a039a8a189641e6d2c768478b75",
+        "steps": [
+          [
+            "cargo",
+            "test",
+            "--locked",
+            "--test",
+            "store",
+            "concurrent_create_and_compare",
+            "--",
+            "--exact"
+          ]
+        ],
+        "expected": "Competing writers cannot both win the same create or stale replacement.",
+        "scope": "Run an empty, disposable MongoDB 8 instance on loopback. Set FJELL_MONGO_URL in the test process.",
+        "passed": 1,
+        "runtimes": [
+          "rustc 1.100.1 (20ddd0171 2026-11-25)"
+        ]
+      }
+    },
+    "lib-redis": {
+      "typescript": {
+        "kind": "repository",
+        "case": "racing clients produce one winner per distinct edit",
+        "path": "tests/store.test.mjs",
+        "line": 84,
+        "sha256": "d20859cbef099c8ecbd6d7dc20e828c4f1e56b4a83674c5288608bf6eca22679",
+        "steps": [
+          [
+            "npm",
+            "ci"
+          ],
+          [
+            "npm",
+            "run",
+            "build"
+          ],
+          [
+            "node",
+            "--test",
+            "--test-reporter=tap",
+            "--test-name-pattern=^racing clients produce one winner per distinct edit$",
+            "tests/store.test.mjs"
+          ]
+        ],
+        "expected": "Competing writers cannot both win the same create or stale replacement.",
+        "scope": "Run an empty, disposable Redis 8 instance on loopback with scripting. Set FJELL_REDIS_URL in the test process.",
+        "passed": 1,
+        "runtimes": [
+          "v22.24.0",
+          "v24.24.0"
+        ]
+      },
+      "python": {
+        "kind": "repository",
+        "case": "test_races",
+        "path": "tests/test_store.py",
+        "line": 77,
+        "sha256": "6762bcf2734f1ab092826187e62610862b1c9f322cd32c1f59559266eb364f0a",
+        "steps": [
+          [
+            "python",
+            "-m",
+            "pip",
+            "install",
+            "-e",
+            ".[dev]"
+          ],
+          [
+            "python",
+            "-m",
+            "pip",
+            "check"
+          ],
+          [
+            "python",
+            "-m",
+            "pytest",
+            "-q",
+            "tests/test_store.py::test_races"
+          ]
+        ],
+        "expected": "Competing writers cannot both win the same create or stale replacement.",
+        "scope": "Run an empty, disposable Redis 8 instance on loopback with scripting. Set FJELL_REDIS_URL in the test process.",
+        "passed": 1,
+        "runtimes": [
+          "Python 3.12.14"
+        ]
+      },
+      "rust": {
+        "kind": "repository",
+        "case": "concurrent_create_and_compare",
+        "path": "tests/store.rs",
+        "line": 84,
+        "sha256": "a0abf9ab5fdf97f525bb7b01ea2bef21d8f5ed0580ca018f0d96d2212abaa3e1",
+        "steps": [
+          [
+            "cargo",
+            "test",
+            "--locked",
+            "--test",
+            "store",
+            "concurrent_create_and_compare",
+            "--",
+            "--exact"
+          ]
+        ],
+        "expected": "Competing writers cannot both win the same create or stale replacement.",
+        "scope": "Run an empty, disposable Redis 8 instance on loopback with scripting. Set FJELL_REDIS_URL in the test process.",
+        "passed": 1,
+        "runtimes": [
+          "rustc 1.100.1 (20ddd0171 2026-11-25)"
+        ]
+      }
+    },
+    "lib-sequelize": {
+      "python": {
+        "kind": "repository",
+        "case": "test_two_connections_one_winner",
+        "path": "tests/test_contract.py",
+        "line": 74,
+        "sha256": "e9792405b8d253744645fad657c493f73218bbce18eee56cac2b123eb98aa0ac",
+        "steps": [
+          [
+            "python",
+            "-m",
+            "pip",
+            "install",
+            "-e",
+            ".[dev]"
+          ],
+          [
+            "python",
+            "-m",
+            "pip",
+            "check"
+          ],
+          [
+            "python",
+            "-m",
+            "pytest",
+            "-q",
+            "tests/test_contract.py::test_two_connections_one_winner"
+          ]
+        ],
+        "expected": "Two SQLite connections race against one stored version. One writer prevails.",
+        "scope": "This check uses SQLite on a local temporary filesystem. It does not exercise PostgreSQL.",
+        "passed": 1,
+        "runtimes": [
+          "Python 3.12.14"
+        ]
+      },
+      "rust": {
+        "kind": "repository",
+        "case": "independent_connections_and_conflicting_revisions",
+        "path": "tests/contract.rs",
+        "line": 144,
+        "sha256": "035adacb6c31bdbd6b8ff1e0b92ba559d3bf012b37e8578aa63956628e002e1c",
+        "steps": [
+          [
+            "cargo",
+            "test",
+            "--locked",
+            "--features",
+            "sqlite",
+            "--test",
+            "contract",
+            "independent_connections_and_conflicting_revisions",
+            "--",
+            "--exact"
+          ]
+        ],
+        "expected": "Two SQLite connections race against one stored version. One writer prevails.",
+        "scope": "This check uses SQLite on a local temporary filesystem. It does not exercise PostgreSQL.",
+        "passed": 1,
+        "runtimes": [
+          "rustc 1.100.1 (20ddd0171 2026-11-25)"
+        ]
+      },
+      "typescript": {
+        "kind": "consumer",
+        "case": "Can a direct save slip past a hook boundary?",
+        "path": "examples/lib-sequelize.mts",
+        "line": 1,
+        "sha256": "a1e2e7c52bd8c8fc89b5aa89d1d1a2181690fce5436c71d7cf7c895e9fd8345b",
+        "steps": [
+          [
+            "npm",
+            "ci"
+          ],
+          [
+            "npm",
+            "run",
+            "build"
+          ],
+          [
+            "node",
+            "scripts/run.mjs",
+            "--json",
+            "lib-sequelize"
+          ]
+        ],
+        "expected": "The direct save was blocked. PGlite restored shirt 7 on rollback.",
+        "scope": "PGlite provides a single local PostgreSQL session. The wrapper emits an expected diagnostic. Test multi-session locking, deployed dialects and actual application hooks separately.",
+        "passed": 1,
+        "runtimes": [
+          "v22.24.0",
+          "v24.24.0"
+        ]
+      }
+    },
+    "logging": {
+      "python": {
+        "kind": "repository",
+        "case": "test_no_raw_text",
+        "path": "tests/test_contract.py",
+        "line": 22,
+        "sha256": "7c5222c396e6f82bd3187144f919565d2fb2fb461f97b86354834767c1d36f67",
+        "steps": [
+          [
+            "python",
+            "-m",
+            "pip",
+            "install",
+            "-e",
+            ".[dev]"
+          ],
+          [
+            "python",
+            "-m",
+            "pip",
+            "check"
+          ],
+          [
+            "python",
+            "-m",
+            "pytest",
+            "-q",
+            "tests/test_contract.py::test_no_raw_text"
+          ]
+        ],
+        "expected": "An unsupported raw value is rejected without writing a log record.",
+        "scope": "No database service or application credentials are required.",
+        "passed": 2,
+        "runtimes": [
+          "Python 3.12.14"
+        ]
+      },
+      "rust": {
+        "kind": "repository",
+        "case": "log_only_the_two_labels",
+        "path": "tests/contract.rs",
+        "line": 18,
+        "sha256": "15a2ad14920171808fbf0b154aa58fa8b9f7e8e504144c409abfa9da27a3e5ce",
+        "steps": [
+          [
+            "cargo",
+            "test",
+            "--locked",
+            "--test",
+            "contract",
+            "log_only_the_two_labels",
+            "--",
+            "--exact"
+          ]
+        ],
+        "expected": "Only the selected event labels reach the log.",
+        "scope": "No database service or application credentials are required.",
+        "passed": 1,
+        "runtimes": [
+          "rustc 1.100.1 (20ddd0171 2026-11-25)"
+        ]
+      },
+      "typescript": {
+        "kind": "consumer",
+        "case": "Which fields should reach the log?",
+        "path": "examples/logging.mts",
+        "line": 1,
+        "sha256": "94b0c692e549dd3a0e81c41f212cab5ed9cefa54bee78f55cbe7105e16d50841",
+        "steps": [
+          [
+            "npm",
+            "ci"
+          ],
+          [
+            "npm",
+            "run",
+            "build"
+          ],
+          [
+            "node",
+            "scripts/run.mjs",
+            "--json",
+            "logging"
+          ]
+        ],
+        "expected": "Only the operation and result remain in the structured data.",
+        "scope": "Masking is opt-in. Filter fields before formatting and test each output sink. Pattern matching cannot classify every private value.",
+        "passed": 1,
+        "runtimes": [
+          "v22.24.0",
+          "v24.24.0"
+        ]
+      }
+    },
+    "providers": {
+      "typescript": {
+        "kind": "consumer",
+        "case": "What does a roster card show after the selection clears?",
+        "path": "examples/providers.tsx",
+        "line": 1,
+        "sha256": "710681033044efb4fa146291b1b95a1a9630befc8b2dc95453f6fb5ca47baa81",
+        "steps": [
+          [
+            "npm",
+            "ci"
+          ],
+          [
+            "npm",
+            "run",
+            "build"
+          ],
+          [
+            "node",
+            "scripts/run.mjs",
+            "--json",
+            "providers"
+          ]
+        ],
+        "expected": "The React view escaped the name and cleared it for the next request.",
+        "scope": "This checks server-rendered output. Browser events, cache subscriptions and permission changes require a mounted test.",
+        "passed": 1,
+        "runtimes": [
+          "v22.24.0",
+          "v24.24.0"
+        ]
+      }
+    },
+    "registry": {
+      "python": {
+        "kind": "repository",
+        "case": "test_bad_coordinate_and_owner",
+        "path": "tests/test_contract.py",
+        "line": 39,
+        "sha256": "8f182751c736f16f144daa88986adff1b3321aa4ec1384dff4f95dbc9da92de8",
+        "steps": [
+          [
+            "python",
+            "-m",
+            "pip",
+            "install",
+            "-e",
+            ".[dev]"
+          ],
+          [
+            "python",
+            "-m",
+            "pip",
+            "check"
+          ],
+          [
+            "python",
+            "-m",
+            "pytest",
+            "-q",
+            "tests/test_contract.py::test_bad_coordinate_and_owner"
+          ]
+        ],
+        "expected": "A reader cannot silently return a record with a different key.",
+        "scope": "No database service or application credentials are required.",
+        "passed": 1,
+        "runtimes": [
+          "Python 3.12.14"
+        ]
+      },
+      "rust": {
+        "kind": "repository",
+        "case": "dispatch_and_reject_mismatches",
+        "path": "tests/contract.rs",
+        "line": 14,
+        "sha256": "df9f514a16985a95068bb39f970e6919129e18d38283a93f7cd6e82619ef5db9",
+        "steps": [
+          [
+            "cargo",
+            "test",
+            "--locked",
+            "--test",
+            "contract",
+            "dispatch_and_reject_mismatches",
+            "--",
+            "--exact"
+          ]
+        ],
+        "expected": "A reader cannot silently return a record with a different key.",
+        "scope": "No database service or application credentials are required.",
+        "passed": 1,
+        "runtimes": [
+          "rustc 1.100.1 (20ddd0171 2026-11-25)"
+        ]
+      },
+      "typescript": {
+        "kind": "consumer",
+        "case": "Can a second reader silently take over?",
+        "path": "examples/registry.mts",
+        "line": 1,
+        "sha256": "3d75b0c0da789447b5ed5dd200b269968d3973450a53568888afeff899ad1fa9",
+        "steps": [
+          [
+            "npm",
+            "ci"
+          ],
+          [
+            "npm",
+            "run",
+            "build"
+          ],
+          [
+            "node",
+            "scripts/run.mjs",
+            "--json",
+            "registry"
+          ]
+        ],
+        "expected": "A second registration failed. The original registry still serves this hub.",
+        "scope": "This covers registry names. Test coordinate lookup and authorization separately when composing a service.",
+        "passed": 1,
+        "runtimes": [
+          "v22.24.0",
+          "v24.24.0"
+        ]
+      }
+    },
+    "schema": {
+      "python": {
+        "kind": "repository",
+        "case": "test_partial",
+        "path": "tests/test_profile.py",
+        "line": 52,
+        "sha256": "451c7ed1ebae1d835f34317b03f51bfc89850ed3cb3bbdd3d275dcd8aca93d6c",
+        "steps": [
+          [
+            "python",
+            "-m",
+            "pip",
+            "install",
+            "-e",
+            ".[dev]"
+          ],
+          [
+            "python",
+            "-m",
+            "pip",
+            "check"
+          ],
+          [
+            "python",
+            "-m",
+            "pytest",
+            "-q",
+            "tests/test_profile.py::test_partial"
+          ]
+        ],
+        "expected": "A projected summary contains only the permitted fields and cannot replace the complete record.",
+        "scope": "No database service or application credentials are required.",
+        "passed": 1,
+        "runtimes": [
+          "Python 3.12.14"
+        ]
+      },
+      "rust": {
+        "kind": "repository",
+        "case": "projection_and_authorized_patch",
+        "path": "tests/profile.rs",
+        "line": 55,
+        "sha256": "162e179c1f16204f1360b69b4ce4a68858d4ec04c8ff86dafe13a3b972703931",
+        "steps": [
+          [
+            "cargo",
+            "test",
+            "--locked",
+            "--test",
+            "profile",
+            "projection_and_authorized_patch",
+            "--",
+            "--exact"
+          ]
+        ],
+        "expected": "A limited view exposes the permitted fields and a patch must respect its grant.",
+        "scope": "No database service or application credentials are required.",
+        "passed": 1,
+        "runtimes": [
+          "rustc 1.100.1 (20ddd0171 2026-11-25)"
+        ]
+      },
+      "typescript": {
+        "kind": "repository",
+        "case": "the JSON Schema rejects a leap second just like the profile",
+        "path": "tests/generator.test.mjs",
+        "line": 79,
+        "sha256": "2d414d505e762b660b4886d293480a96be06304cde199a4c11d39e5724e200f9",
+        "steps": [
+          [
+            "npm",
+            "ci"
+          ],
+          [
+            "npm",
+            "run",
+            "build"
+          ],
+          [
+            "node",
+            "--test",
+            "--test-reporter=tap",
+            "--test-name-pattern=^the JSON Schema rejects a leap second just like the profile$",
+            "tests/generator.test.mjs"
+          ]
+        ],
+        "expected": "The emitted JSON Schema and the profile reject the same invalid time.",
+        "scope": "No database service or application credentials are required.",
+        "passed": 1,
+        "runtimes": [
+          "v22.24.0",
+          "v24.24.0"
+        ]
+      }
+    },
+    "store-codec": {
+      "typescript": {
+        "kind": "repository",
+        "case": "wire format is stable for both included domains, including escaped ids and a deleted record",
+        "path": "tests/codec.test.mjs",
+        "line": 22,
+        "sha256": "d88e92b70bb186441a70466f0ed107e4faaa68aed1a188b52cb5935d34b8f069",
+        "steps": [
+          [
+            "npm",
+            "ci"
+          ],
+          [
+            "npm",
+            "run",
+            "build"
+          ],
+          [
+            "node",
+            "--test",
+            "--test-reporter=tap",
+            "--test-name-pattern=^wire format is stable for both included domains, including escaped ids and a deleted record$",
+            "tests/codec.test.mjs"
+          ]
+        ],
+        "expected": "The encoded record matches the shared wire fixture.",
+        "scope": "No database service or application credentials are required.",
+        "passed": 1,
+        "runtimes": [
+          "v22.24.0",
+          "v24.24.0"
+        ]
+      },
+      "python": {
+        "kind": "repository",
+        "case": "test_wire",
+        "path": "tests/test_codec.py",
+        "line": 23,
+        "sha256": "73e55fb2954527746dbba70ff0c1507ab0ca77ab986c229a21f79b121fa0c463",
+        "steps": [
+          [
+            "python",
+            "-m",
+            "pip",
+            "install",
+            "-e",
+            ".[dev]"
+          ],
+          [
+            "python",
+            "-m",
+            "pip",
+            "check"
+          ],
+          [
+            "python",
+            "-m",
+            "pytest",
+            "-q",
+            "tests/test_codec.py::test_wire"
+          ]
+        ],
+        "expected": "The encoded record matches the shared wire fixture.",
+        "scope": "No database service or application credentials are required.",
+        "passed": 34,
+        "runtimes": [
+          "Python 3.12.14"
+        ]
+      },
+      "rust": {
+        "kind": "repository",
+        "case": "reference_bytes",
+        "path": "tests/codec.rs",
+        "line": 24,
+        "sha256": "499ec97a01228c95f9cdf6680f3ad80f79e57dbf2ec635be843203a49a970719",
+        "steps": [
+          [
+            "cargo",
+            "test",
+            "--locked",
+            "--test",
+            "codec",
+            "reference_bytes",
+            "--",
+            "--exact"
+          ]
+        ],
+        "expected": "The encoded record matches the shared wire fixture.",
+        "scope": "No database service or application credentials are required.",
+        "passed": 1,
+        "runtimes": [
+          "rustc 1.100.1 (20ddd0171 2026-11-25)"
+        ]
+      }
+    },
+    "streamlit": {
+      "python": {
+        "kind": "repository",
+        "case": "test_losing_edit_is_not_retried",
+        "path": "tests/test_panel.py",
+        "line": 67,
+        "sha256": "0d887a590f761575b75d4d583211615f474ecbf617879bf77b287464a13d3998",
+        "steps": [
+          [
+            "python",
+            "-m",
+            "pip",
+            "install",
+            "-e",
+            ".[dev]"
+          ],
+          [
+            "python",
+            "-m",
+            "pip",
+            "check"
+          ],
+          [
+            "python",
+            "-m",
+            "pytest",
+            "-q",
+            "tests/test_panel.py::test_losing_edit_is_not_retried"
+          ]
+        ],
+        "expected": "A losing edit is shown to the operator without automatically repeating the write.",
+        "scope": "Streamlit AppTest exercises a simulated session. Verify real authentication separately.",
+        "passed": 3,
+        "runtimes": [
+          "Python 3.12.14"
+        ]
+      }
+    },
+    "sync": {
+      "python": {
+        "kind": "repository",
+        "case": "test_replay",
+        "path": "tests/test_sync.py",
+        "line": 55,
+        "sha256": "4c468b0fdc12fd0e474cbb9b20a1bea065840e25b024a4cfa856bff2364dccf9",
+        "steps": [
+          [
+            "python",
+            "-m",
+            "pip",
+            "install",
+            "-e",
+            ".[dev]"
+          ],
+          [
+            "python",
+            "-m",
+            "pip",
+            "check"
+          ],
+          [
+            "python",
+            "-m",
+            "pytest",
+            "-q",
+            "tests/test_sync.py::test_replay"
+          ]
+        ],
+        "expected": "A replay refers to an earlier request and cannot apply the same change twice.",
+        "scope": "No database service or application credentials are required.",
+        "passed": 1,
+        "runtimes": [
+          "Python 3.12.14"
+        ]
+      },
+      "rust": {
+        "kind": "repository",
+        "case": "replay_and_rejection",
+        "path": "tests/offline.rs",
+        "line": 44,
+        "sha256": "9ee29df834bd246065e4735b0e60904a7209cac22c25cbefce6fda5635caadfd",
+        "steps": [
+          [
+            "cargo",
+            "test",
+            "--locked",
+            "--test",
+            "offline",
+            "replay_and_rejection",
+            "--",
+            "--exact"
+          ]
+        ],
+        "expected": "A replay refers to an earlier request and cannot apply the same change twice.",
+        "scope": "No database service or application credentials are required.",
+        "passed": 1,
+        "runtimes": [
+          "rustc 1.100.1 (20ddd0171 2026-11-25)"
+        ]
+      },
+      "typescript": {
+        "kind": "repository",
+        "case": "replay after later changes returns the original outcome without another write",
+        "path": "tests/reconcile.test.mjs",
+        "line": 44,
+        "sha256": "a38adf07e692fa0a5d9b58dba1877a228fd750bed8d84f6160a29e91db14ab25",
+        "steps": [
+          [
+            "npm",
+            "ci"
+          ],
+          [
+            "npm",
+            "run",
+            "build"
+          ],
+          [
+            "node",
+            "--test",
+            "--test-reporter=tap",
+            "--test-name-pattern=^replay after later changes returns the original outcome without another write$",
+            "tests/reconcile.test.mjs"
+          ]
+        ],
+        "expected": "A replay refers to an earlier request and cannot apply the same change twice.",
+        "scope": "No database service or application credentials are required.",
+        "passed": 1,
+        "runtimes": [
+          "v22.24.0",
+          "v24.24.0"
+        ]
+      }
+    },
+    "time": {
+      "python": {
+        "kind": "repository",
+        "case": "test_finite_correction",
+        "path": "tests/test_time.py",
+        "line": 74,
+        "sha256": "01f2a7ed02fde55742c22b41a807ca64f3813f20514e25174bd8ed1d681be979",
+        "steps": [
+          [
+            "python",
+            "-m",
+            "pip",
+            "install",
+            "-e",
+            ".[dev]"
+          ],
+          [
+            "python",
+            "-m",
+            "pip",
+            "check"
+          ],
+          [
+            "python",
+            "-m",
+            "pytest",
+            "-q",
+            "tests/test_time.py::test_finite_correction"
+          ]
+        ],
+        "expected": "An expiring correction reveals the earlier value at its upper boundary.",
+        "scope": "No database service or application credentials are required.",
+        "passed": 1,
+        "runtimes": [
+          "Python 3.12.14"
+        ]
+      },
+      "rust": {
+        "kind": "repository",
+        "case": "expiry",
+        "path": "tests/ledger.rs",
+        "line": 92,
+        "sha256": "958dd8d7f9881423a9c3b77f78bfd530e2a01e92ad8fbfaea3bd9c6c214096dc",
+        "steps": [
+          [
+            "cargo",
+            "test",
+            "--locked",
+            "--test",
+            "ledger",
+            "expiry",
+            "--",
+            "--exact"
+          ]
+        ],
+        "expected": "An expiring correction reveals the earlier value at its upper boundary.",
+        "scope": "No database service or application credentials are required.",
+        "passed": 1,
+        "runtimes": [
+          "rustc 1.100.1 (20ddd0171 2026-11-25)"
+        ]
+      },
+      "typescript": {
+        "kind": "repository",
+        "case": "a finite correction expires and reveals the prior belief",
+        "path": "tests/time.test.mjs",
+        "line": 84,
+        "sha256": "c8527cee5a2df23f1e2060f47fa56532a90add70251ba53d53e8ec089f9cad93",
+        "steps": [
+          [
+            "npm",
+            "ci"
+          ],
+          [
+            "npm",
+            "run",
+            "build"
+          ],
+          [
+            "node",
+            "--test",
+            "--test-reporter=tap",
+            "--test-name-pattern=^a finite correction expires and reveals the prior belief$",
+            "tests/time.test.mjs"
+          ]
+        ],
+        "expected": "An expiring correction reveals the earlier value at its upper boundary.",
+        "scope": "No database service or application credentials are required.",
+        "passed": 1,
+        "runtimes": [
+          "v22.24.0",
+          "v24.24.0"
+        ]
+      }
+    },
+    "types": {
+      "python": {
+        "kind": "repository",
+        "case": "test_portable_keys",
+        "path": "tests/test_contract.py",
+        "line": 14,
+        "sha256": "f7313ad0d821d39a78d42b96cf68c913eff5c3c823094f59f87403af1fbab68e",
+        "steps": [
+          [
+            "python",
+            "-m",
+            "pip",
+            "install",
+            "-e",
+            ".[dev]"
+          ],
+          [
+            "python",
+            "-m",
+            "pip",
+            "check"
+          ],
+          [
+            "python",
+            "-m",
+            "pytest",
+            "-q",
+            "tests/test_contract.py::test_portable_keys"
+          ]
+        ],
+        "expected": "Full keys round-trip through the portable test cases with type and location intact.",
+        "scope": "No database service or application credentials are required.",
+        "passed": 7,
+        "runtimes": [
+          "Python 3.12.14"
+        ]
+      },
+      "rust": {
+        "kind": "repository",
+        "case": "key_corpus",
+        "path": "tests/contract.rs",
+        "line": 8,
+        "sha256": "28357867cecaae3d4ceba9d9d110885ff301e89e7fcfca855ffe6711dc7bb227",
+        "steps": [
+          [
+            "cargo",
+            "test",
+            "--locked",
+            "--test",
+            "contract",
+            "key_corpus",
+            "--",
+            "--exact"
+          ]
+        ],
+        "expected": "Full keys round-trip through the portable test cases with type and location intact.",
+        "scope": "No database service or application credentials are required.",
+        "passed": 1,
+        "runtimes": [
+          "rustc 1.100.1 (20ddd0171 2026-11-25)"
+        ]
+      },
+      "typescript": {
+        "kind": "consumer",
+        "case": "Which record owns number zero?",
+        "path": "examples/types.mts",
+        "line": 1,
+        "sha256": "82e1ec8b90d9aec24306559bf909dc5ddca4f21df66b70a151f639395a3e82f5",
+        "steps": [
+          [
+            "npm",
+            "ci"
+          ],
+          [
+            "npm",
+            "run",
+            "build"
+          ],
+          [
+            "node",
+            "scripts/run.mjs",
+            "--json",
+            "types"
+          ]
+        ],
+        "expected": "Player mira has registration 0 in Harbor’s 2026 season.",
+        "scope": "The type guards distinguish shapes. Validation of incoming data and authority over the team belong to the application.",
+        "passed": 1,
+        "runtimes": [
+          "v22.24.0",
+          "v24.24.0"
+        ]
+      }
+    },
+    "validation": {
+      "python": {
+        "kind": "repository",
+        "case": "test_owner_and_coordinate",
+        "path": "tests/test_contract.py",
+        "line": 39,
+        "sha256": "a9d908e501818c3591ac86926496c679398c408a8b6993a79863309fdce563d3",
+        "steps": [
+          [
+            "python",
+            "-m",
+            "pip",
+            "install",
+            "-e",
+            ".[dev]"
+          ],
+          [
+            "python",
+            "-m",
+            "pip",
+            "check"
+          ],
+          [
+            "python",
+            "-m",
+            "pytest",
+            "-q",
+            "tests/test_contract.py::test_owner_and_coordinate"
+          ]
+        ],
+        "expected": "A record and the requested coordinate must agree all the way to the owner.",
+        "scope": "No database service or application credentials are required.",
+        "passed": 1,
+        "runtimes": [
+          "Python 3.12.14"
+        ]
+      },
+      "rust": {
+        "kind": "repository",
+        "case": "scope_and_identity",
+        "path": "tests/contract.rs",
+        "line": 22,
+        "sha256": "9f0b37a022c28b756f4f8f914b403ac7cd9f3cb286c03dde02e77bf744c1acc7",
+        "steps": [
+          [
+            "cargo",
+            "test",
+            "--locked",
+            "--test",
+            "contract",
+            "scope_and_identity",
+            "--",
+            "--exact"
+          ]
+        ],
+        "expected": "A record and the requested coordinate must agree all the way to the owner.",
+        "scope": "No database service or application credentials are required.",
+        "passed": 1,
+        "runtimes": [
+          "rustc 1.100.1 (20ddd0171 2026-11-25)"
+        ]
+      },
+      "typescript": {
+        "kind": "consumer",
+        "case": "What if the parents arrive in URL order?",
+        "path": "examples/validation.mts",
+        "line": 1,
+        "sha256": "ba39b44127868645b25ed122d09ff2f086d54cf2af8e230491c6019da536b7bf",
+        "steps": [
+          [
+            "npm",
+            "ci"
+          ],
+          [
+            "npm",
+            "run",
+            "build"
+          ],
+          [
+            "node",
+            "scripts/run.mjs",
+            "--json",
+            "validation"
+          ]
+        ],
+        "expected": "Zero passed. A reversed parent chain failed before storage.",
+        "scope": "The negative case produces an expected order diagnostic. Correct structure alone cannot establish ownership.",
+        "passed": 1,
+        "runtimes": [
+          "v22.24.0",
+          "v24.24.0"
+        ]
+      }
+    },
+    "vue": {
+      "typescript": {
+        "kind": "repository",
+        "case": "the newest context wins even if a transport ignores cancellation",
+        "path": "tests/views.test.mjs",
+        "line": 37,
+        "sha256": "e1f05bbb8b8a77c8c8d5e46635f12bfad0478cefc7bb50832fbce19915940d5d",
+        "steps": [
+          [
+            "npm",
+            "ci"
+          ],
+          [
+            "npm",
+            "run",
+            "build"
+          ],
+          [
+            "node",
+            "--test",
+            "--test-reporter=tap",
+            "--test-name-pattern=^the newest context wins even if a transport ignores cancellation$",
+            "tests/views.test.mjs"
+          ]
+        ],
+        "expected": "A late reply cannot replace the latest selection, even when the transport ignores cancellation.",
+        "scope": "The component test uses a controlled reader. Confirm the interaction in a deployed browser separately.",
+        "passed": 1,
+        "runtimes": [
+          "v22.24.0",
+          "v24.24.0"
+        ]
       }
     }
   }

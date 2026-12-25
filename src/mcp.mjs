@@ -9,6 +9,7 @@ import {
   catalog,
   plan,
   explain,
+  recipe,
   languages,
   goals,
   selectionSchema,
@@ -21,6 +22,15 @@ const annotations = {
   destructiveHint: false,
   idempotentHint: true,
   openWorldHint: false,
+};
+const roleAndLanguage = {
+  type: "object",
+  additionalProperties: false,
+  required: ["role", "language"],
+  properties: {
+    role: { type: "string", enum: Object.keys(catalog.roles) },
+    language: { type: "string", enum: Object.keys(languages) },
+  },
 };
 const tools = [
   {
@@ -37,15 +47,7 @@ const tools = [
     name: "fjell_explain",
     description:
       "Read the chosen role's benefits, limits, acceptance probe and release evidence in one language. Also reports unavailable implementations.",
-    inputSchema: {
-      type: "object",
-      additionalProperties: false,
-      required: ["role", "language"],
-      properties: {
-        role: { type: "string", enum: Object.keys(catalog.roles) },
-        language: { type: "string", enum: Object.keys(languages) },
-      },
-    },
+    inputSchema: roleAndLanguage,
     annotations,
   },
   {
@@ -63,6 +65,13 @@ const tools = [
     },
     annotations,
   },
+  {
+    name: "fjell_recipe",
+    description:
+      "Find a tested example or source test by role and language. Returns exact project and package revisions, prerequisites, argument lists, expected observation, limits and a separate application test to propose. Reference only. Does not execute commands or access any project.",
+    inputSchema: roleAndLanguage,
+    annotations,
+  },
 ];
 const server = new Server(
   { name: "fjell-navigator", version: catalog.version },
@@ -75,13 +84,16 @@ server.setRequestHandler(CallToolRequestSchema, async (request) => {
     let value;
     if (name === "fjell_choose") value = plan(args);
     else if (
-      name === "fjell_explain" &&
+      (name === "fjell_explain" || name === "fjell_recipe") &&
       args &&
       Object.keys(args).length === 2 &&
       Object.hasOwn(args, "role") &&
       Object.hasOwn(args, "language")
     )
-      value = explain(args.role, args.language);
+      value =
+        name === "fjell_recipe"
+          ? recipe(args.role, args.language)
+          : explain(args.role, args.language);
     else if (
       name === "fjell_read" &&
       args &&
