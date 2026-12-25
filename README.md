@@ -51,7 +51,9 @@ The CLI reads one UTF-8 JSON object of at most 4,096 bytes from standard input. 
 
 The roster can have two editors. An edit by one must survive the second editor’s stale save. This is the first topic suggested by the plan.
 
-Run `node src/cli.mjs read concurrency`. It returns the question, a proposed test and a short reading path through the [Fjell Field Library](https://github.com/fjellgrunn/books). Compare a stale edit in Python with two independent SQLite connections in Rust. Reopen the file and check the other 26 records. This establishes what to test. Run the equivalent check against the chosen adapter before claiming the same guarantee.
+Run `node src/cli.mjs read concurrency`. It returns the question, a proposed test and a short reading path through the [Fjell Field Library](https://github.com/fjellgrunn/books). Save 1300 cents in account A, then attempt a second change based on the earlier 1250. Expect a conflict. Check that B still has 900. Compare Python and Rust, then run the same check against your chosen adapter.
+
+For a first lookup, try [one entry in two accounts](https://getfjell.com/library/html/quickstart.html#task-1) or run `node src/cli.mjs read relay`. Pick the page for Node.js, Python or Rust.
 
 Each plan offers up to three topic codes. Each available implementation includes a topic too. `node src/cli.mjs topics` lists all ten questions. The index works offline and includes page numbers, source ranges and excerpt digests. The optional links open the complete text.
 

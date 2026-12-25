@@ -36,7 +36,7 @@ Check exact package versions and registry integrity, or pinned source revisions,
 ## Match a recommendation to a chapter
 
 1. Run `node src/cli.mjs topics` and `node src/cli.mjs read identity`. Use your expected parent chain before you inspect the returned record.
-2. From the roster plan, use `read concurrency` for a stale change, `read relay` for other readers and `read frontend` for the operator’s view. A reading path names a problem and an experiment. The recommended adapter may differ from the one in the chapter.
+2. Use `read concurrency` for a stale change, `read relay` to compare three readers of one file and `read frontend` to limit the fields shown on screen. The second edition uses two accounts with the same entry number. The recommended adapter may differ from the one in the chapter.
 3. Review the linked lines in [the books repository](https://github.com/fjellgrunn/books). In a checked-out edition, `python scripts/lookup.py concurrency --include-text` reads the text and examples without a network request. Compare tests of the actual driver with the chapter’s assumptions.
 4. Report what was observed separately from expected results. If a store cannot supply the required guarantee, return that gap to the planner.
 
