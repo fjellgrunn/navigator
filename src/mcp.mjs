@@ -12,6 +12,8 @@ import {
   languages,
   goals,
   selectionSchema,
+  topics,
+  reading,
 } from "./index.mjs";
 
 const annotations = {
@@ -46,6 +48,21 @@ const tools = [
     },
     annotations,
   },
+  {
+    name: "fjell_read",
+    description:
+      "Get a reading path for an engineering question. Returns relevant book chapters, code links, and a proposed test. Reads the local index only. " +
+      Object.entries(topics)
+        .map(([code, q]) => code + " = " + q)
+        .join(" "),
+    inputSchema: {
+      type: "object",
+      additionalProperties: false,
+      required: ["topic"],
+      properties: { topic: { type: "string", enum: Object.keys(topics) } },
+    },
+    annotations,
+  },
 ];
 const server = new Server(
   { name: "fjell-navigator", version: catalog.version },
@@ -65,6 +82,13 @@ server.setRequestHandler(CallToolRequestSchema, async (request) => {
       Object.hasOwn(args, "language")
     )
       value = explain(args.role, args.language);
+    else if (
+      name === "fjell_read" &&
+      args &&
+      Object.keys(args).length === 1 &&
+      Object.hasOwn(args, "topic")
+    )
+      value = reading(args.topic);
     else throw new Error();
     return {
       content: [{ type: "text", text: JSON.stringify(value) }],
@@ -76,7 +100,7 @@ server.setRequestHandler(CallToolRequestSchema, async (request) => {
       content: [
         {
           type: "text",
-          text: "Use only the listed operation codes, languages and component roles. Do not submit records.",
+          text: "Use only the listed operation codes, languages, component roles and topics. Do not submit records.",
         },
       ],
     };

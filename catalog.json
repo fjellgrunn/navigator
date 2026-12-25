@@ -1,6 +1,6 @@
 {
   "format": "fjell.catalog/1",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "guide": "https://getfjell.com/",
   "roles": {
     "bridge": {
@@ -54,7 +54,8 @@
           "version": "0.1.0",
           "distribution": "source"
         }
-      }
+      },
+      "topic": "migration"
     },
     "cache": {
       "title": "Application cache",
@@ -104,9 +105,19 @@
           "repository": "https://github.com/fjellgrunn/cache",
           "version": "5.1.0",
           "distribution": "npm",
-          "release": "https://www.npmjs.com/package/@fjell/cache/v/5.1.0"
+          "release": "https://www.npmjs.com/package/@fjell/cache/v/5.1.0",
+          "runtimePins": {
+            "client-api": "5.1.0",
+            "core": "5.0.1",
+            "http-api": "5.0.1",
+            "logging": "5.0.1",
+            "registry": "5.0.1",
+            "types": "5.0.0",
+            "validation": "5.0.1"
+          }
         }
-      }
+      },
+      "topic": "cache"
     },
     "client-api": {
       "title": "Remote reader",
@@ -160,9 +171,18 @@
           "repository": "https://github.com/fjellgrunn/client-api",
           "version": "5.1.0",
           "distribution": "npm",
-          "release": "https://www.npmjs.com/package/@fjell/client-api/v/5.1.0"
+          "release": "https://www.npmjs.com/package/@fjell/client-api/v/5.1.0",
+          "runtimePins": {
+            "core": "5.0.1",
+            "http-api": "5.0.1",
+            "logging": "5.0.1",
+            "registry": "5.0.1",
+            "types": "5.0.0",
+            "validation": "5.0.1"
+          }
         }
-      }
+      },
+      "topic": "api"
     },
     "common-config": {
       "title": "TypeScript tooling",
@@ -179,7 +199,8 @@
           "distribution": "npm",
           "release": "https://www.npmjs.com/package/@fjell/common-config/v/1.1.44"
         }
-      }
+      },
+      "topic": "adoption"
     },
     "contracts": {
       "title": "Answer checks",
@@ -232,7 +253,8 @@
           "version": "0.1.0",
           "distribution": "source"
         }
-      }
+      },
+      "topic": "migration"
     },
     "core": {
       "title": "Core operations",
@@ -272,14 +294,20 @@
             "types",
             "validation"
           ],
-          "integrity": "sha512-W0CyrJXY5RlegIv25NIKrm++mLgvWW19H8TzrNRPAB7IlPsCKjxHmyg2QAdAins5NQ79OiFKJk+ABi+syCxVIQ==",
+          "integrity": "sha512-QqtmWhnNa+wwNPbwx2Zy26h/An7YCqhFqqCKAJcWDPb8O9ebmgEs7CxIoDUhuCf86vQxGoq2P5SF4kVuG2hmPw==",
           "package": "@fjell/core",
           "repository": "https://github.com/fjellgrunn/core",
-          "version": "5.0.1",
+          "version": "5.0.2",
           "distribution": "npm",
-          "release": "https://www.npmjs.com/package/@fjell/core/v/5.0.1"
+          "release": "https://www.npmjs.com/package/@fjell/core/v/5.0.2",
+          "runtimePins": {
+            "logging": "5.0.1",
+            "types": "5.0.0",
+            "validation": "5.0.2"
+          }
         }
-      }
+      },
+      "topic": "identity"
     },
     "express-router": {
       "title": "HTTP endpoint",
@@ -334,9 +362,18 @@
           "repository": "https://github.com/fjellgrunn/express-router",
           "version": "5.0.1",
           "distribution": "npm",
-          "release": "https://www.npmjs.com/package/@fjell/express-router/v/5.0.1"
+          "release": "https://www.npmjs.com/package/@fjell/express-router/v/5.0.1",
+          "runtimePins": {
+            "core": "5.0.1",
+            "lib": "5.0.1",
+            "logging": "5.0.1",
+            "registry": "5.0.1",
+            "types": "5.0.0",
+            "validation": "5.0.1"
+          }
         }
-      }
+      },
+      "topic": "api"
     },
     "graph-api": {
       "title": "Graph queries",
@@ -385,7 +422,8 @@
           "version": "0.1.0-alpha.1",
           "distribution": "preview"
         }
-      }
+      },
+      "topic": "api"
     },
     "graph-planner": {
       "title": "Read planning",
@@ -438,7 +476,8 @@
           "version": "0.1.0",
           "distribution": "source"
         }
-      }
+      },
+      "topic": "api"
     },
     "http-api": {
       "title": "HTTP contract",
@@ -482,9 +521,16 @@
           "repository": "https://github.com/fjellgrunn/http-api",
           "version": "5.0.1",
           "distribution": "npm",
-          "release": "https://www.npmjs.com/package/@fjell/http-api/v/5.0.1"
+          "release": "https://www.npmjs.com/package/@fjell/http-api/v/5.0.1",
+          "runtimePins": {
+            "core": "5.0.1",
+            "logging": "5.0.1",
+            "types": "5.0.0",
+            "validation": "5.0.1"
+          }
         }
-      }
+      },
+      "topic": "api"
     },
     "lib": {
       "title": "Domain library",
@@ -530,14 +576,22 @@
             "types",
             "validation"
           ],
-          "integrity": "sha512-dWlKCtnN+IZQVE+5ixboWwMOLwovGE6+lfMsEGfVY9oefLAdpW0Cdz03bf8dHX8FgJM5NCG8Tm0ILDfEpOtOjA==",
+          "integrity": "sha512-EEVnuPZB297siTbqmMNmhzUo7ivH841Uum05hf683GyPMkyAPAaDcZpAnOIszOV6dcud6hFdwvaKhjpGM9MI9w==",
           "package": "@fjell/lib",
           "repository": "https://github.com/fjellgrunn/lib",
-          "version": "5.0.1",
+          "version": "5.0.3",
           "distribution": "npm",
-          "release": "https://www.npmjs.com/package/@fjell/lib/v/5.0.1"
+          "release": "https://www.npmjs.com/package/@fjell/lib/v/5.0.3",
+          "runtimePins": {
+            "core": "5.0.2",
+            "logging": "5.0.1",
+            "registry": "5.0.2",
+            "types": "5.0.0",
+            "validation": "5.0.2"
+          }
         }
-      }
+      },
+      "topic": "create"
     },
     "lib-duckdb": {
       "title": "DuckDB",
@@ -599,7 +653,8 @@
           "example": "https://github.com/fjellgrunn/rust-lib-duckdb/blob/25626dd6c0647f65b3511b30447deadc88f29a8a/examples/demo.rs",
           "expected": "The November edition contains five Items. Two entries in the same statement sum to −3550 USD minor units. Neither the account nor the merchant contributes to the sum."
         }
-      }
+      },
+      "topic": "report"
     },
     "lib-firestore": {
       "title": "Firestore",
@@ -653,9 +708,18 @@
           "repository": "https://github.com/fjellgrunn/lib-firestore",
           "version": "5.0.0",
           "distribution": "npm",
-          "release": "https://www.npmjs.com/package/@fjell/lib-firestore/v/5.0.0"
+          "release": "https://www.npmjs.com/package/@fjell/lib-firestore/v/5.0.0",
+          "runtimePins": {
+            "core": "5.0.0",
+            "lib": "5.0.0",
+            "logging": "5.0.0",
+            "registry": "5.0.0",
+            "types": "5.0.0",
+            "validation": "5.0.0"
+          }
         }
-      }
+      },
+      "topic": "create"
     },
     "lib-fs": {
       "title": "Filesystem",
@@ -701,14 +765,23 @@
             "registry",
             "types"
           ],
-          "integrity": "sha512-ZxQ7sA+2EjvtjDwp1Bymxz8oRwQkzHtngjtmbbmJHgrSXv96E40zfgsSr9ziG3O+W4bP+Z8OLKmD5PkgFFkP4A==",
+          "integrity": "sha512-Itny3iERuC8209VOdVXfrhlyIbfsMXFFg2dw4kCmw1TR/tRoQ3fMT0TQP1QS5CE1qqCy0anEa3cFUFhR0xia5w==",
           "package": "@fjell/lib-fs",
           "repository": "https://github.com/fjellgrunn/lib-fs",
-          "version": "5.0.0",
+          "version": "5.0.1",
           "distribution": "npm",
-          "release": "https://www.npmjs.com/package/@fjell/lib-fs/v/5.0.0"
+          "release": "https://www.npmjs.com/package/@fjell/lib-fs/v/5.0.1",
+          "runtimePins": {
+            "core": "5.0.2",
+            "lib": "5.0.3",
+            "logging": "5.0.1",
+            "registry": "5.0.2",
+            "types": "5.0.0",
+            "validation": "5.0.2"
+          }
         }
-      }
+      },
+      "topic": "create"
     },
     "lib-gcs": {
       "title": "Cloud Storage",
@@ -761,9 +834,18 @@
           "repository": "https://github.com/fjellgrunn/lib-gcs",
           "version": "5.0.1",
           "distribution": "npm",
-          "release": "https://www.npmjs.com/package/@fjell/lib-gcs/v/5.0.1"
+          "release": "https://www.npmjs.com/package/@fjell/lib-gcs/v/5.0.1",
+          "runtimePins": {
+            "core": "5.0.0",
+            "lib": "5.0.0",
+            "logging": "5.0.0",
+            "registry": "5.0.0",
+            "types": "5.0.0",
+            "validation": "5.0.0"
+          }
         }
-      }
+      },
+      "topic": "create"
     },
     "lib-mongodb": {
       "title": "MongoDB",
@@ -825,7 +907,8 @@
           "example": "https://github.com/fjellgrunn/rust-lib-mongodb/blob/b254b20370e0614f7366bd2e2b98f822489117bc/examples/demo.rs",
           "expected": "The first team’s 2026 season returns shirts 7, 1, 9 and 4 in token order. This page includes historical registrations, including ones that have ended."
         }
-      }
+      },
+      "topic": "concurrency"
     },
     "lib-redis": {
       "title": "Redis",
@@ -887,7 +970,8 @@
           "example": "https://github.com/fjellgrunn/rust-lib-redis/blob/3b10ca18e5c45938c74a86af96ea6a2355d3b3d4/examples/demo.rs",
           "expected": "The example updates registration zero to shirt 17, reads it back and removes only its own matching record."
         }
-      }
+      },
+      "topic": "cache"
     },
     "lib-sequelize": {
       "title": "Relational storage",
@@ -939,9 +1023,18 @@
           "repository": "https://github.com/fjellgrunn/lib-sequelize",
           "version": "5.2.0",
           "distribution": "npm",
-          "release": "https://www.npmjs.com/package/@fjell/lib-sequelize/v/5.2.0"
+          "release": "https://www.npmjs.com/package/@fjell/lib-sequelize/v/5.2.0",
+          "runtimePins": {
+            "core": "5.0.1",
+            "lib": "5.0.1",
+            "logging": "5.0.1",
+            "registry": "5.0.1",
+            "types": "5.0.0",
+            "validation": "5.0.1"
+          }
         }
-      }
+      },
+      "topic": "concurrency"
     },
     "logging": {
       "title": "Operation logging",
@@ -978,9 +1071,11 @@
           "repository": "https://github.com/fjellgrunn/logging",
           "version": "5.0.1",
           "distribution": "npm",
-          "release": "https://www.npmjs.com/package/@fjell/logging/v/5.0.1"
+          "release": "https://www.npmjs.com/package/@fjell/logging/v/5.0.1",
+          "runtimePins": {}
         }
-      }
+      },
+      "topic": "api"
     },
     "providers": {
       "title": "React providers",
@@ -1001,9 +1096,20 @@
           "repository": "https://github.com/fjellgrunn/providers",
           "version": "5.1.0",
           "distribution": "npm",
-          "release": "https://www.npmjs.com/package/@fjell/providers/v/5.1.0"
+          "release": "https://www.npmjs.com/package/@fjell/providers/v/5.1.0",
+          "runtimePins": {
+            "cache": "5.1.0",
+            "client-api": "5.1.0",
+            "core": "5.0.1",
+            "http-api": "5.0.1",
+            "logging": "5.0.1",
+            "registry": "5.0.1",
+            "types": "5.0.0",
+            "validation": "5.0.1"
+          }
         }
-      }
+      },
+      "topic": "frontend"
     },
     "registry": {
       "title": "Reader registry",
@@ -1047,14 +1153,21 @@
             "logging",
             "types"
           ],
-          "integrity": "sha512-/Mxkng+zOn4zloZJUKaBF1Q8E/JUeMB7bpHMl7qxUHo7rU/kPOqbDIoXjBYIWhuDLpuXa7YXyN1WARntGkQ00A==",
+          "integrity": "sha512-6JLDl6C18WEWKeyp/7Ae0vsXhKC5ECkZXIUBwLOWZV+xMcxUVwGHJhD47QoZnK820FKWdfeu16N5lWXlNvc04Q==",
           "package": "@fjell/registry",
           "repository": "https://github.com/fjellgrunn/registry",
-          "version": "5.0.1",
+          "version": "5.0.2",
           "distribution": "npm",
-          "release": "https://www.npmjs.com/package/@fjell/registry/v/5.0.1"
+          "release": "https://www.npmjs.com/package/@fjell/registry/v/5.0.2",
+          "runtimePins": {
+            "core": "5.0.2",
+            "logging": "5.0.1",
+            "types": "5.0.0",
+            "validation": "5.0.2"
+          }
         }
-      }
+      },
+      "topic": "identity"
     },
     "schema": {
       "title": "Portable schema",
@@ -1101,7 +1214,8 @@
           "version": "0.1.0",
           "distribution": "source"
         }
-      }
+      },
+      "topic": "api"
     },
     "store-codec": {
       "title": "Storage format",
@@ -1159,7 +1273,8 @@
           "example": "https://github.com/fjellgrunn/rust-store-codec/blob/76282c99f10e72a7dcf1d3153a267ee9643e9eec/examples/demo.rs",
           "expected": "The example returns five rows and reads −1250 minor units from entry zero in statement 2026-11, account acct-7."
         }
-      }
+      },
+      "topic": "relay"
     },
     "streamlit": {
       "title": "Streamlit panels",
@@ -1187,7 +1302,8 @@
           "example": "https://github.com/fjellgrunn/python-streamlit/blob/a6a1ef28022ed985bed86a4cab02f9c3bfcc9fe9/examples/demo.py",
           "expected": "Change Harbor’s first shirt from 7 to 17. The match sheet stays at 7, Summit’s registration zero stays at 7, and switching off coach access removes the form."
         }
-      }
+      },
+      "topic": "frontend"
     },
     "sync": {
       "title": "Offline edits",
@@ -1240,7 +1356,8 @@
           "version": "0.1.0",
           "distribution": "source"
         }
-      }
+      },
+      "topic": "concurrency"
     },
     "time": {
       "title": "Two clocks",
@@ -1293,7 +1410,8 @@
           "version": "0.1.0",
           "distribution": "source"
         }
-      }
+      },
+      "topic": "report"
     },
     "types": {
       "title": "Item identity",
@@ -1330,9 +1448,11 @@
           "repository": "https://github.com/fjellgrunn/types",
           "version": "5.0.0",
           "distribution": "npm",
-          "release": "https://www.npmjs.com/package/@fjell/types/v/5.0.0"
+          "release": "https://www.npmjs.com/package/@fjell/types/v/5.0.0",
+          "runtimePins": {}
         }
-      }
+      },
+      "topic": "identity"
     },
     "validation": {
       "title": "Input validation",
@@ -1371,14 +1491,19 @@
             "logging",
             "types"
           ],
-          "integrity": "sha512-MGLu8fEuvCfsh8QV8B9UfAYNuhhDuP0n5ycNDj8ArQUliq9aKujCGcbQT2IfNBCRVt1yDZbbwKp//LXUy6zDTw==",
+          "integrity": "sha512-oOIyWU9RjSocEQPmu7IU47Ezy9CggxglvkXSUB4yanKAsnepEJX97RVUuufE3Cjq59snQOMim12UCKG3bCYCJA==",
           "package": "@fjell/validation",
           "repository": "https://github.com/fjellgrunn/validation",
-          "version": "5.0.1",
+          "version": "5.0.2",
           "distribution": "npm",
-          "release": "https://www.npmjs.com/package/@fjell/validation/v/5.0.1"
+          "release": "https://www.npmjs.com/package/@fjell/validation/v/5.0.2",
+          "runtimePins": {
+            "logging": "5.0.1",
+            "types": "5.0.0"
+          }
         }
-      }
+      },
+      "topic": "identity"
     },
     "vue": {
       "title": "Vue readers",
@@ -1402,7 +1527,8 @@
           "example": "https://github.com/fjellgrunn/vue/blob/2772c0efc25190556ab2c3eb3977896e39c396ee/examples/demo.mjs",
           "expected": "The server example prints `<span>7</span>`. In the Vite demo, switch to Summit FC, then press **Race two reads**. The older reply arrives last. Eli Nord still holds Summit’s registration zero. [Open the component](examples/Sheet.vue) to see how it works."
         }
-      }
+      },
+      "topic": "frontend"
     }
   },
   "resources": {
@@ -1481,6 +1607,825 @@
       "agent": "https://github.com/fjellgrunn/example-matchday/blob/12bcbc6f7cb111b7b8f50816b6966fbb22266a70/AGENTS.md",
       "playbook": "https://github.com/fjellgrunn/example-matchday/blob/12bcbc6f7cb111b7b8f50816b6966fbb22266a70/docs/playbooks.md",
       "check": "https://github.com/fjellgrunn/example-matchday/actions/runs/51710840959"
+    },
+    "example-crossing": {
+      "repository": "https://github.com/fjellgrunn/example-crossing",
+      "commit": "1c582780956f10150c80ed210606f425bb8afe2b",
+      "release": "https://github.com/fjellgrunn/example-crossing/releases/tag/v0.1.0",
+      "agent": "https://github.com/fjellgrunn/example-crossing/blob/1c582780956f10150c80ed210606f425bb8afe2b/AGENTS.md",
+      "playbook": "https://github.com/fjellgrunn/example-crossing/blob/1c582780956f10150c80ed210606f425bb8afe2b/docs/playbooks.md",
+      "check": "https://github.com/fjellgrunn/example-crossing/actions/runs/51725657535"
+    },
+    "books": {
+      "repository": "https://github.com/fjellgrunn/books",
+      "commit": "e4ef3425131cf06948bfc4de3b679f9211d00ed8",
+      "release": "https://github.com/fjellgrunn/books/releases/tag/v0.1.0",
+      "agent": "https://github.com/fjellgrunn/books/blob/e4ef3425131cf06948bfc4de3b679f9211d00ed8/AGENTS.md",
+      "playbook": "https://github.com/fjellgrunn/books/blob/e4ef3425131cf06948bfc4de3b679f9211d00ed8/docs/playbooks.md",
+      "check": "https://github.com/fjellgrunn/books/actions/runs/51728128897"
+    }
+  },
+  "library": {
+    "author": "Timothy O'Brien",
+    "publisher": "Discursive",
+    "edition": 1,
+    "source": "https://github.com/fjellgrunn/books/tree/v0.1.0",
+    "routes": {
+      "adoption": {
+        "question": "Would Fjell help here?",
+        "why": "Look for one business answer that crosses a boundary and risks changing meaning. Keep a single simple representation if it already answers the question.",
+        "probe": "Ask which proven mistake another abstraction would prevent. If none, stop before adding dependencies.",
+        "chapters": [
+          "overview/15",
+          "quickstart/14",
+          "overview/14"
+        ]
+      },
+      "identity": {
+        "question": "Should this be an Item, a PItem or a CItem?",
+        "why": "A contained Item gets meaning from its owner path. A reference can point to something that survives a transfer.",
+        "probe": "Read registration zero in both clubs. Resolve the players separately. Move one registration into the wrong season and require rejection.",
+        "chapters": [
+          "overview/2",
+          "overview/3",
+          "overview/4",
+          "python/4",
+          "rust/5"
+        ]
+      },
+      "migration": {
+        "question": "Can we move the same records between documents and tables?",
+        "why": "Restore the exact Item from a database representation, then compare both the full set and an application answer.",
+        "probe": "Run crossing.py and check every key, all eight SQL registrations and the historical player, then exercise the misplaced document.",
+        "chapters": [
+          "overview/5",
+          "overview/6",
+          "overview/7",
+          "overview/8",
+          "overview/9",
+          "overview/14"
+        ]
+      },
+      "relay": {
+        "question": "Can a different language read my data?",
+        "why": "A single shared packet exercises both implementations with an expected key independent of its body.",
+        "probe": "Run the nine ordered pairs. Each recipient must preserve entry 0 and reject an expected key of 1.",
+        "chapters": [
+          "quickstart/1",
+          "quickstart/7",
+          "quickstart/8",
+          "quickstart/9",
+          "quickstart/12",
+          "quickstart/13"
+        ]
+      },
+      "create": {
+        "question": "Is it safe to repeat a create?",
+        "why": "A lost acknowledgement makes the outcome uncertain. A second create must preserve the first value.",
+        "probe": "Submit shirt 99 under the existing key. Require the specific duplicate outcome and reread the original 7.",
+        "chapters": [
+          "overview/10",
+          "node/9",
+          "node/15",
+          "rust/6"
+        ]
+      },
+      "api": {
+        "question": "Which fields and identifiers should cross a public interface?",
+        "why": "Name a projection and check permissions before fetching a cached answer. The visible key is part of the disclosure.",
+        "probe": "Warm the Harbor card. Require only the key and roster envelope and reject Summit. Check the storage read count.",
+        "chapters": [
+          "node/5",
+          "node/10",
+          "node/11",
+          "node/12",
+          "node/13",
+          "python/8"
+        ]
+      },
+      "cache": {
+        "question": "Which copies need to change when an edit succeeds?",
+        "why": "Live answers and closed editions have different lifetimes. A late fill must preserve scope and the selected version.",
+        "probe": "Repeat the same read, edit one shirt, and check the next answer while the closed edition remains at 7.",
+        "chapters": [
+          "overview/11",
+          "node/11",
+          "node/14",
+          "python/16"
+        ]
+      },
+      "concurrency": {
+        "question": "Can two writers both save an old version?",
+        "why": "Carry the expectation to the write. Borrowing a client in one language cannot coordinate another client.",
+        "probe": "Compare a sequential conflict with the independent SQLite connections. Reopen the file and require one winner and 26 unchanged neighbors.",
+        "chapters": [
+          "python/10",
+          "rust/8",
+          "rust/12",
+          "rust/13",
+          "rust/14",
+          "rust/15"
+        ]
+      },
+      "report": {
+        "question": "Can we reproduce a past answer after a correction?",
+        "why": "A reference keeps the same identity through an edit. A captured edition also preserves past values.",
+        "probe": "Verify both sets of 27 Items in DuckDB. Reject a second whistle edition. The current registration should change while the worn shirt stays 7.",
+        "chapters": [
+          "overview/13",
+          "python/11",
+          "python/12",
+          "python/13",
+          "rust/9"
+        ]
+      },
+      "frontend": {
+        "question": "Can a Python operator and a browser share a result?",
+        "why": "A small, explicit, versioned report separates the working store from the information a spectator needs.",
+        "probe": "Use Streamlit to disallow a goal and open the download in Vue. Compare the two editions, then repeat with a different decision.",
+        "chapters": [
+          "overview/12",
+          "python/14",
+          "python/15",
+          "python/16"
+        ]
+      }
+    },
+    "chapters": {
+      "overview/2": {
+        "number": 2,
+        "title": "Three useful nouns",
+        "part": "Vocabulary",
+        "page": 4,
+        "excerpts": [],
+        "book": "The Shape of an Item",
+        "focus": "Overview",
+        "id": "overview/2",
+        "url": "https://getfjell.com/library/html/overview.html#chapter-2"
+      },
+      "overview/3": {
+        "number": 3,
+        "title": "Read the address aloud",
+        "part": "Mechanics",
+        "page": 5,
+        "excerpts": [],
+        "book": "The Shape of an Item",
+        "focus": "Overview",
+        "id": "overview/3",
+        "url": "https://getfjell.com/library/html/overview.html#chapter-3"
+      },
+      "overview/4": {
+        "number": 4,
+        "title": "Belongs to, points to",
+        "part": "Relationships",
+        "page": 6,
+        "excerpts": [],
+        "book": "The Shape of an Item",
+        "focus": "Overview",
+        "id": "overview/4",
+        "url": "https://getfjell.com/library/html/overview.html#chapter-4"
+      },
+      "overview/5": {
+        "number": 5,
+        "title": "Follow all 27 records",
+        "part": "The laboratory",
+        "page": 7,
+        "excerpts": [],
+        "book": "The Shape of an Item",
+        "focus": "Overview",
+        "id": "overview/5",
+        "url": "https://getfjell.com/library/html/overview.html#chapter-5"
+      },
+      "overview/6": {
+        "number": 6,
+        "title": "A row with an owner",
+        "part": "Relational storage",
+        "page": 8,
+        "excerpts": [
+          {
+            "title": "examples/python/crossing.py",
+            "url": "https://github.com/fjellgrunn/books/blob/v0.1.0/examples/python/crossing.py#L29-L41",
+            "sha256": "7ca393841031feb269189e6560d44f5deffbbcbccd129e9df7720e1f7e8c9c33"
+          }
+        ],
+        "book": "The Shape of an Item",
+        "focus": "Overview",
+        "id": "overview/6",
+        "url": "https://getfjell.com/library/html/overview.html#chapter-6"
+      },
+      "overview/7": {
+        "number": 7,
+        "title": "Read a row backwards",
+        "part": "Reconstruction",
+        "page": 9,
+        "excerpts": [
+          {
+            "title": "examples/python/crossing.py",
+            "url": "https://github.com/fjellgrunn/books/blob/v0.1.0/examples/python/crossing.py#L74-L77",
+            "sha256": "3f120f353df4d1e57177b9d7a8cefc93210b3707eaa23f3fb0ca2b7e1b3fee4b"
+          }
+        ],
+        "book": "The Shape of an Item",
+        "focus": "Overview",
+        "id": "overview/7",
+        "url": "https://getfjell.com/library/html/overview.html#chapter-7"
+      },
+      "overview/8": {
+        "number": 8,
+        "title": "The second owner",
+        "part": "Document storage",
+        "page": 10,
+        "excerpts": [
+          {
+            "title": "examples/python/crossing.py",
+            "url": "https://github.com/fjellgrunn/books/blob/v0.1.0/examples/python/crossing.py#L175-L185",
+            "sha256": "5703d65d206931b6061b16fa592730801f66562d6bbce2afcc5f8a4834213112"
+          }
+        ],
+        "book": "The Shape of an Item",
+        "focus": "Overview",
+        "id": "overview/8",
+        "url": "https://getfjell.com/library/html/overview.html#chapter-8"
+      },
+      "overview/9": {
+        "number": 9,
+        "title": "What a path can promise",
+        "part": "Files and objects",
+        "page": 11,
+        "excerpts": [],
+        "book": "The Shape of an Item",
+        "focus": "Overview",
+        "id": "overview/9",
+        "url": "https://getfjell.com/library/html/overview.html#chapter-9"
+      },
+      "overview/10": {
+        "number": 10,
+        "title": "What does create mean?",
+        "part": "Operations",
+        "page": 12,
+        "excerpts": [],
+        "book": "The Shape of an Item",
+        "focus": "Overview",
+        "id": "overview/10",
+        "url": "https://getfjell.com/library/html/overview.html#chapter-10"
+      },
+      "overview/11": {
+        "number": 11,
+        "title": "The cheapest wrong answer",
+        "part": "Copies",
+        "page": 13,
+        "excerpts": [],
+        "book": "The Shape of an Item",
+        "focus": "Overview",
+        "id": "overview/11",
+        "url": "https://getfjell.com/library/html/overview.html#chapter-11"
+      },
+      "overview/12": {
+        "number": 12,
+        "title": "A smaller promise",
+        "part": "Public interfaces",
+        "page": 14,
+        "excerpts": [],
+        "book": "The Shape of an Item",
+        "focus": "Overview",
+        "id": "overview/12",
+        "url": "https://getfjell.com/library/html/overview.html#chapter-12"
+      },
+      "overview/13": {
+        "number": 13,
+        "title": "Who scored?",
+        "part": "Questions",
+        "page": 15,
+        "excerpts": [
+          {
+            "title": "examples/python/crossing.py",
+            "url": "https://github.com/fjellgrunn/books/blob/v0.1.0/examples/python/crossing.py#L212-L217",
+            "sha256": "5b105225144d66fd2109dbcd76f8c57b7a7bca5249fc0101c887829e0badc610"
+          }
+        ],
+        "book": "The Shape of an Item",
+        "focus": "Overview",
+        "id": "overview/13",
+        "url": "https://getfjell.com/library/html/overview.html#chapter-13"
+      },
+      "overview/14": {
+        "number": 14,
+        "title": "A handoff you can undo",
+        "part": "Movement",
+        "page": 16,
+        "excerpts": [],
+        "book": "The Shape of an Item",
+        "focus": "Overview",
+        "id": "overview/14",
+        "url": "https://getfjell.com/library/html/overview.html#chapter-14"
+      },
+      "overview/15": {
+        "number": 15,
+        "title": "When to reach for Fjell",
+        "part": "Judgment",
+        "page": 17,
+        "excerpts": [],
+        "book": "The Shape of an Item",
+        "focus": "Overview",
+        "id": "overview/15",
+        "url": "https://getfjell.com/library/html/overview.html#chapter-15"
+      },
+      "quickstart/1": {
+        "number": 1,
+        "title": "Choose your route",
+        "part": "First run",
+        "page": 3,
+        "excerpts": [],
+        "book": "Five Records",
+        "focus": "Quick Start",
+        "id": "quickstart/1",
+        "url": "https://getfjell.com/library/html/quickstart.html#chapter-1"
+      },
+      "quickstart/7": {
+        "number": 7,
+        "title": "TypeScript and the key",
+        "part": "The same operation",
+        "page": 9,
+        "excerpts": [
+          {
+            "title": "examples/node/quick.ts",
+            "url": "https://github.com/fjellgrunn/books/blob/v0.1.0/examples/node/quick.ts#L13-L28",
+            "sha256": "61f09381bd92407c1271a62661c89e0b01d24e17938e597661a2ed4076e4f127"
+          }
+        ],
+        "book": "Five Records",
+        "focus": "Quick Start",
+        "id": "quickstart/7",
+        "url": "https://getfjell.com/library/html/quickstart.html#chapter-7"
+      },
+      "quickstart/8": {
+        "number": 8,
+        "title": "Python and the owner",
+        "part": "The same operation",
+        "page": 10,
+        "excerpts": [
+          {
+            "title": "examples/python/quick.py",
+            "url": "https://github.com/fjellgrunn/books/blob/v0.1.0/examples/python/quick.py#L18-L26",
+            "sha256": "321b03a1d0fc6016b447b6bf0f5eb75ae800fb1b83f27f318ea5fae580808d6e"
+          }
+        ],
+        "book": "Five Records",
+        "focus": "Quick Start",
+        "id": "quickstart/8",
+        "url": "https://getfjell.com/library/html/quickstart.html#chapter-8"
+      },
+      "quickstart/9": {
+        "number": 9,
+        "title": "Rust and the result",
+        "part": "The same operation",
+        "page": 11,
+        "excerpts": [
+          {
+            "title": "examples/rust/src/bin/quick.rs",
+            "url": "https://github.com/fjellgrunn/books/blob/v0.1.0/examples/rust/src/bin/quick.rs#L14-L24",
+            "sha256": "8036521c82eecae5af8e45a8ea674b1e062064ad4c2476a566f765eb7068d4cb"
+          }
+        ],
+        "book": "Five Records",
+        "focus": "Quick Start",
+        "id": "quickstart/9",
+        "url": "https://getfjell.com/library/html/quickstart.html#chapter-9"
+      },
+      "quickstart/12": {
+        "number": 12,
+        "title": "Deliver the wrong packet",
+        "part": "Failure practice",
+        "page": 14,
+        "excerpts": [
+          {
+            "title": "examples/python/quick.py",
+            "url": "https://github.com/fjellgrunn/books/blob/v0.1.0/examples/python/quick.py#L43-L48",
+            "sha256": "6db1cd9c5493f90cdeb5210e5918fde3ce078a276db037416d36c3057e2d5003"
+          }
+        ],
+        "book": "Five Records",
+        "focus": "Quick Start",
+        "id": "quickstart/12",
+        "url": "https://getfjell.com/library/html/quickstart.html#chapter-12"
+      },
+      "quickstart/13": {
+        "number": 13,
+        "title": "Pass the packet on",
+        "part": "Optional laboratory",
+        "page": 15,
+        "excerpts": [],
+        "book": "Five Records",
+        "focus": "Quick Start",
+        "id": "quickstart/13",
+        "url": "https://getfjell.com/library/html/quickstart.html#chapter-13"
+      },
+      "quickstart/14": {
+        "number": 14,
+        "title": "Take one real question",
+        "part": "Next project",
+        "page": 16,
+        "excerpts": [],
+        "book": "Five Records",
+        "focus": "Quick Start",
+        "id": "quickstart/14",
+        "url": "https://getfjell.com/library/html/quickstart.html#chapter-14"
+      },
+      "node/5": {
+        "number": 5,
+        "title": "Keep zero alive",
+        "part": "Routing",
+        "page": 7,
+        "excerpts": [
+          {
+            "title": "examples/node/request.ts",
+            "url": "https://github.com/fjellgrunn/books/blob/v0.1.0/examples/node/request.ts#L53-L67",
+            "sha256": "c7e5854af5577c630d54d97f9b4e4fd52ca7e84051a12f963982fbceb2ff1d64"
+          }
+        ],
+        "book": "Following a Request",
+        "focus": "Node.js",
+        "id": "node/5",
+        "url": "https://getfjell.com/library/html/node.html#chapter-5"
+      },
+      "node/9": {
+        "number": 9,
+        "title": "Win the first write",
+        "part": "Persistence",
+        "page": 11,
+        "excerpts": [
+          {
+            "title": "examples/node/request.ts",
+            "url": "https://github.com/fjellgrunn/books/blob/v0.1.0/examples/node/request.ts#L146-L155",
+            "sha256": "31eb0c558afdd65867aed96bb2d63f57ef1ddb7eea2dc81f9b055cc60c0d6d61"
+          }
+        ],
+        "book": "Following a Request",
+        "focus": "Node.js",
+        "id": "node/9",
+        "url": "https://getfjell.com/library/html/node.html#chapter-9"
+      },
+      "node/10": {
+        "number": 10,
+        "title": "Construct a small answer",
+        "part": "Output",
+        "page": 12,
+        "excerpts": [
+          {
+            "title": "examples/node/request.ts",
+            "url": "https://github.com/fjellgrunn/books/blob/v0.1.0/examples/node/request.ts#L109-L118",
+            "sha256": "42411b01f2c5f63e46d40e035650c67863d71ee083be5d5f888e58f8f6f1df33"
+          }
+        ],
+        "book": "Following a Request",
+        "focus": "Node.js",
+        "id": "node/10",
+        "url": "https://getfjell.com/library/html/node.html#chapter-10"
+      },
+      "node/11": {
+        "number": 11,
+        "title": "Grant before lookup",
+        "part": "Output",
+        "page": 13,
+        "excerpts": [
+          {
+            "title": "examples/node/request.ts",
+            "url": "https://github.com/fjellgrunn/books/blob/v0.1.0/examples/node/request.ts#L164-L177",
+            "sha256": "e4d10f583246f04b222ccd067c32e473d526e45c18efc997029303f55f7cde4c"
+          }
+        ],
+        "book": "Following a Request",
+        "focus": "Node.js",
+        "id": "node/11",
+        "url": "https://getfjell.com/library/html/node.html#chapter-11"
+      },
+      "node/12": {
+        "number": 12,
+        "title": "Decide the status",
+        "part": "HTTP",
+        "page": 14,
+        "excerpts": [
+          {
+            "title": "examples/node/request.ts",
+            "url": "https://github.com/fjellgrunn/books/blob/v0.1.0/examples/node/request.ts#L196-L202",
+            "sha256": "5192fff05e21ff440e9a289c2f3c56e7269931b5459fac3bb4aa3c7ce75d67f9"
+          }
+        ],
+        "book": "Following a Request",
+        "focus": "Node.js",
+        "id": "node/12",
+        "url": "https://getfjell.com/library/html/node.html#chapter-12"
+      },
+      "node/13": {
+        "number": 13,
+        "title": "Count the reads",
+        "part": "Verification",
+        "page": 15,
+        "excerpts": [
+          {
+            "title": "examples/node/request.ts",
+            "url": "https://github.com/fjellgrunn/books/blob/v0.1.0/examples/node/request.ts#L240-L253",
+            "sha256": "9ebfaace37798fe6f0796060df5cdea6b2687c917d7daa692f041e06a66889c3"
+          }
+        ],
+        "book": "Following a Request",
+        "focus": "Node.js",
+        "id": "node/13",
+        "url": "https://getfjell.com/library/html/node.html#chapter-13"
+      },
+      "node/14": {
+        "number": 14,
+        "title": "Retire a cached answer",
+        "part": "Verification",
+        "page": 16,
+        "excerpts": [
+          {
+            "title": "examples/node/request.ts",
+            "url": "https://github.com/fjellgrunn/books/blob/v0.1.0/examples/node/request.ts#L257-L264",
+            "sha256": "c6dc8ade74502822cf0dbbcade2038078cf3ba1a1d04013c8117f2a86f42442e"
+          }
+        ],
+        "book": "Following a Request",
+        "focus": "Node.js",
+        "id": "node/14",
+        "url": "https://getfjell.com/library/html/node.html#chapter-14"
+      },
+      "node/15": {
+        "number": 15,
+        "title": "Handle the failed path",
+        "part": "Operations",
+        "page": 17,
+        "excerpts": [],
+        "book": "Following a Request",
+        "focus": "Node.js",
+        "id": "node/15",
+        "url": "https://getfjell.com/library/html/node.html#chapter-15"
+      },
+      "python/4": {
+        "number": 4,
+        "title": "Two local zeroes",
+        "part": "Model",
+        "page": 6,
+        "excerpts": [
+          {
+            "title": "examples/python/office.py",
+            "url": "https://github.com/fjellgrunn/books/blob/v0.1.0/examples/python/office.py#L38-L44",
+            "sha256": "340f4132dad713ec3843c3e58c1c40cf502350afe535b1172930c28a02ab5461"
+          }
+        ],
+        "book": "The Club Office",
+        "focus": "Python",
+        "id": "python/4",
+        "url": "https://getfjell.com/library/html/python.html#chapter-4"
+      },
+      "python/8": {
+        "number": 8,
+        "title": "Name the permission",
+        "part": "Editing",
+        "page": 10,
+        "excerpts": [
+          {
+            "title": "examples/python/office.py",
+            "url": "https://github.com/fjellgrunn/books/blob/v0.1.0/examples/python/office.py#L78-L88",
+            "sha256": "4de51352384d3deb0995377878b5c5680df1a2ba02170a77bbfe675551bcd536"
+          }
+        ],
+        "book": "The Club Office",
+        "focus": "Python",
+        "id": "python/8",
+        "url": "https://getfjell.com/library/html/python.html#chapter-8"
+      },
+      "python/10": {
+        "number": 10,
+        "title": "Two forms arrive",
+        "part": "Editing",
+        "page": 12,
+        "excerpts": [
+          {
+            "title": "examples/python/office.py",
+            "url": "https://github.com/fjellgrunn/books/blob/v0.1.0/examples/python/office.py#L112-L120",
+            "sha256": "7000fc9cdc6777eb424bdfb7299ffb9293dc2c42f665a0e75b7acadbb3317ac8"
+          }
+        ],
+        "book": "The Club Office",
+        "focus": "Python",
+        "id": "python/10",
+        "url": "https://getfjell.com/library/html/python.html#chapter-10"
+      },
+      "python/11": {
+        "number": 11,
+        "title": "Freeze two editions",
+        "part": "Reports",
+        "page": 13,
+        "excerpts": [
+          {
+            "title": "examples/python/office.py",
+            "url": "https://github.com/fjellgrunn/books/blob/v0.1.0/examples/python/office.py#L125-L132",
+            "sha256": "6fd129dde84741131cc01f8fa721e68d86a9b5072a74b40a72e482311d5369b9"
+          }
+        ],
+        "book": "The Club Office",
+        "focus": "Python",
+        "id": "python/11",
+        "url": "https://getfjell.com/library/html/python.html#chapter-11"
+      },
+      "python/12": {
+        "number": 12,
+        "title": "Keep history closed",
+        "part": "Reports",
+        "page": 14,
+        "excerpts": [
+          {
+            "title": "examples/python/office.py",
+            "url": "https://github.com/fjellgrunn/books/blob/v0.1.0/examples/python/office.py#L135-L141",
+            "sha256": "0f0763f77626bd59d684cfb3fe30f604b852111d86105b8d7890785eab01d89c"
+          }
+        ],
+        "book": "The Club Office",
+        "focus": "Python",
+        "id": "python/12",
+        "url": "https://getfjell.com/library/html/python.html#chapter-12"
+      },
+      "python/13": {
+        "number": 13,
+        "title": "Answer both callers",
+        "part": "Reports",
+        "page": 15,
+        "excerpts": [
+          {
+            "title": "examples/python/office.py",
+            "url": "https://github.com/fjellgrunn/books/blob/v0.1.0/examples/python/office.py#L151-L157",
+            "sha256": "15ca4b2221a74b7a5add5c6079aa8042133f37433e5fc9bcdb72c40770cf89ec"
+          }
+        ],
+        "book": "The Club Office",
+        "focus": "Python",
+        "id": "python/13",
+        "url": "https://getfjell.com/library/html/python.html#chapter-13"
+      },
+      "python/14": {
+        "number": 14,
+        "title": "Become the scorekeeper",
+        "part": "Application",
+        "page": 16,
+        "excerpts": [],
+        "book": "The Club Office",
+        "focus": "Python",
+        "id": "python/14",
+        "url": "https://getfjell.com/library/html/python.html#chapter-14"
+      },
+      "python/15": {
+        "number": 15,
+        "title": "Open the scoreboard",
+        "part": "Application",
+        "page": 17,
+        "excerpts": [],
+        "book": "The Club Office",
+        "focus": "Python",
+        "id": "python/15",
+        "url": "https://getfjell.com/library/html/python.html#chapter-15"
+      },
+      "python/16": {
+        "number": 16,
+        "title": "Follow the handoff",
+        "part": "Application",
+        "page": 18,
+        "excerpts": [],
+        "book": "The Club Office",
+        "focus": "Python",
+        "id": "python/16",
+        "url": "https://getfjell.com/library/html/python.html#chapter-16"
+      },
+      "rust/5": {
+        "number": 5,
+        "title": "Separate three outcomes",
+        "part": "Reading",
+        "page": 7,
+        "excerpts": [
+          {
+            "title": "examples/rust/src/bin/guarded.rs",
+            "url": "https://github.com/fjellgrunn/books/blob/v0.1.0/examples/rust/src/bin/guarded.rs#L44-L51",
+            "sha256": "638d669c54edcca0bfc2230f7fbba1873d449238a362a7e051f8e6e34ab5126c"
+          }
+        ],
+        "book": "Guarded Writes",
+        "focus": "Rust",
+        "id": "rust/5",
+        "url": "https://getfjell.com/library/html/rust.html#chapter-5"
+      },
+      "rust/6": {
+        "number": 6,
+        "title": "Refuse a stranger",
+        "part": "Creating",
+        "page": 8,
+        "excerpts": [
+          {
+            "title": "examples/rust/src/bin/guarded.rs",
+            "url": "https://github.com/fjellgrunn/books/blob/v0.1.0/examples/rust/src/bin/guarded.rs#L54-L58",
+            "sha256": "abfb65f01ac491251e584e024e6efd3d0106a7afe371751c505ea19b8d783082"
+          }
+        ],
+        "book": "Guarded Writes",
+        "focus": "Rust",
+        "id": "rust/6",
+        "url": "https://getfjell.com/library/html/rust.html#chapter-6"
+      },
+      "rust/8": {
+        "number": 8,
+        "title": "Make the loser visible",
+        "part": "Replacing",
+        "page": 10,
+        "excerpts": [
+          {
+            "title": "examples/rust/src/bin/guarded.rs",
+            "url": "https://github.com/fjellgrunn/books/blob/v0.1.0/examples/rust/src/bin/guarded.rs#L61-L69",
+            "sha256": "ed3a09f332f7b4eb8c79eecd981faa786e143a8dab167a387aaf46602379a688"
+          }
+        ],
+        "book": "Guarded Writes",
+        "focus": "Rust",
+        "id": "rust/8",
+        "url": "https://getfjell.com/library/html/rust.html#chapter-8"
+      },
+      "rust/9": {
+        "number": 9,
+        "title": "Check the neighbors",
+        "part": "Replacing",
+        "page": 11,
+        "excerpts": [
+          {
+            "title": "examples/rust/src/bin/guarded.rs",
+            "url": "https://github.com/fjellgrunn/books/blob/v0.1.0/examples/rust/src/bin/guarded.rs#L72-L78",
+            "sha256": "7f159bc0c3889028485f24bc7d70287d17e15a993ee67d9d89f25a8cffe9b5b0"
+          }
+        ],
+        "book": "Guarded Writes",
+        "focus": "Rust",
+        "id": "rust/9",
+        "url": "https://getfjell.com/library/html/rust.html#chapter-9"
+      },
+      "rust/12": {
+        "number": 12,
+        "title": "Look inside the guard",
+        "part": "Adapters",
+        "page": 14,
+        "excerpts": [],
+        "book": "Guarded Writes",
+        "focus": "Rust",
+        "id": "rust/12",
+        "url": "https://getfjell.com/library/html/rust.html#chapter-12"
+      },
+      "rust/13": {
+        "number": 13,
+        "title": "Rehearse a rollback",
+        "part": "Transactions",
+        "page": 15,
+        "excerpts": [
+          {
+            "title": "examples/rust/src/bin/guarded.rs",
+            "url": "https://github.com/fjellgrunn/books/blob/v0.1.0/examples/rust/src/bin/guarded.rs#L115-L120",
+            "sha256": "6a25133a3e3f34ce9c6ce43d89eaebb7192ab87e0e65efef0ee2f409ab1b904c"
+          }
+        ],
+        "book": "Guarded Writes",
+        "focus": "Rust",
+        "id": "rust/13",
+        "url": "https://getfjell.com/library/html/rust.html#chapter-13"
+      },
+      "rust/14": {
+        "number": 14,
+        "title": "Commit with evidence",
+        "part": "Transactions",
+        "page": 16,
+        "excerpts": [
+          {
+            "title": "examples/rust/src/bin/guarded.rs",
+            "url": "https://github.com/fjellgrunn/books/blob/v0.1.0/examples/rust/src/bin/guarded.rs#L123-L127",
+            "sha256": "ac51e4ecfb4e4243c63d63061ea7c5d0c149b8efeccc393d5e9b2f8ce46e13ff"
+          }
+        ],
+        "book": "Guarded Writes",
+        "focus": "Rust",
+        "id": "rust/14",
+        "url": "https://getfjell.com/library/html/rust.html#chapter-14"
+      },
+      "rust/15": {
+        "number": 15,
+        "title": "Release two writers",
+        "part": "Concurrency",
+        "page": 17,
+        "excerpts": [
+          {
+            "title": "examples/rust/src/bin/guarded.rs",
+            "url": "https://github.com/fjellgrunn/books/blob/v0.1.0/examples/rust/src/bin/guarded.rs#L176-L181",
+            "sha256": "3af271a994fe3470106d8e6b27e6e2cb222de6c41250997d50a276982133c3f6"
+          }
+        ],
+        "book": "Guarded Writes",
+        "focus": "Rust",
+        "id": "rust/15",
+        "url": "https://getfjell.com/library/html/rust.html#chapter-15"
+      }
     }
   }
 }

@@ -1,0 +1,8 @@
+{
+  "language": "typescript",
+  "goals": [
+    "cache",
+    "create"
+  ],
+  "database": "filesystem"
+}

@@ -32,3 +32,18 @@ Use [Matchday](https://github.com/fjellgrunn/example-matchday) to trace a correc
 ## Keep the snapshot honest
 
 Check exact package versions and registry integrity, or pinned source revisions, CI and the referenced instructions. Keep package distribution separate from API stability. Add a case in [tasks.json](../fixtures/tasks.json) for any new guarantee. Run `npm test` and the chosen adapter’s own isolated tests. Record missing evidence as missing.
+
+## Match a recommendation to a chapter
+
+1. Run `node src/cli.mjs topics` and `node src/cli.mjs read identity`. Use your expected parent chain before you inspect the returned record.
+2. From the roster plan, use `read concurrency` for a stale change, `read relay` for other readers and `read frontend` for the operator’s view. A reading path names a problem and an experiment. The recommended adapter may differ from the one in the chapter.
+3. Review the linked lines in [the books repository](https://github.com/fjellgrunn/books). In a checked-out edition, `python scripts/lookup.py concurrency --include-text` reads the text and examples without a network request. Compare tests of the actual driver with the chapter’s assumptions.
+4. Report what was observed separately from expected results. If a store cannot supply the required guarantee, return that gap to the planner.
+
+For maintainers, verify the books commit and tag recorded under `resources.books` and check out that revision separately. Rebuild the embedded index with `node scripts/sync-reading.mjs ../books` and review the diff. This reads just the edition catalog and the routes. Run `npm test`. Compare each topic with `python scripts/lookup.py TOPIC` from that edition. The selector never contacts a remote service.
+
+## A transfer that passes every foreign key
+
+For `transfer` or `answers`, use the Python [Database Crossing exercise](https://github.com/fjellgrunn/example-crossing/tree/v0.1.0) as a separate lab. It uses Docker and two disposable databases. Other language plans link to the same reference fixture. Do not install it as an application dependency.
+
+Ask for the SQL report, the complete Items and the rollback result. A short join produces twelve rows for six appearances. A different mistake changes the scorer while preserving 27 keys. Confirm which check catches each case and why the SQL rollback does not revert MongoDB. Carry the checks into your chosen language before proposing a live copy.

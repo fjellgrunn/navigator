@@ -1,5 +1,5 @@
 import { readFileSync } from "node:fs";
-import { choose, describe } from "./engine.mjs";
+import { choose, describe, readingPath } from "./engine.mjs";
 export {
   languages,
   goals,
@@ -21,3 +21,13 @@ export const catalog = freeze(
 );
 export const plan = (request) => choose(catalog, request);
 export const explain = (role, language) => describe(catalog, role, language);
+
+export const topics = freeze(
+  Object.fromEntries(
+    Object.entries(catalog.library.routes).map(([key, route]) => [
+      key,
+      route.question,
+    ]),
+  ),
+);
+export const reading = (topic) => readingPath(catalog, topic);

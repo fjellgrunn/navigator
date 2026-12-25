@@ -24,6 +24,14 @@ Use `fjell_choose` if connected, or the [CLI](../../src/cli.mjs) in this checkou
 - `skip` means the current design meets the stated need. Explain the condition that would change this conclusion.
 - `unsupported` identifies an unverified guarantee. Do not invent a missing library, infer support from a driver or silently loosen a release policy.
 
+## Check a combined installation
+
+Review `npmReview` when present. Distinguish earlier pins from multiple versions in one combined npm tree. Use `versions[].via` to identify the direct roots. Inspect each deployment independently. Verify package identity and error handling against the actual lockfile. Do not override dependencies to eliminate a warning.
+
+## Find an experiment
+
+Take one topic from the decision and call `fjell_read` with just its code, for example `{"topic":"migration"}`. The local equivalent is `node src/cli.mjs read migration`. Check the listed chapters and the proposed test. The book is a worked example. Establish each production guarantee against the actual language implementation. For a simple model, start with `adoption` and stop if no failure justifies a new dependency.
+
 ## Demonstrate value
 
 Use an isolated fixture. Begin with a failure that an incorrect design would allow. Repeat the same local ID under two owners. Record the result under a correct full key. Include a failed or stale write for a mutable store, a second capture for a report, or an old response arriving after a scope change for a UI.

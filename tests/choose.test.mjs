@@ -219,3 +219,40 @@ test("the capabilities table accounts for all roles without broadening native gu
     catalog.roles.types.why = "other";
   });
 });
+
+test("a transfer or answer includes the isolated SQL and document exercise, never a runtime dependency", () => {
+  for (const language of ["typescript", "python", "rust"]) {
+    for (const goals of [["transfer"], ["answers"], ["transfer", "answers"]]) {
+      const result = plan({ language, goals });
+      const refs = result.resources.filter(
+        (r) => r.role === "example-crossing",
+      );
+      assert.equal(refs.length, 1);
+      assert.equal(
+        refs[0].repository,
+        "https://github.com/fjellgrunn/example-crossing",
+      );
+      assert.equal(
+        refs[0].release,
+        refs[0].repository + "/releases/tag/v0.1.0",
+      );
+      assert.equal(
+        refs[0].agent,
+        refs[0].repository + "/blob/" + refs[0].commit + "/AGENTS.md",
+      );
+      assert.ok(!result.components.some((c) => c.role === "example-crossing"));
+    }
+    for (const goals of [
+      ["identity"],
+      ["graph"],
+      ["budget"],
+      ["atomic", "transfer"],
+    ]) {
+      assert.ok(
+        !plan({ language, goals }).resources.some(
+          (r) => r.role === "example-crossing",
+        ),
+      );
+    }
+  }
+});
