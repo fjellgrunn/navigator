@@ -40,18 +40,26 @@ test("a topic has the same bounded reading path offline as in the books", () => 
     const guide = reading(topic);
     assert.equal(guide.question, question);
     assert.deepEqual(JSON.parse(cli(["read", topic]).stdout), guide);
-    assert.ok(guide.reading.length >= 2);
+    assert.equal(guide.edition, 2);
+    assert.equal(
+      guide.source,
+      "https://github.com/fjellgrunn/books/tree/v0.2.0",
+    );
+    assert.ok(guide.reading.length >= 2 && guide.reading.length <= 4);
+    for (const chapter of guide.reading) {
+      assert.ok(chapter.url.endsWith("#task-" + chapter.number));
+    }
     assert.equal(guide.author, "Timothy O'Brien");
     assert.equal(guide.publisher, "Discursive");
     assert.ok(guide.probe.length > 50);
   }
   assert.deepEqual(
     reading("relay").reading.map((c) => c.id),
-    [1, 7, 8, 9, 12, 13].map((n) => "quickstart/" + n),
+    [1, 2, 3, 4].map((n) => "quickstart/" + n),
   );
   assert.match(
     reading("relay").reading[1].excerpts[0].url,
-    /examples\/node\/quick.ts#L/,
+    /examples\/node\/first\.ts#L/,
   );
   assert.match(reading("adoption").probe, /stop before adding dependencies/);
   assert.throws(() => reading("__proto__"), TypeError);
