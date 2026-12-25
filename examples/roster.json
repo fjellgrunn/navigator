@@ -1,0 +1,9 @@
+{
+  "language": "python",
+  "goals": [
+    "children",
+    "guard",
+    "shared"
+  ],
+  "frontend": "streamlit"
+}

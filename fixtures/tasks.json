@@ -1,0 +1,348 @@
+[
+  {
+    "task": "Only the score of a local game is stored. It never leaves the device.",
+    "request": {
+      "language": "rust",
+      "goals": [
+        "simple"
+      ]
+    },
+    "outcome": "skip",
+    "repositories": []
+  },
+  {
+    "task": "Keep Harbor and Summit registration zero separate.",
+    "request": {
+      "language": "python",
+      "goals": [
+        "identity",
+        "validation"
+      ]
+    },
+    "outcome": "use",
+    "repositories": [
+      "python-types",
+      "python-validation"
+    ]
+  },
+  {
+    "task": "Before publishing a view, reject fields outside its schema.",
+    "request": {
+      "language": "rust",
+      "goals": [
+        "projection"
+      ]
+    },
+    "outcome": "use",
+    "repositories": [
+      "rust-schema"
+    ]
+  },
+  {
+    "task": "Serve a known public projection in Vue without a server adapter.",
+    "request": {
+      "language": "typescript",
+      "goals": [
+        "interface"
+      ],
+      "frontend": "vue"
+    },
+    "outcome": "use",
+    "repositories": [
+      "vue"
+    ]
+  },
+  {
+    "task": "A Python coach needs direct child pages, stale edit rejection and shared bytes.",
+    "request": {
+      "language": "python",
+      "goals": [
+        "children",
+        "guard",
+        "shared"
+      ],
+      "frontend": "streamlit"
+    },
+    "outcome": "use",
+    "repositories": [
+      "python-lib-mongodb",
+      "python-streamlit"
+    ],
+    "database": "mongodb"
+  },
+  {
+    "task": "Keep a key for sixty seconds and reject a stale change.",
+    "request": {
+      "language": "rust",
+      "goals": [
+        "expiry",
+        "guard"
+      ]
+    },
+    "outcome": "use",
+    "repositories": [
+      "rust-lib-redis"
+    ],
+    "database": "redis"
+  },
+  {
+    "task": "Read a stable goal total from a closed set.",
+    "request": {
+      "language": "typescript",
+      "goals": [
+        "totals"
+      ]
+    },
+    "outcome": "use",
+    "repositories": [
+      "lib-duckdb"
+    ],
+    "database": "duckdb"
+  },
+  {
+    "task": "Edit live rows and aggregate frozen editions in one adapter.",
+    "request": {
+      "language": "rust",
+      "goals": [
+        "totals",
+        "guard"
+      ]
+    },
+    "outcome": "unsupported",
+    "repositories": []
+  },
+  {
+    "task": "Pick a store for a single point read, without an existing database.",
+    "request": {
+      "language": "python",
+      "goals": [
+        "point"
+      ]
+    },
+    "outcome": "clarify",
+    "repositories": []
+  },
+  {
+    "task": "The store must be Redis and must list children.",
+    "request": {
+      "language": "typescript",
+      "goals": [
+        "children"
+      ],
+      "database": "redis"
+    },
+    "outcome": "unsupported",
+    "repositories": []
+  },
+  {
+    "task": "A team wants a native PostgreSQL read and an authenticated Rust endpoint.",
+    "request": {
+      "language": "rust",
+      "goals": [
+        "server",
+        "point"
+      ],
+      "database": "postgresql"
+    },
+    "outcome": "use",
+    "repositories": [
+      "rust-lib-sql",
+      "rust-router"
+    ],
+    "database": "postgresql"
+  },
+  {
+    "task": "Validate a transfer by comparing business answers.",
+    "request": {
+      "language": "typescript",
+      "goals": [
+        "transfer",
+        "answers"
+      ]
+    },
+    "outcome": "use",
+    "repositories": [
+      "bridge",
+      "contracts"
+    ]
+  },
+  {
+    "task": "Budget reads before executing a relationship selection.",
+    "request": {
+      "language": "python",
+      "goals": [
+        "graph",
+        "budget"
+      ]
+    },
+    "outcome": "use",
+    "repositories": [
+      "python-graph-api",
+      "python-graph-planner"
+    ]
+  },
+  {
+    "task": "Supply React with an authorized Rust read endpoint.",
+    "request": {
+      "language": "rust",
+      "goals": [
+        "server"
+      ],
+      "frontend": "react"
+    },
+    "outcome": "use",
+    "repositories": [
+      "rust-router",
+      "providers"
+    ]
+  },
+  {
+    "task": "Use only registry packages to run portable transfers.",
+    "request": {
+      "language": "typescript",
+      "goals": [
+        "transfer"
+      ],
+      "policy": "registry-only"
+    },
+    "outcome": "unsupported",
+    "repositories": []
+  },
+  {
+    "task": "Use the released React provider and client from npm.",
+    "request": {
+      "language": "typescript",
+      "goals": [
+        "client"
+      ],
+      "frontend": "react",
+      "policy": "registry-only"
+    },
+    "outcome": "use",
+    "repositories": [
+      "providers",
+      "client-api"
+    ]
+  },
+  {
+    "task": "Which result was known before the correction?",
+    "request": {
+      "language": "rust",
+      "goals": [
+        "history"
+      ]
+    },
+    "outcome": "use",
+    "repositories": [
+      "rust-time"
+    ]
+  },
+  {
+    "task": "Reconcile conflicting field edits after an offline session.",
+    "request": {
+      "language": "python",
+      "goals": [
+        "offline"
+      ]
+    },
+    "outcome": "use",
+    "repositories": [
+      "python-sync"
+    ]
+  },
+  {
+    "task": "Commit a single transaction spanning a bucket and PostgreSQL.",
+    "request": {
+      "language": "rust",
+      "goals": [
+        "atomic"
+      ]
+    },
+    "outcome": "unsupported",
+    "repositories": []
+  },
+  {
+    "task": "Reject duplicate object creation under an explicit bucket policy.",
+    "request": {
+      "language": "typescript",
+      "goals": [
+        "create"
+      ],
+      "database": "gcs"
+    },
+    "outcome": "use",
+    "repositories": [
+      "lib-gcs"
+    ],
+    "database": "gcs"
+  },
+  {
+    "task": "Define a typed storage envelope shared by existing callers.",
+    "request": {
+      "language": "python",
+      "goals": [
+        "envelope"
+      ]
+    },
+    "outcome": "use",
+    "repositories": [
+      "python-store-codec"
+    ]
+  },
+  {
+    "task": "A specific frontend is required. Its technology is undecided.",
+    "request": {
+      "language": "rust",
+      "goals": [
+        "interface"
+      ]
+    },
+    "outcome": "clarify",
+    "repositories": []
+  },
+  {
+    "task": "Build the TypeScript packages consistently.",
+    "request": {
+      "language": "typescript",
+      "goals": [
+        "tooling"
+      ]
+    },
+    "outcome": "use",
+    "repositories": [
+      "common-config"
+    ]
+  },
+  {
+    "task": "Measure outcomes and resolve a reader from the declared coordinate.",
+    "request": {
+      "language": "rust",
+      "goals": [
+        "logging",
+        "routing"
+      ]
+    },
+    "outcome": "use",
+    "repositories": [
+      "rust-logging",
+      "rust-registry"
+    ]
+  },
+  {
+    "task": "An application with an existing ORM needs a domain layer over its SQLite models.",
+    "request": {
+      "language": "typescript",
+      "goals": [
+        "rules",
+        "point"
+      ],
+      "database": "sqlite"
+    },
+    "outcome": "use",
+    "repositories": [
+      "lib",
+      "lib-sequelize"
+    ],
+    "database": "sqlite"
+  }
+]

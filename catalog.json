@@ -1,0 +1,1486 @@
+{
+  "format": "fjell.catalog/1",
+  "version": "0.1.0",
+  "guide": "https://getfjell.com/",
+  "roles": {
+    "bridge": {
+      "title": "Transfer",
+      "why": "Plan a move of complete Items, verify matches and stop when destination content conflicts.",
+      "limit": "Use a supported scoped store or supply a tested adapter. Verify receipts before undo. It cannot provide a distributed transaction.",
+      "probe": "Preview, run and repeat a small import. Change a destination row and verify that undo stops before removing someone else’s edit.",
+      "implementations": {
+        "python": {
+          "agent": "https://github.com/fjellgrunn/python-bridge/blob/0b0e79fc2bc63b601f37b83d823db4eeec9e630d/AGENTS.md",
+          "check": "https://github.com/fjellgrunn/python-bridge/actions/runs/51629577431",
+          "commit": "0b0e79fc2bc63b601f37b83d823db4eeec9e630d",
+          "dependencies": [
+            "schema"
+          ],
+          "example": "https://github.com/fjellgrunn/python-bridge/blob/0b0e79fc2bc63b601f37b83d823db4eeec9e630d/examples/demo.py",
+          "package": "fjell-bridge",
+          "playbook": "https://github.com/fjellgrunn/python-bridge/blob/0b0e79fc2bc63b601f37b83d823db4eeec9e630d/docs/playbooks.md",
+          "release": "https://github.com/fjellgrunn/python-bridge/releases/tag/v0.1.0",
+          "repository": "https://github.com/fjellgrunn/python-bridge",
+          "version": "0.1.0",
+          "distribution": "source"
+        },
+        "rust": {
+          "agent": "https://github.com/fjellgrunn/rust-bridge/blob/da60bc9d9f63d5e2fbe381dc55b13f2afc9cf461/AGENTS.md",
+          "check": "https://github.com/fjellgrunn/rust-bridge/actions/runs/51629557604",
+          "commit": "da60bc9d9f63d5e2fbe381dc55b13f2afc9cf461",
+          "dependencies": [
+            "schema"
+          ],
+          "example": "https://github.com/fjellgrunn/rust-bridge/blob/da60bc9d9f63d5e2fbe381dc55b13f2afc9cf461/examples/demo.rs",
+          "package": "fjell-bridge",
+          "playbook": "https://github.com/fjellgrunn/rust-bridge/blob/da60bc9d9f63d5e2fbe381dc55b13f2afc9cf461/docs/playbooks.md",
+          "release": "https://github.com/fjellgrunn/rust-bridge/releases/tag/v0.1.0",
+          "repository": "https://github.com/fjellgrunn/rust-bridge",
+          "version": "0.1.0",
+          "distribution": "source"
+        },
+        "typescript": {
+          "agent": "https://github.com/fjellgrunn/bridge/blob/d8b6d8161f5ac32e226963d7f018bf12caddc0c3/AGENTS.md",
+          "check": "https://github.com/fjellgrunn/bridge/actions/runs/51629538516",
+          "commit": "d8b6d8161f5ac32e226963d7f018bf12caddc0c3",
+          "dependencies": [
+            "schema"
+          ],
+          "example": "https://github.com/fjellgrunn/bridge/blob/d8b6d8161f5ac32e226963d7f018bf12caddc0c3/examples/demo.mjs",
+          "package": "@fjell/bridge",
+          "playbook": "https://github.com/fjellgrunn/bridge/blob/d8b6d8161f5ac32e226963d7f018bf12caddc0c3/docs/playbooks.md",
+          "release": "https://github.com/fjellgrunn/bridge/releases/tag/v0.1.0",
+          "repository": "https://github.com/fjellgrunn/bridge",
+          "version": "0.1.0",
+          "distribution": "source"
+        }
+      }
+    },
+    "cache": {
+      "title": "Application cache",
+      "why": "Avoid repeating an authorized read while its scope, projection and freshness window remain valid.",
+      "limit": "Separate principals, invalidate on writes and rotate instances when permissions change. Retain an authoritative store.",
+      "probe": "Request the same key twice, change it, then request again. Check the backing read count, value and shutdown behavior.",
+      "implementations": {
+        "python": {
+          "agent": "https://github.com/fjellgrunn/python-cache/blob/e71cf8525f33515cd9d2fef7864176678455f733/AGENTS.md",
+          "check": "https://github.com/fjellgrunn/python-cache/actions/runs/51272885561",
+          "commit": "e71cf8525f33515cd9d2fef7864176678455f733",
+          "dependencies": [
+            "core",
+            "types"
+          ],
+          "package": "fjell-cache",
+          "playbook": "https://github.com/fjellgrunn/python-cache/blob/e71cf8525f33515cd9d2fef7864176678455f733/docs/playbooks.md",
+          "repository": "https://github.com/fjellgrunn/python-cache",
+          "version": "0.1.0a1",
+          "distribution": "preview"
+        },
+        "rust": {
+          "agent": "https://github.com/fjellgrunn/rust-cache/blob/9492e15725e1e73d728e43e8f84a36f7ad71031f/AGENTS.md",
+          "check": "https://github.com/fjellgrunn/rust-cache/actions/runs/51279948481",
+          "commit": "9492e15725e1e73d728e43e8f84a36f7ad71031f",
+          "dependencies": [
+            "core",
+            "types"
+          ],
+          "package": "fjell-cache",
+          "playbook": "https://github.com/fjellgrunn/rust-cache/blob/9492e15725e1e73d728e43e8f84a36f7ad71031f/docs/playbooks.md",
+          "repository": "https://github.com/fjellgrunn/rust-cache",
+          "version": "0.1.0-alpha.1",
+          "distribution": "preview"
+        },
+        "typescript": {
+          "dependencies": [
+            "client-api",
+            "core",
+            "http-api",
+            "logging",
+            "registry",
+            "types"
+          ],
+          "integrity": "sha512-bOjfJGDQ23fZyWrs61LgyISxxDoGA8VFGII1eneOLbiDov1o/IpGeDn0Hqd4QiFF+7IFnbKUERP3TQvm+W+Svw==",
+          "package": "@fjell/cache",
+          "repository": "https://github.com/fjellgrunn/cache",
+          "version": "5.1.0",
+          "distribution": "npm",
+          "release": "https://www.npmjs.com/package/@fjell/cache/v/5.1.0"
+        }
+      }
+    },
+    "client-api": {
+      "title": "Remote reader",
+      "why": "Let application code request a complete key through an HTTP client instead of rebuilding routes in each view.",
+      "limit": "The host chooses the authenticated transport, allowed origin, deadlines and error policy. Check the actual response contract.",
+      "probe": "Return a sibling team’s key from a fake transport. Refuse to render the answer even though its local number is correct.",
+      "implementations": {
+        "python": {
+          "agent": "https://github.com/fjellgrunn/python-client-api/blob/62aed8f16879e490c31690ef43a61b5baca04846/AGENTS.md",
+          "check": "https://github.com/fjellgrunn/python-client-api/actions/runs/51272845506",
+          "commit": "62aed8f16879e490c31690ef43a61b5baca04846",
+          "dependencies": [
+            "core",
+            "http-api",
+            "types",
+            "validation"
+          ],
+          "package": "fjell-client-api",
+          "playbook": "https://github.com/fjellgrunn/python-client-api/blob/62aed8f16879e490c31690ef43a61b5baca04846/docs/playbooks.md",
+          "repository": "https://github.com/fjellgrunn/python-client-api",
+          "version": "0.1.0a1",
+          "distribution": "preview"
+        },
+        "rust": {
+          "agent": "https://github.com/fjellgrunn/rust-client-api/blob/e580172809e3701b54402ae8a73379f7b63ae33b/AGENTS.md",
+          "check": "https://github.com/fjellgrunn/rust-client-api/actions/runs/51279959072",
+          "commit": "e580172809e3701b54402ae8a73379f7b63ae33b",
+          "dependencies": [
+            "core",
+            "http-api",
+            "types",
+            "validation"
+          ],
+          "package": "fjell-client-api",
+          "playbook": "https://github.com/fjellgrunn/rust-client-api/blob/e580172809e3701b54402ae8a73379f7b63ae33b/docs/playbooks.md",
+          "repository": "https://github.com/fjellgrunn/rust-client-api",
+          "version": "0.1.0-alpha.1",
+          "distribution": "preview"
+        },
+        "typescript": {
+          "dependencies": [
+            "core",
+            "http-api",
+            "logging",
+            "registry",
+            "types",
+            "validation"
+          ],
+          "integrity": "sha512-i+XIWTYSObqeaYvVrj1htlviaSjiobjeBoh98qdunOxTR/+vTOfdzSC9PrnxOjhXaxWSkBEnjdDCWveDpERTSg==",
+          "package": "@fjell/client-api",
+          "repository": "https://github.com/fjellgrunn/client-api",
+          "version": "5.1.0",
+          "distribution": "npm",
+          "release": "https://www.npmjs.com/package/@fjell/client-api/v/5.1.0"
+        }
+      }
+    },
+    "common-config": {
+      "title": "TypeScript tooling",
+      "why": "Align build, lint and test settings across Fjell TypeScript repositories.",
+      "limit": "Use only for development. It adds nothing to the runtime representation of an Item.",
+      "probe": "Install into a disposable package and run the relevant build and lint commands on Node 22 and 24.",
+      "implementations": {
+        "typescript": {
+          "dependencies": [],
+          "integrity": "sha512-fTjGnTc3QTzgfuNRIwW7rs/gAmpqbzVwgxVGYT6XDNYBZ1te8wZbXLGfF2l3q7yoT2B745YLWiidIBxQer1NAg==",
+          "package": "@fjell/common-config",
+          "repository": "https://github.com/fjellgrunn/common-config",
+          "version": "1.1.44",
+          "distribution": "npm",
+          "release": "https://www.npmjs.com/package/@fjell/common-config/v/1.1.44"
+        }
+      }
+    },
+    "contracts": {
+      "title": "Answer checks",
+      "why": "Record a question like who won and compare business answers after data moves, even when every stored record matches.",
+      "limit": "Choose the expected answer independently. A bad join can be repeated by two systems using the same faulty definition.",
+      "probe": "Join the scorer by current club and expect a mismatch. Join by match registration and require the historical answer.",
+      "implementations": {
+        "python": {
+          "agent": "https://github.com/fjellgrunn/python-contracts/blob/1318a917e36d4bb5a64c1a18084a320f49326063/AGENTS.md",
+          "check": "https://github.com/fjellgrunn/python-contracts/actions/runs/51629571698",
+          "commit": "1318a917e36d4bb5a64c1a18084a320f49326063",
+          "dependencies": [
+            "schema"
+          ],
+          "example": "https://github.com/fjellgrunn/python-contracts/blob/1318a917e36d4bb5a64c1a18084a320f49326063/examples/demo.py",
+          "package": "fjell-contracts",
+          "playbook": "https://github.com/fjellgrunn/python-contracts/blob/1318a917e36d4bb5a64c1a18084a320f49326063/docs/playbooks.md",
+          "release": "https://github.com/fjellgrunn/python-contracts/releases/tag/v0.1.0",
+          "repository": "https://github.com/fjellgrunn/python-contracts",
+          "version": "0.1.0",
+          "distribution": "source"
+        },
+        "rust": {
+          "agent": "https://github.com/fjellgrunn/rust-contracts/blob/29e077dc209815fc82cbfc419e72d031237885a2/AGENTS.md",
+          "check": "https://github.com/fjellgrunn/rust-contracts/actions/runs/51629552102",
+          "commit": "29e077dc209815fc82cbfc419e72d031237885a2",
+          "dependencies": [
+            "schema"
+          ],
+          "example": "https://github.com/fjellgrunn/rust-contracts/blob/29e077dc209815fc82cbfc419e72d031237885a2/examples/demo.rs",
+          "package": "fjell-contracts",
+          "playbook": "https://github.com/fjellgrunn/rust-contracts/blob/29e077dc209815fc82cbfc419e72d031237885a2/docs/playbooks.md",
+          "release": "https://github.com/fjellgrunn/rust-contracts/releases/tag/v0.1.0",
+          "repository": "https://github.com/fjellgrunn/rust-contracts",
+          "version": "0.1.0",
+          "distribution": "source"
+        },
+        "typescript": {
+          "agent": "https://github.com/fjellgrunn/contracts/blob/d64bb757c7edc165b1723b173d36f56ebae78b88/AGENTS.md",
+          "check": "https://github.com/fjellgrunn/contracts/actions/runs/51629531303",
+          "commit": "d64bb757c7edc165b1723b173d36f56ebae78b88",
+          "dependencies": [
+            "schema"
+          ],
+          "example": "https://github.com/fjellgrunn/contracts/blob/d64bb757c7edc165b1723b173d36f56ebae78b88/examples/demo.mjs",
+          "package": "@fjell/contracts",
+          "playbook": "https://github.com/fjellgrunn/contracts/blob/d64bb757c7edc165b1723b173d36f56ebae78b88/docs/playbooks.md",
+          "release": "https://github.com/fjellgrunn/contracts/releases/tag/v0.1.0",
+          "repository": "https://github.com/fjellgrunn/contracts",
+          "version": "0.1.0",
+          "distribution": "source"
+        }
+      }
+    },
+    "core": {
+      "title": "Core operations",
+      "why": "Share the vocabulary for reading an Item and classifying a failure when two backends sit behind one service.",
+      "limit": "A common operation name cannot make two stores share a transaction or return an equally fresh result.",
+      "probe": "Read a missing key and then disconnect a test reader. A service outage must remain distinguishable from an absent row.",
+      "implementations": {
+        "python": {
+          "agent": "https://github.com/fjellgrunn/python-core/blob/a52f559c3d45a30109ca53cae544a382e5309e34/AGENTS.md",
+          "check": "https://github.com/fjellgrunn/python-core/actions/runs/51271685593",
+          "commit": "a52f559c3d45a30109ca53cae544a382e5309e34",
+          "dependencies": [
+            "types"
+          ],
+          "package": "fjell-core",
+          "playbook": "https://github.com/fjellgrunn/python-core/blob/a52f559c3d45a30109ca53cae544a382e5309e34/docs/playbooks.md",
+          "repository": "https://github.com/fjellgrunn/python-core",
+          "version": "0.1.0a1",
+          "distribution": "preview"
+        },
+        "rust": {
+          "agent": "https://github.com/fjellgrunn/rust-core/blob/a602d1ae9855724473ce6608e3fe611f3bc51943/AGENTS.md",
+          "check": "https://github.com/fjellgrunn/rust-core/actions/runs/51279911462",
+          "commit": "a602d1ae9855724473ce6608e3fe611f3bc51943",
+          "dependencies": [
+            "types"
+          ],
+          "package": "fjell-core",
+          "playbook": "https://github.com/fjellgrunn/rust-core/blob/a602d1ae9855724473ce6608e3fe611f3bc51943/docs/playbooks.md",
+          "repository": "https://github.com/fjellgrunn/rust-core",
+          "version": "0.1.0-alpha.1",
+          "distribution": "preview"
+        },
+        "typescript": {
+          "dependencies": [
+            "logging",
+            "types",
+            "validation"
+          ],
+          "integrity": "sha512-W0CyrJXY5RlegIv25NIKrm++mLgvWW19H8TzrNRPAB7IlPsCKjxHmyg2QAdAins5NQ79OiFKJk+ABi+syCxVIQ==",
+          "package": "@fjell/core",
+          "repository": "https://github.com/fjellgrunn/core",
+          "version": "5.0.1",
+          "distribution": "npm",
+          "release": "https://www.npmjs.com/package/@fjell/core/v/5.0.1"
+        }
+      }
+    },
+    "express-router": {
+      "title": "HTTP endpoint",
+      "why": "Expose scoped Item reads behind an application-controlled request handler and choose what can leave the server.",
+      "limit": "TypeScript uses Express. Python and Rust provide a read endpoint. The host authenticates each request and checks independent references.",
+      "probe": "Read an authorized view, then deny just the referenced player. No hidden fields or reference details may escape.",
+      "implementations": {
+        "python": {
+          "agent": "https://github.com/fjellgrunn/python-router/blob/7b978cc3b2605e10f9aa390e633394d8adbc7471/AGENTS.md",
+          "check": "https://github.com/fjellgrunn/python-router/actions/runs/51272865107",
+          "commit": "7b978cc3b2605e10f9aa390e633394d8adbc7471",
+          "dependencies": [
+            "core",
+            "http-api",
+            "logging",
+            "types",
+            "validation"
+          ],
+          "package": "fjell-router",
+          "playbook": "https://github.com/fjellgrunn/python-router/blob/7b978cc3b2605e10f9aa390e633394d8adbc7471/docs/playbooks.md",
+          "repository": "https://github.com/fjellgrunn/python-router",
+          "version": "0.1.0a1",
+          "distribution": "preview"
+        },
+        "rust": {
+          "agent": "https://github.com/fjellgrunn/rust-router/blob/6f4b3e274ac1b4edabcd86568efbf7112e12c906/AGENTS.md",
+          "check": "https://github.com/fjellgrunn/rust-router/actions/runs/51279968350",
+          "commit": "6f4b3e274ac1b4edabcd86568efbf7112e12c906",
+          "dependencies": [
+            "core",
+            "http-api",
+            "logging",
+            "types",
+            "validation"
+          ],
+          "package": "fjell-router",
+          "playbook": "https://github.com/fjellgrunn/rust-router/blob/6f4b3e274ac1b4edabcd86568efbf7112e12c906/docs/playbooks.md",
+          "repository": "https://github.com/fjellgrunn/rust-router",
+          "version": "0.1.0-alpha.1",
+          "distribution": "preview"
+        },
+        "typescript": {
+          "dependencies": [
+            "core",
+            "lib",
+            "logging",
+            "registry",
+            "validation"
+          ],
+          "integrity": "sha512-PVxdxKW6K39qkTnvPXAwG4n+Ys1BJYJjIuMdx689MHEjN4TtLVK4hWSlnkaaRSGQYIauNjKieRmxz1z+ygQgjQ==",
+          "package": "@fjell/express-router",
+          "repository": "https://github.com/fjellgrunn/express-router",
+          "version": "5.0.1",
+          "distribution": "npm",
+          "release": "https://www.npmjs.com/package/@fjell/express-router/v/5.0.1"
+        }
+      }
+    },
+    "graph-api": {
+      "title": "Graph queries",
+      "why": "Express a bounded traversal over containment and explicit references. Project fields at each step.",
+      "limit": "Declare allowed edges, depth and fields. It is a Fjell selection engine. Serving GraphQL requires an application mapping.",
+      "probe": "Follow an appearance to its registration and player. Refuse an unauthorized player edge without disclosing the private fields.",
+      "implementations": {
+        "python": {
+          "agent": "https://github.com/fjellgrunn/python-graph-api/blob/e76f81feb8be8f5643b2227861fafd69dee9735c/AGENTS.md",
+          "check": "https://github.com/fjellgrunn/python-graph-api/actions/runs/51276385228",
+          "commit": "e76f81feb8be8f5643b2227861fafd69dee9735c",
+          "dependencies": [
+            "types",
+            "validation"
+          ],
+          "package": "fjell-graph-api",
+          "playbook": "https://github.com/fjellgrunn/python-graph-api/blob/e76f81feb8be8f5643b2227861fafd69dee9735c/docs/playbooks.md",
+          "repository": "https://github.com/fjellgrunn/python-graph-api",
+          "version": "0.1.0a1",
+          "distribution": "preview"
+        },
+        "rust": {
+          "agent": "https://github.com/fjellgrunn/rust-graph-api/blob/2a948e77f5e712af5c440107c008a68d3f10cd5e/AGENTS.md",
+          "check": "https://github.com/fjellgrunn/rust-graph-api/actions/runs/51279994412",
+          "commit": "2a948e77f5e712af5c440107c008a68d3f10cd5e",
+          "dependencies": [
+            "types",
+            "validation"
+          ],
+          "package": "fjell-graph-api",
+          "playbook": "https://github.com/fjellgrunn/rust-graph-api/blob/2a948e77f5e712af5c440107c008a68d3f10cd5e/docs/playbooks.md",
+          "repository": "https://github.com/fjellgrunn/rust-graph-api",
+          "version": "0.1.0-alpha.1",
+          "distribution": "preview"
+        },
+        "typescript": {
+          "agent": "https://github.com/fjellgrunn/graph-api/blob/ce36c5f23713b991db66c8f0d6f3bb489031636f/AGENTS.md",
+          "check": "https://github.com/fjellgrunn/graph-api/actions/runs/51264362563",
+          "commit": "ce36c5f23713b991db66c8f0d6f3bb489031636f",
+          "dependencies": [
+            "types"
+          ],
+          "package": "@fjell/graph-api",
+          "playbook": "https://github.com/fjellgrunn/graph-api/blob/ce36c5f23713b991db66c8f0d6f3bb489031636f/docs/playbooks.md",
+          "repository": "https://github.com/fjellgrunn/graph-api",
+          "version": "0.1.0-alpha.1",
+          "distribution": "preview"
+        }
+      }
+    },
+    "graph-planner": {
+      "title": "Read planning",
+      "why": "Budget distinct keys, batches and child pages before a graph selection reaches a reader.",
+      "limit": "The bound depends on your declared limits and reader behavior. Check actual query counts in the application.",
+      "probe": "Give a selection a deliberately low budget. Confirm refusal before the first store call. Then raise it and compare planned and observed work.",
+      "implementations": {
+        "python": {
+          "agent": "https://github.com/fjellgrunn/python-graph-planner/blob/0cf429db782b90098da6253f0b58ca247ef30eb2/AGENTS.md",
+          "check": "https://github.com/fjellgrunn/python-graph-planner/actions/runs/51629585888",
+          "commit": "0cf429db782b90098da6253f0b58ca247ef30eb2",
+          "dependencies": [
+            "schema"
+          ],
+          "example": "https://github.com/fjellgrunn/python-graph-planner/blob/0cf429db782b90098da6253f0b58ca247ef30eb2/examples/demo.py",
+          "package": "fjell-graph-planner",
+          "playbook": "https://github.com/fjellgrunn/python-graph-planner/blob/0cf429db782b90098da6253f0b58ca247ef30eb2/docs/playbooks.md",
+          "release": "https://github.com/fjellgrunn/python-graph-planner/releases/tag/v0.1.0",
+          "repository": "https://github.com/fjellgrunn/python-graph-planner",
+          "version": "0.1.0",
+          "distribution": "source"
+        },
+        "rust": {
+          "agent": "https://github.com/fjellgrunn/rust-graph-planner/blob/dc9826402d19230949b8f58b5127aebbdc637501/AGENTS.md",
+          "check": "https://github.com/fjellgrunn/rust-graph-planner/actions/runs/51629564605",
+          "commit": "dc9826402d19230949b8f58b5127aebbdc637501",
+          "dependencies": [
+            "schema"
+          ],
+          "example": "https://github.com/fjellgrunn/rust-graph-planner/blob/dc9826402d19230949b8f58b5127aebbdc637501/examples/demo.rs",
+          "package": "fjell-graph-planner",
+          "playbook": "https://github.com/fjellgrunn/rust-graph-planner/blob/dc9826402d19230949b8f58b5127aebbdc637501/docs/playbooks.md",
+          "release": "https://github.com/fjellgrunn/rust-graph-planner/releases/tag/v0.1.0",
+          "repository": "https://github.com/fjellgrunn/rust-graph-planner",
+          "version": "0.1.0",
+          "distribution": "source"
+        },
+        "typescript": {
+          "agent": "https://github.com/fjellgrunn/graph-planner/blob/508a9c2c0c6482b8ac7076a80fea5c33a18fe268/AGENTS.md",
+          "check": "https://github.com/fjellgrunn/graph-planner/actions/runs/51629545028",
+          "commit": "508a9c2c0c6482b8ac7076a80fea5c33a18fe268",
+          "dependencies": [
+            "schema"
+          ],
+          "example": "https://github.com/fjellgrunn/graph-planner/blob/508a9c2c0c6482b8ac7076a80fea5c33a18fe268/examples/demo.mjs",
+          "package": "@fjell/graph-planner",
+          "playbook": "https://github.com/fjellgrunn/graph-planner/blob/508a9c2c0c6482b8ac7076a80fea5c33a18fe268/docs/playbooks.md",
+          "release": "https://github.com/fjellgrunn/graph-planner/releases/tag/v0.1.0",
+          "repository": "https://github.com/fjellgrunn/graph-planner",
+          "version": "0.1.0",
+          "distribution": "source"
+        }
+      }
+    },
+    "http-api": {
+      "title": "HTTP contract",
+      "why": "Map a typed Item path to a public route while keeping the client and server in agreement.",
+      "limit": "Native routes are root first. Item locations are nearest parent first. A wire contract does not authenticate a request.",
+      "probe": "Decode a route with a final segment of 0. Verify the full key and the exact route on re-encoding.",
+      "implementations": {
+        "python": {
+          "agent": "https://github.com/fjellgrunn/python-http-api/blob/0d920b3f0a9ebc4cf7beefa4ae684ddbc1a02167/AGENTS.md",
+          "check": "https://github.com/fjellgrunn/python-http-api/actions/runs/51271710556",
+          "commit": "0d920b3f0a9ebc4cf7beefa4ae684ddbc1a02167",
+          "dependencies": [
+            "types"
+          ],
+          "package": "fjell-http-api",
+          "playbook": "https://github.com/fjellgrunn/python-http-api/blob/0d920b3f0a9ebc4cf7beefa4ae684ddbc1a02167/docs/playbooks.md",
+          "repository": "https://github.com/fjellgrunn/python-http-api",
+          "version": "0.1.0a1",
+          "distribution": "preview"
+        },
+        "rust": {
+          "agent": "https://github.com/fjellgrunn/rust-http-api/blob/498540b438e82639729866843aef83e8643cbca2/AGENTS.md",
+          "check": "https://github.com/fjellgrunn/rust-http-api/actions/runs/51279920993",
+          "commit": "498540b438e82639729866843aef83e8643cbca2",
+          "dependencies": [
+            "types"
+          ],
+          "package": "fjell-http-api",
+          "playbook": "https://github.com/fjellgrunn/rust-http-api/blob/498540b438e82639729866843aef83e8643cbca2/docs/playbooks.md",
+          "repository": "https://github.com/fjellgrunn/rust-http-api",
+          "version": "0.1.0-alpha.1",
+          "distribution": "preview"
+        },
+        "typescript": {
+          "dependencies": [
+            "core",
+            "logging"
+          ],
+          "integrity": "sha512-P0a6yqStwRnwqam9y1ya5ujZjrz0veERWJ4/Z50Inm5Atpz3Qdno/Hb/HD3+folmya8EXoj4+JvXUpSrpNPK4w==",
+          "package": "@fjell/http-api",
+          "repository": "https://github.com/fjellgrunn/http-api",
+          "version": "5.0.1",
+          "distribution": "npm",
+          "release": "https://www.npmjs.com/package/@fjell/http-api/v/5.0.1"
+        }
+      }
+    },
+    "lib": {
+      "title": "Domain library",
+      "why": "Put application rules at the operation boundary so the same record has consistent behavior in two callers.",
+      "limit": "Keep business invariants in the application. A side effect needs an explicit retry policy and its own durability.",
+      "probe": "Replay a create. Check that the original survives and a notification is issued at most once.",
+      "implementations": {
+        "python": {
+          "agent": "https://github.com/fjellgrunn/python-lib/blob/de490f7139c5bb06c2ad94a1c955e20b31ee093d/AGENTS.md",
+          "check": "https://github.com/fjellgrunn/python-lib/actions/runs/51271754871",
+          "commit": "de490f7139c5bb06c2ad94a1c955e20b31ee093d",
+          "dependencies": [
+            "core",
+            "types",
+            "validation"
+          ],
+          "package": "fjell-lib",
+          "playbook": "https://github.com/fjellgrunn/python-lib/blob/de490f7139c5bb06c2ad94a1c955e20b31ee093d/docs/playbooks.md",
+          "repository": "https://github.com/fjellgrunn/python-lib",
+          "version": "0.1.0a1",
+          "distribution": "preview"
+        },
+        "rust": {
+          "agent": "https://github.com/fjellgrunn/rust-lib/blob/a312afbd9ae31ae1521e5e6417519af0c1c408ea/AGENTS.md",
+          "check": "https://github.com/fjellgrunn/rust-lib/actions/runs/51279929890",
+          "commit": "a312afbd9ae31ae1521e5e6417519af0c1c408ea",
+          "dependencies": [
+            "core",
+            "types",
+            "validation"
+          ],
+          "package": "fjell-lib",
+          "playbook": "https://github.com/fjellgrunn/rust-lib/blob/a312afbd9ae31ae1521e5e6417519af0c1c408ea/docs/playbooks.md",
+          "repository": "https://github.com/fjellgrunn/rust-lib",
+          "version": "0.1.0-alpha.1",
+          "distribution": "preview"
+        },
+        "typescript": {
+          "dependencies": [
+            "core",
+            "logging",
+            "registry",
+            "types",
+            "validation"
+          ],
+          "integrity": "sha512-dWlKCtnN+IZQVE+5ixboWwMOLwovGE6+lfMsEGfVY9oefLAdpW0Cdz03bf8dHX8FgJM5NCG8Tm0ILDfEpOtOjA==",
+          "package": "@fjell/lib",
+          "repository": "https://github.com/fjellgrunn/lib",
+          "version": "5.0.1",
+          "distribution": "npm",
+          "release": "https://www.npmjs.com/package/@fjell/lib/v/5.0.1"
+        }
+      }
+    },
+    "lib-duckdb": {
+      "title": "DuckDB",
+      "why": "Freeze a closed set once and report totals against a named edition even while live records change.",
+      "limit": "Capture from a consistent source. Editions are write-once. This adapter does not update live rows. Preserve the unit of each total.",
+      "probe": "Capture a 2–1 result and a later 1–1 result separately. Reopen both, verify their row counts and compare the sums.",
+      "implementations": {
+        "typescript": {
+          "repository": "https://github.com/fjellgrunn/lib-duckdb",
+          "package": "@fjell/lib-duckdb",
+          "version": "0.1.0",
+          "dependencies": [
+            "store-codec"
+          ],
+          "release": "https://github.com/fjellgrunn/lib-duckdb/releases/tag/v0.1.0",
+          "commit": "cfc6f4c6294520b16aeddac21e9cfd794e691644",
+          "check": "https://github.com/fjellgrunn/lib-duckdb/actions/runs/51707479954",
+          "distribution": "source",
+          "agent": "https://github.com/fjellgrunn/lib-duckdb/blob/cfc6f4c6294520b16aeddac21e9cfd794e691644/AGENTS.md",
+          "playbook": "https://github.com/fjellgrunn/lib-duckdb/blob/cfc6f4c6294520b16aeddac21e9cfd794e691644/docs/playbooks.md",
+          "example": "https://github.com/fjellgrunn/lib-duckdb/blob/cfc6f4c6294520b16aeddac21e9cfd794e691644/examples/demo.mjs",
+          "expected": "The November edition contains five Items. Two entries in the same statement sum to −3550 USD minor units. Neither the account nor the merchant contributes to the sum."
+        },
+        "python": {
+          "repository": "https://github.com/fjellgrunn/python-lib-duckdb",
+          "package": "fjell-lib-duckdb",
+          "version": "0.1.0",
+          "dependencies": [
+            "core",
+            "store-codec",
+            "types",
+            "validation"
+          ],
+          "release": "https://github.com/fjellgrunn/python-lib-duckdb/releases/tag/v0.1.0",
+          "commit": "d02c242f22c511d2dadc030a72c12581f633135a",
+          "check": "https://github.com/fjellgrunn/python-lib-duckdb/actions/runs/51707493755",
+          "distribution": "source",
+          "agent": "https://github.com/fjellgrunn/python-lib-duckdb/blob/d02c242f22c511d2dadc030a72c12581f633135a/AGENTS.md",
+          "playbook": "https://github.com/fjellgrunn/python-lib-duckdb/blob/d02c242f22c511d2dadc030a72c12581f633135a/docs/playbooks.md",
+          "example": "https://github.com/fjellgrunn/python-lib-duckdb/blob/d02c242f22c511d2dadc030a72c12581f633135a/examples/demo.py",
+          "expected": "The November edition contains five Items. Two entries in the same statement sum to −3550 USD minor units. Neither the account nor the merchant contributes to the sum."
+        },
+        "rust": {
+          "repository": "https://github.com/fjellgrunn/rust-lib-duckdb",
+          "package": "fjell-lib-duckdb",
+          "version": "0.1.0",
+          "dependencies": [
+            "core",
+            "store-codec",
+            "types",
+            "validation"
+          ],
+          "release": "https://github.com/fjellgrunn/rust-lib-duckdb/releases/tag/v0.1.0",
+          "commit": "25626dd6c0647f65b3511b30447deadc88f29a8a",
+          "check": "https://github.com/fjellgrunn/rust-lib-duckdb/actions/runs/51707509082",
+          "distribution": "source",
+          "agent": "https://github.com/fjellgrunn/rust-lib-duckdb/blob/25626dd6c0647f65b3511b30447deadc88f29a8a/AGENTS.md",
+          "playbook": "https://github.com/fjellgrunn/rust-lib-duckdb/blob/25626dd6c0647f65b3511b30447deadc88f29a8a/docs/playbooks.md",
+          "example": "https://github.com/fjellgrunn/rust-lib-duckdb/blob/25626dd6c0647f65b3511b30447deadc88f29a8a/examples/demo.rs",
+          "expected": "The November edition contains five Items. Two entries in the same statement sum to −3550 USD minor units. Neither the account nor the merchant contributes to the sum."
+        }
+      }
+    },
+    "lib-firestore": {
+      "title": "Firestore",
+      "why": "Address a nested document by its full route and create a record without silently replacing the old one.",
+      "limit": "Choose one identifier type per path segment. Validate indexes and permissions in your application. Deleting a parent can leave subcollections.",
+      "probe": "In an emulator, race two creates at the same route. Confirm one wins and a sibling parent is untouched.",
+      "implementations": {
+        "python": {
+          "agent": "https://github.com/fjellgrunn/python-lib-firestore/blob/4e9c825a0abc87eccd5b9368979a674735c71f24/AGENTS.md",
+          "check": "https://github.com/fjellgrunn/python-lib-firestore/actions/runs/51274407254",
+          "commit": "4e9c825a0abc87eccd5b9368979a674735c71f24",
+          "dependencies": [
+            "core",
+            "http-api",
+            "types",
+            "validation"
+          ],
+          "package": "fjell-lib-firestore",
+          "playbook": "https://github.com/fjellgrunn/python-lib-firestore/blob/4e9c825a0abc87eccd5b9368979a674735c71f24/docs/playbooks.md",
+          "repository": "https://github.com/fjellgrunn/python-lib-firestore",
+          "version": "0.1.0a1",
+          "distribution": "preview"
+        },
+        "rust": {
+          "agent": "https://github.com/fjellgrunn/rust-lib-firestore/blob/a88a1b828226c6e729f90bbbef45ca0c00f1308a/AGENTS.md",
+          "check": "https://github.com/fjellgrunn/rust-lib-firestore/actions/runs/51280003041",
+          "commit": "a88a1b828226c6e729f90bbbef45ca0c00f1308a",
+          "dependencies": [
+            "core",
+            "http-api",
+            "types",
+            "validation"
+          ],
+          "package": "fjell-lib-firestore",
+          "playbook": "https://github.com/fjellgrunn/rust-lib-firestore/blob/a88a1b828226c6e729f90bbbef45ca0c00f1308a/docs/playbooks.md",
+          "repository": "https://github.com/fjellgrunn/rust-lib-firestore",
+          "version": "0.1.0-alpha.1",
+          "distribution": "preview"
+        },
+        "typescript": {
+          "dependencies": [
+            "core",
+            "lib",
+            "logging",
+            "registry",
+            "types",
+            "validation"
+          ],
+          "integrity": "sha512-4aMm95AQcbzh2AisojYDYbyvOWC7LdVVaa0/TeITUuMTPxcEL3POczjqPkLHHhD5at15Ap6D9u5ExYBfQxRdvg==",
+          "package": "@fjell/lib-firestore",
+          "repository": "https://github.com/fjellgrunn/lib-firestore",
+          "version": "5.0.0",
+          "distribution": "npm",
+          "release": "https://www.npmjs.com/package/@fjell/lib-firestore/v/5.0.0"
+        }
+      }
+    },
+    "lib-fs": {
+      "title": "Filesystem",
+      "why": "Store small, inspectable Item files in an application-owned directory with create-only handling.",
+      "limit": "Test locking and rename semantics on the target filesystem. TypeScript and native layouts differ. Import old trees explicitly.",
+      "probe": "Create a temporary tree. Repeat a create, then reopen and verify the first body. Check IDs under two different parents.",
+      "implementations": {
+        "python": {
+          "agent": "https://github.com/fjellgrunn/python-lib-fs/blob/0fe32363c9d360e31f6ad09454b572d5aa213c83/AGENTS.md",
+          "check": "https://github.com/fjellgrunn/python-lib-fs/actions/runs/51272907806",
+          "commit": "0fe32363c9d360e31f6ad09454b572d5aa213c83",
+          "dependencies": [
+            "core",
+            "types",
+            "validation"
+          ],
+          "package": "fjell-lib-fs",
+          "playbook": "https://github.com/fjellgrunn/python-lib-fs/blob/0fe32363c9d360e31f6ad09454b572d5aa213c83/docs/playbooks.md",
+          "repository": "https://github.com/fjellgrunn/python-lib-fs",
+          "version": "0.1.0a1",
+          "distribution": "preview"
+        },
+        "rust": {
+          "agent": "https://github.com/fjellgrunn/rust-lib-fs/blob/4c1dc8e8f7fbb4944d07d4904f067c4853ce59cd/AGENTS.md",
+          "check": "https://github.com/fjellgrunn/rust-lib-fs/actions/runs/51279977086",
+          "commit": "4c1dc8e8f7fbb4944d07d4904f067c4853ce59cd",
+          "dependencies": [
+            "core",
+            "types",
+            "validation"
+          ],
+          "package": "fjell-lib-fs",
+          "playbook": "https://github.com/fjellgrunn/rust-lib-fs/blob/4c1dc8e8f7fbb4944d07d4904f067c4853ce59cd/docs/playbooks.md",
+          "repository": "https://github.com/fjellgrunn/rust-lib-fs",
+          "version": "0.1.0-alpha.1",
+          "distribution": "preview"
+        },
+        "typescript": {
+          "dependencies": [
+            "core",
+            "lib",
+            "logging",
+            "registry",
+            "types"
+          ],
+          "integrity": "sha512-ZxQ7sA+2EjvtjDwp1Bymxz8oRwQkzHtngjtmbbmJHgrSXv96E40zfgsSr9ziG3O+W4bP+Z8OLKmD5PkgFFkP4A==",
+          "package": "@fjell/lib-fs",
+          "repository": "https://github.com/fjellgrunn/lib-fs",
+          "version": "5.0.0",
+          "distribution": "npm",
+          "release": "https://www.npmjs.com/package/@fjell/lib-fs/v/5.0.0"
+        }
+      }
+    },
+    "lib-gcs": {
+      "title": "Cloud Storage",
+      "why": "Keep one object per full route and protect an existing object against a duplicate create.",
+      "limit": "A bucket policy owns access. Older naming layouts may require a deliberate import. A hierarchy in a name does not create relational constraints.",
+      "probe": "In an isolated test bucket or emulator, repeat a create and check that the original generation still owns the key.",
+      "implementations": {
+        "python": {
+          "agent": "https://github.com/fjellgrunn/python-lib-gcs/blob/72984c151f6ba032e56a2f632e6cec3fd06e0024/AGENTS.md",
+          "check": "https://github.com/fjellgrunn/python-lib-gcs/actions/runs/51275546694",
+          "commit": "72984c151f6ba032e56a2f632e6cec3fd06e0024",
+          "dependencies": [
+            "core",
+            "http-api",
+            "types",
+            "validation"
+          ],
+          "package": "fjell-lib-gcs",
+          "playbook": "https://github.com/fjellgrunn/python-lib-gcs/blob/72984c151f6ba032e56a2f632e6cec3fd06e0024/docs/playbooks.md",
+          "repository": "https://github.com/fjellgrunn/python-lib-gcs",
+          "version": "0.1.0a1",
+          "distribution": "preview"
+        },
+        "rust": {
+          "agent": "https://github.com/fjellgrunn/rust-lib-gcs/blob/d39af15244cb974a2b3971950f3c42b1cebabd7b/AGENTS.md",
+          "check": "https://github.com/fjellgrunn/rust-lib-gcs/actions/runs/51280012106",
+          "commit": "d39af15244cb974a2b3971950f3c42b1cebabd7b",
+          "dependencies": [
+            "core",
+            "http-api",
+            "types",
+            "validation"
+          ],
+          "package": "fjell-lib-gcs",
+          "playbook": "https://github.com/fjellgrunn/rust-lib-gcs/blob/d39af15244cb974a2b3971950f3c42b1cebabd7b/docs/playbooks.md",
+          "repository": "https://github.com/fjellgrunn/rust-lib-gcs",
+          "version": "0.1.0-alpha.1",
+          "distribution": "preview"
+        },
+        "typescript": {
+          "dependencies": [
+            "core",
+            "lib",
+            "logging",
+            "registry",
+            "types"
+          ],
+          "integrity": "sha512-bWQas+63QUlE63GVbJX+NBSr8I8RHQYs7cX4jSQjf+1VAb6F3fH5LRTAZLlYhyu4OsWZXWqZsvpTAPyC5W7HFw==",
+          "package": "@fjell/lib-gcs",
+          "repository": "https://github.com/fjellgrunn/lib-gcs",
+          "version": "5.0.1",
+          "distribution": "npm",
+          "release": "https://www.npmjs.com/package/@fjell/lib-gcs/v/5.0.1"
+        }
+      }
+    },
+    "lib-mongodb": {
+      "title": "MongoDB",
+      "why": "Index a native document by complete identity and immediate parent. A conditional replacement rejects a stale record.",
+      "limit": "Atomicity is per document. An offset page can move under concurrent edits. Use an explicit consistent snapshot for exports.",
+      "probe": "Race two edits to Harbor registration zero. Expect one winner, one conflict and an unchanged Summit roster.",
+      "implementations": {
+        "typescript": {
+          "repository": "https://github.com/fjellgrunn/lib-mongodb",
+          "package": "@fjell/lib-mongodb",
+          "version": "0.1.0",
+          "dependencies": [
+            "store-codec"
+          ],
+          "release": "https://github.com/fjellgrunn/lib-mongodb/releases/tag/v0.1.0",
+          "commit": "bfaf13df3351e153fa62c08abbb60f9fd9653fa0",
+          "check": "https://github.com/fjellgrunn/lib-mongodb/actions/runs/51706563250",
+          "distribution": "source",
+          "agent": "https://github.com/fjellgrunn/lib-mongodb/blob/bfaf13df3351e153fa62c08abbb60f9fd9653fa0/AGENTS.md",
+          "playbook": "https://github.com/fjellgrunn/lib-mongodb/blob/bfaf13df3351e153fa62c08abbb60f9fd9653fa0/docs/playbooks.md",
+          "example": "https://github.com/fjellgrunn/lib-mongodb/blob/bfaf13df3351e153fa62c08abbb60f9fd9653fa0/examples/demo.mjs",
+          "expected": "The first team’s 2026 season returns shirts 7, 1, 9 and 4 in token order. This page includes historical registrations, including ones that have ended."
+        },
+        "python": {
+          "repository": "https://github.com/fjellgrunn/python-lib-mongodb",
+          "package": "fjell-lib-mongodb",
+          "version": "0.1.0",
+          "dependencies": [
+            "core",
+            "store-codec",
+            "types",
+            "validation"
+          ],
+          "release": "https://github.com/fjellgrunn/python-lib-mongodb/releases/tag/v0.1.0",
+          "commit": "18330d1c7edcd58ba718f96b8cda55d97447c3c2",
+          "check": "https://github.com/fjellgrunn/python-lib-mongodb/actions/runs/51706583313",
+          "distribution": "source",
+          "agent": "https://github.com/fjellgrunn/python-lib-mongodb/blob/18330d1c7edcd58ba718f96b8cda55d97447c3c2/AGENTS.md",
+          "playbook": "https://github.com/fjellgrunn/python-lib-mongodb/blob/18330d1c7edcd58ba718f96b8cda55d97447c3c2/docs/playbooks.md",
+          "example": "https://github.com/fjellgrunn/python-lib-mongodb/blob/18330d1c7edcd58ba718f96b8cda55d97447c3c2/examples/demo.py",
+          "expected": "The first team’s 2026 season returns shirts 7, 1, 9 and 4 in token order. This page includes historical registrations, including ones that have ended."
+        },
+        "rust": {
+          "repository": "https://github.com/fjellgrunn/rust-lib-mongodb",
+          "package": "fjell-lib-mongodb",
+          "version": "0.1.0",
+          "dependencies": [
+            "core",
+            "store-codec",
+            "types",
+            "validation"
+          ],
+          "release": "https://github.com/fjellgrunn/rust-lib-mongodb/releases/tag/v0.1.0",
+          "commit": "b254b20370e0614f7366bd2e2b98f822489117bc",
+          "check": "https://github.com/fjellgrunn/rust-lib-mongodb/actions/runs/51706602620",
+          "distribution": "source",
+          "agent": "https://github.com/fjellgrunn/rust-lib-mongodb/blob/b254b20370e0614f7366bd2e2b98f822489117bc/AGENTS.md",
+          "playbook": "https://github.com/fjellgrunn/rust-lib-mongodb/blob/b254b20370e0614f7366bd2e2b98f822489117bc/docs/playbooks.md",
+          "example": "https://github.com/fjellgrunn/rust-lib-mongodb/blob/b254b20370e0614f7366bd2e2b98f822489117bc/examples/demo.rs",
+          "expected": "The first team’s 2026 season returns shirts 7, 1, 9 and 4 in token order. This page includes historical registrations, including ones that have ended."
+        }
+      }
+    },
+    "lib-redis": {
+      "title": "Redis",
+      "why": "Keep an expiring, scoped copy under a complete key. Compare and change the record in one server operation.",
+      "limit": "No child listing or multi-key commit. An evicted copy says nothing about whether the authoritative record still exists.",
+      "probe": "Change shirt 7 to 17 from the observed revision. Reject a second edit based on shirt 7 and confirm the original expiry was preserved.",
+      "implementations": {
+        "typescript": {
+          "repository": "https://github.com/fjellgrunn/lib-redis",
+          "package": "@fjell/lib-redis",
+          "version": "0.1.0",
+          "dependencies": [
+            "store-codec"
+          ],
+          "release": "https://github.com/fjellgrunn/lib-redis/releases/tag/v0.1.0",
+          "commit": "979799c3334c8c07696edc094ccdddf304a5b514",
+          "check": "https://github.com/fjellgrunn/lib-redis/actions/runs/51705990335",
+          "distribution": "source",
+          "agent": "https://github.com/fjellgrunn/lib-redis/blob/979799c3334c8c07696edc094ccdddf304a5b514/AGENTS.md",
+          "playbook": "https://github.com/fjellgrunn/lib-redis/blob/979799c3334c8c07696edc094ccdddf304a5b514/docs/playbooks.md",
+          "example": "https://github.com/fjellgrunn/lib-redis/blob/979799c3334c8c07696edc094ccdddf304a5b514/examples/demo.mjs",
+          "expected": "The example updates registration zero to shirt 17, reads it back and removes only its own matching record."
+        },
+        "python": {
+          "repository": "https://github.com/fjellgrunn/python-lib-redis",
+          "package": "fjell-lib-redis",
+          "version": "0.1.0",
+          "dependencies": [
+            "core",
+            "store-codec",
+            "types",
+            "validation"
+          ],
+          "release": "https://github.com/fjellgrunn/python-lib-redis/releases/tag/v0.1.0",
+          "commit": "749df86d9af0ac472f5f257607134589e9bbd438",
+          "check": "https://github.com/fjellgrunn/python-lib-redis/actions/runs/51706008537",
+          "distribution": "source",
+          "agent": "https://github.com/fjellgrunn/python-lib-redis/blob/749df86d9af0ac472f5f257607134589e9bbd438/AGENTS.md",
+          "playbook": "https://github.com/fjellgrunn/python-lib-redis/blob/749df86d9af0ac472f5f257607134589e9bbd438/docs/playbooks.md",
+          "example": "https://github.com/fjellgrunn/python-lib-redis/blob/749df86d9af0ac472f5f257607134589e9bbd438/examples/demo.py",
+          "expected": "The example updates registration zero to shirt 17, reads it back and removes only its own matching record."
+        },
+        "rust": {
+          "repository": "https://github.com/fjellgrunn/rust-lib-redis",
+          "package": "fjell-lib-redis",
+          "version": "0.1.0",
+          "dependencies": [
+            "core",
+            "store-codec",
+            "types",
+            "validation"
+          ],
+          "release": "https://github.com/fjellgrunn/rust-lib-redis/releases/tag/v0.1.0",
+          "commit": "3b10ca18e5c45938c74a86af96ea6a2355d3b3d4",
+          "check": "https://github.com/fjellgrunn/rust-lib-redis/actions/runs/51706025441",
+          "distribution": "source",
+          "agent": "https://github.com/fjellgrunn/rust-lib-redis/blob/3b10ca18e5c45938c74a86af96ea6a2355d3b3d4/AGENTS.md",
+          "playbook": "https://github.com/fjellgrunn/rust-lib-redis/blob/3b10ca18e5c45938c74a86af96ea6a2355d3b3d4/docs/playbooks.md",
+          "example": "https://github.com/fjellgrunn/rust-lib-redis/blob/3b10ca18e5c45938c74a86af96ea6a2355d3b3d4/examples/demo.rs",
+          "expected": "The example updates registration zero to shirt 17, reads it back and removes only its own matching record."
+        }
+      }
+    },
+    "lib-sequelize": {
+      "title": "Relational storage",
+      "why": "Use PostgreSQL or SQLite when relationships, indexes and an explicit transaction boundary drive the design.",
+      "limit": "TypeScript maps Sequelize models. Native previews store JSON Items in a dedicated SQL schema. Existing normalized tables require an explicit mapping. Supply your dialect driver.",
+      "probe": "Put zero under two parents. Read each association, then roll back a rejected change and check the original rows.",
+      "implementations": {
+        "python": {
+          "agent": "https://github.com/fjellgrunn/python-lib-sql/blob/f3514bd8d2bae6df3c2cd7302bc0349d8c1404b3/AGENTS.md",
+          "check": "https://github.com/fjellgrunn/python-lib-sql/actions/runs/51272928891",
+          "commit": "f3514bd8d2bae6df3c2cd7302bc0349d8c1404b3",
+          "dependencies": [
+            "core",
+            "types",
+            "validation"
+          ],
+          "package": "fjell-lib-sql",
+          "playbook": "https://github.com/fjellgrunn/python-lib-sql/blob/f3514bd8d2bae6df3c2cd7302bc0349d8c1404b3/docs/playbooks.md",
+          "repository": "https://github.com/fjellgrunn/python-lib-sql",
+          "version": "0.1.0a1",
+          "distribution": "preview"
+        },
+        "rust": {
+          "agent": "https://github.com/fjellgrunn/rust-lib-sql/blob/730a0b8bef386e710f690081aa667719a875a0b2/AGENTS.md",
+          "check": "https://github.com/fjellgrunn/rust-lib-sql/actions/runs/51279985287",
+          "commit": "730a0b8bef386e710f690081aa667719a875a0b2",
+          "dependencies": [
+            "core",
+            "types",
+            "validation"
+          ],
+          "package": "fjell-lib-sql",
+          "playbook": "https://github.com/fjellgrunn/rust-lib-sql/blob/730a0b8bef386e710f690081aa667719a875a0b2/docs/playbooks.md",
+          "repository": "https://github.com/fjellgrunn/rust-lib-sql",
+          "version": "0.1.0-alpha.1",
+          "distribution": "preview"
+        },
+        "typescript": {
+          "dependencies": [
+            "core",
+            "lib",
+            "logging",
+            "registry",
+            "types",
+            "validation"
+          ],
+          "integrity": "sha512-TUkTlms35x9a55fwPSgG7Y5tIMmXYQOxo4WX+O+0af2IIa6h7ftLjECIo2Goi9q/NRMGl+nfdY4b/L3OqpEBqA==",
+          "package": "@fjell/lib-sequelize",
+          "repository": "https://github.com/fjellgrunn/lib-sequelize",
+          "version": "5.2.0",
+          "distribution": "npm",
+          "release": "https://www.npmjs.com/package/@fjell/lib-sequelize/v/5.2.0"
+        }
+      }
+    },
+    "logging": {
+      "title": "Operation logging",
+      "why": "Record the operation and outcome at a shared boundary without spreading backend-specific logging code.",
+      "limit": "Control redaction and retention at the sink. Do not log an Item body, physical address or error payload.",
+      "probe": "Exercise success and failure. Inspect the emitted fields for the operation and outcome alone.",
+      "implementations": {
+        "python": {
+          "agent": "https://github.com/fjellgrunn/python-logging/blob/e883770bd29160a8bf5370c15a8b6988415ddb27/AGENTS.md",
+          "check": "https://github.com/fjellgrunn/python-logging/actions/runs/51271234562",
+          "commit": "e883770bd29160a8bf5370c15a8b6988415ddb27",
+          "dependencies": [],
+          "package": "fjell-logging",
+          "playbook": "https://github.com/fjellgrunn/python-logging/blob/e883770bd29160a8bf5370c15a8b6988415ddb27/docs/playbooks.md",
+          "repository": "https://github.com/fjellgrunn/python-logging",
+          "version": "0.1.0a1",
+          "distribution": "preview"
+        },
+        "rust": {
+          "agent": "https://github.com/fjellgrunn/rust-logging/blob/d1687c7cae0b01e9143d5eb0c73eff31b743f9d8/AGENTS.md",
+          "check": "https://github.com/fjellgrunn/rust-logging/actions/runs/51271242952",
+          "commit": "d1687c7cae0b01e9143d5eb0c73eff31b743f9d8",
+          "dependencies": [],
+          "package": "fjell-logging",
+          "playbook": "https://github.com/fjellgrunn/rust-logging/blob/d1687c7cae0b01e9143d5eb0c73eff31b743f9d8/docs/playbooks.md",
+          "repository": "https://github.com/fjellgrunn/rust-logging",
+          "version": "0.1.0-alpha.1",
+          "distribution": "preview"
+        },
+        "typescript": {
+          "dependencies": [],
+          "integrity": "sha512-uEl6+IZjYEcjb/KlsNNUpOgcxtC3CQlzb4b66rmW3vChyOsNpe4WqB8zuwM40Akotf7YHTSnQz+PuE8wfhJjXA==",
+          "package": "@fjell/logging",
+          "repository": "https://github.com/fjellgrunn/logging",
+          "version": "5.0.1",
+          "distribution": "npm",
+          "release": "https://www.npmjs.com/package/@fjell/logging/v/5.0.1"
+        }
+      }
+    },
+    "providers": {
+      "title": "React providers",
+      "why": "Bind Fjell client and cache operations to a React subtree so components can share scoped state.",
+      "limit": "Use this only in a React client. Tear down the old context on sign-out and recheck authorization on the server.",
+      "probe": "Delay a response, switch clubs and assert that the earlier selection cannot repopulate the new screen.",
+      "implementations": {
+        "typescript": {
+          "dependencies": [
+            "cache",
+            "client-api",
+            "core",
+            "logging",
+            "types"
+          ],
+          "integrity": "sha512-xNd+Jl0vsjaakahOj9N5zRgR+h78whdfkXEomfjQlwjKKXlLylHCCpWDDPfFfW2siPlL14SrwY5euMdmtT35Ug==",
+          "package": "@fjell/providers",
+          "repository": "https://github.com/fjellgrunn/providers",
+          "version": "5.1.0",
+          "distribution": "npm",
+          "release": "https://www.npmjs.com/package/@fjell/providers/v/5.1.0"
+        }
+      }
+    },
+    "registry": {
+      "title": "Reader registry",
+      "why": "Resolve the right reader for a kind and parent path while traversing separately stored data.",
+      "limit": "Register readers within one trusted scope. A matching kind cannot grant access to a different club.",
+      "probe": "Resolve identical coordinates in two isolated contexts. Confirm the caller sees only its approved reader.",
+      "implementations": {
+        "python": {
+          "agent": "https://github.com/fjellgrunn/python-registry/blob/cae8657bd393d78ae7a17c924be76a0054dab63a/AGENTS.md",
+          "check": "https://github.com/fjellgrunn/python-registry/actions/runs/51271735346",
+          "commit": "cae8657bd393d78ae7a17c924be76a0054dab63a",
+          "dependencies": [
+            "core",
+            "types",
+            "validation"
+          ],
+          "package": "fjell-registry",
+          "playbook": "https://github.com/fjellgrunn/python-registry/blob/cae8657bd393d78ae7a17c924be76a0054dab63a/docs/playbooks.md",
+          "repository": "https://github.com/fjellgrunn/python-registry",
+          "version": "0.1.0a1",
+          "distribution": "preview"
+        },
+        "rust": {
+          "agent": "https://github.com/fjellgrunn/rust-registry/blob/a64de8951554f4fc14690a2f9b87557ae84cc225/AGENTS.md",
+          "check": "https://github.com/fjellgrunn/rust-registry/actions/runs/51279940109",
+          "commit": "a64de8951554f4fc14690a2f9b87557ae84cc225",
+          "dependencies": [
+            "core",
+            "types",
+            "validation"
+          ],
+          "package": "fjell-registry",
+          "playbook": "https://github.com/fjellgrunn/rust-registry/blob/a64de8951554f4fc14690a2f9b87557ae84cc225/docs/playbooks.md",
+          "repository": "https://github.com/fjellgrunn/rust-registry",
+          "version": "0.1.0-alpha.1",
+          "distribution": "preview"
+        },
+        "typescript": {
+          "dependencies": [
+            "core",
+            "logging",
+            "types"
+          ],
+          "integrity": "sha512-/Mxkng+zOn4zloZJUKaBF1Q8E/JUeMB7bpHMl7qxUHo7rU/kPOqbDIoXjBYIWhuDLpuXa7YXyN1WARntGkQ00A==",
+          "package": "@fjell/registry",
+          "repository": "https://github.com/fjellgrunn/registry",
+          "version": "5.0.1",
+          "distribution": "npm",
+          "release": "https://www.npmjs.com/package/@fjell/registry/v/5.0.1"
+        }
+      }
+    },
+    "schema": {
+      "title": "Portable schema",
+      "why": "Give three languages the same rules for key kinds, fields, parent order, references and named views.",
+      "limit": "A view omits fields and cannot replace the complete Item. The application still decides who receives it.",
+      "probe": "Validate a roster and project only shirt and position. Reject a reversed parent chain and a closed set missing a referenced player.",
+      "implementations": {
+        "python": {
+          "agent": "https://github.com/fjellgrunn/python-schema/blob/753e07854c97d16976d61db24fa3259d154c6f74/AGENTS.md",
+          "check": "https://github.com/fjellgrunn/python-schema/actions/runs/51628793062",
+          "commit": "753e07854c97d16976d61db24fa3259d154c6f74",
+          "dependencies": [],
+          "example": "https://github.com/fjellgrunn/python-schema/blob/753e07854c97d16976d61db24fa3259d154c6f74/examples/demo.py",
+          "package": "fjell-schema",
+          "playbook": "https://github.com/fjellgrunn/python-schema/blob/753e07854c97d16976d61db24fa3259d154c6f74/docs/playbooks.md",
+          "release": "https://github.com/fjellgrunn/python-schema/releases/tag/v0.1.0",
+          "repository": "https://github.com/fjellgrunn/python-schema",
+          "version": "0.1.0",
+          "distribution": "source"
+        },
+        "rust": {
+          "agent": "https://github.com/fjellgrunn/rust-schema/blob/83c2099ba65be7fe972e04da649d022b0119ef9b/AGENTS.md",
+          "check": "https://github.com/fjellgrunn/rust-schema/actions/runs/51628800172",
+          "commit": "83c2099ba65be7fe972e04da649d022b0119ef9b",
+          "dependencies": [],
+          "example": "https://github.com/fjellgrunn/rust-schema/blob/83c2099ba65be7fe972e04da649d022b0119ef9b/examples/demo.rs",
+          "package": "fjell-schema",
+          "playbook": "https://github.com/fjellgrunn/rust-schema/blob/83c2099ba65be7fe972e04da649d022b0119ef9b/docs/playbooks.md",
+          "release": "https://github.com/fjellgrunn/rust-schema/releases/tag/v0.1.0",
+          "repository": "https://github.com/fjellgrunn/rust-schema",
+          "version": "0.1.0",
+          "distribution": "source"
+        },
+        "typescript": {
+          "agent": "https://github.com/fjellgrunn/schema/blob/b73c7a57dffb9bb2b226257810a33ebb00d64fea/AGENTS.md",
+          "check": "https://github.com/fjellgrunn/schema/actions/runs/51628785932",
+          "commit": "b73c7a57dffb9bb2b226257810a33ebb00d64fea",
+          "dependencies": [],
+          "example": "https://github.com/fjellgrunn/schema/blob/b73c7a57dffb9bb2b226257810a33ebb00d64fea/examples/demo.mjs",
+          "package": "@fjell/schema",
+          "playbook": "https://github.com/fjellgrunn/schema/blob/b73c7a57dffb9bb2b226257810a33ebb00d64fea/docs/playbooks.md",
+          "release": "https://github.com/fjellgrunn/schema/releases/tag/v0.1.0",
+          "repository": "https://github.com/fjellgrunn/schema",
+          "version": "0.1.0",
+          "distribution": "source"
+        }
+      }
+    },
+    "store-codec": {
+      "title": "Storage format",
+      "why": "Give three runtimes a shared address and checked envelope for complete Items, including local zero and owner scope.",
+      "limit": "The codec validates the address and body. It provides no permissions, persistence, secrecy or freshness.",
+      "probe": "Pack a registration. Unpack under another parent and then another scope. Both attempts must fail. Repeat under the original key.",
+      "implementations": {
+        "typescript": {
+          "repository": "https://github.com/fjellgrunn/store-codec",
+          "package": "@fjell/store-codec",
+          "version": "0.1.0",
+          "dependencies": [
+            "schema"
+          ],
+          "release": "https://github.com/fjellgrunn/store-codec/releases/tag/v0.1.0",
+          "commit": "f4b1dc0dd37ba43a83d54050ba8f23cd6aeb9168",
+          "check": "https://github.com/fjellgrunn/store-codec/actions/runs/51704658849",
+          "distribution": "source",
+          "agent": "https://github.com/fjellgrunn/store-codec/blob/f4b1dc0dd37ba43a83d54050ba8f23cd6aeb9168/AGENTS.md",
+          "playbook": "https://github.com/fjellgrunn/store-codec/blob/f4b1dc0dd37ba43a83d54050ba8f23cd6aeb9168/docs/playbooks.md",
+          "example": "https://github.com/fjellgrunn/store-codec/blob/f4b1dc0dd37ba43a83d54050ba8f23cd6aeb9168/examples/demo.mjs",
+          "expected": "The example returns five rows and reads −1250 minor units from entry zero in statement 2026-11, account acct-7."
+        },
+        "python": {
+          "repository": "https://github.com/fjellgrunn/python-store-codec",
+          "package": "fjell-store-codec",
+          "version": "0.1.0",
+          "dependencies": [
+            "schema",
+            "types"
+          ],
+          "release": "https://github.com/fjellgrunn/python-store-codec/releases/tag/v0.1.0",
+          "commit": "8a1b1aef788d1c1feeb5e18a62d392ee719eb62b",
+          "check": "https://github.com/fjellgrunn/python-store-codec/actions/runs/51704675196",
+          "distribution": "source",
+          "agent": "https://github.com/fjellgrunn/python-store-codec/blob/8a1b1aef788d1c1feeb5e18a62d392ee719eb62b/AGENTS.md",
+          "playbook": "https://github.com/fjellgrunn/python-store-codec/blob/8a1b1aef788d1c1feeb5e18a62d392ee719eb62b/docs/playbooks.md",
+          "example": "https://github.com/fjellgrunn/python-store-codec/blob/8a1b1aef788d1c1feeb5e18a62d392ee719eb62b/examples/demo.py",
+          "expected": "The example returns five rows and reads −1250 minor units from entry zero in statement 2026-11, account acct-7."
+        },
+        "rust": {
+          "repository": "https://github.com/fjellgrunn/rust-store-codec",
+          "package": "fjell-store-codec",
+          "version": "0.1.0",
+          "dependencies": [
+            "schema",
+            "types"
+          ],
+          "release": "https://github.com/fjellgrunn/rust-store-codec/releases/tag/v0.1.0",
+          "commit": "76282c99f10e72a7dcf1d3153a267ee9643e9eec",
+          "check": "https://github.com/fjellgrunn/rust-store-codec/actions/runs/51704691025",
+          "distribution": "source",
+          "agent": "https://github.com/fjellgrunn/rust-store-codec/blob/76282c99f10e72a7dcf1d3153a267ee9643e9eec/AGENTS.md",
+          "playbook": "https://github.com/fjellgrunn/rust-store-codec/blob/76282c99f10e72a7dcf1d3153a267ee9643e9eec/docs/playbooks.md",
+          "example": "https://github.com/fjellgrunn/rust-store-codec/blob/76282c99f10e72a7dcf1d3153a267ee9643e9eec/examples/demo.rs",
+          "expected": "The example returns five rows and reads −1250 minor units from entry zero in statement 2026-11, account acct-7."
+        }
+      }
+    },
+    "streamlit": {
+      "title": "Streamlit panels",
+      "why": "Render a named view in Python and let an authorized operator edit only selected fields against the record they saw.",
+      "limit": "The application implements access checks, identity, persistence and conditional save. Follow the outstanding Pillow dependency advisory before deployment.",
+      "probe": "Edit a season shirt to 17. Confirm the match shirt stays 7. Disable the coach role and verify that the editable controls disappear.",
+      "implementations": {
+        "python": {
+          "repository": "https://github.com/fjellgrunn/python-streamlit",
+          "package": "fjell-streamlit",
+          "version": "0.1.0",
+          "dependencies": [
+            "core",
+            "lib",
+            "schema",
+            "types",
+            "validation"
+          ],
+          "release": "https://github.com/fjellgrunn/python-streamlit/releases/tag/v0.1.0",
+          "commit": "a6a1ef28022ed985bed86a4cab02f9c3bfcc9fe9",
+          "check": "https://github.com/fjellgrunn/python-streamlit/actions/runs/51709682499",
+          "distribution": "source",
+          "agent": "https://github.com/fjellgrunn/python-streamlit/blob/a6a1ef28022ed985bed86a4cab02f9c3bfcc9fe9/AGENTS.md",
+          "playbook": "https://github.com/fjellgrunn/python-streamlit/blob/a6a1ef28022ed985bed86a4cab02f9c3bfcc9fe9/docs/playbooks.md",
+          "example": "https://github.com/fjellgrunn/python-streamlit/blob/a6a1ef28022ed985bed86a4cab02f9c3bfcc9fe9/examples/demo.py",
+          "expected": "Change Harbor’s first shirt from 7 to 17. The match sheet stays at 7, Summit’s registration zero stays at 7, and switching off coach access removes the form."
+        }
+      }
+    },
+    "sync": {
+      "title": "Offline edits",
+      "why": "Reconcile edits made against one scoped version and surface a conflict when two changes disagree.",
+      "limit": "Require an authority, a valid grant and tested persistence for the reconciliation result. It does not synchronize arbitrary tables.",
+      "probe": "Submit the same device edit twice, then change the same field on two devices. Expect a reproducible replay and an explicit conflict.",
+      "implementations": {
+        "python": {
+          "agent": "https://github.com/fjellgrunn/python-sync/blob/a875816180acc2b40795b0e63a1c9c8ff5e8d57b/AGENTS.md",
+          "check": "https://github.com/fjellgrunn/python-sync/actions/runs/51630783314",
+          "commit": "a875816180acc2b40795b0e63a1c9c8ff5e8d57b",
+          "dependencies": [
+            "schema"
+          ],
+          "example": "https://github.com/fjellgrunn/python-sync/blob/a875816180acc2b40795b0e63a1c9c8ff5e8d57b/examples/demo.py",
+          "package": "fjell-sync",
+          "playbook": "https://github.com/fjellgrunn/python-sync/blob/a875816180acc2b40795b0e63a1c9c8ff5e8d57b/docs/playbooks.md",
+          "release": "https://github.com/fjellgrunn/python-sync/releases/tag/v0.1.0",
+          "repository": "https://github.com/fjellgrunn/python-sync",
+          "version": "0.1.0",
+          "distribution": "source"
+        },
+        "rust": {
+          "agent": "https://github.com/fjellgrunn/rust-sync/blob/f2b2792c1548837ab48ec5243e14771f301ca9f8/AGENTS.md",
+          "check": "https://github.com/fjellgrunn/rust-sync/actions/runs/51630770120",
+          "commit": "f2b2792c1548837ab48ec5243e14771f301ca9f8",
+          "dependencies": [
+            "schema"
+          ],
+          "example": "https://github.com/fjellgrunn/rust-sync/blob/f2b2792c1548837ab48ec5243e14771f301ca9f8/examples/demo.rs",
+          "package": "fjell-sync",
+          "playbook": "https://github.com/fjellgrunn/rust-sync/blob/f2b2792c1548837ab48ec5243e14771f301ca9f8/docs/playbooks.md",
+          "release": "https://github.com/fjellgrunn/rust-sync/releases/tag/v0.1.0",
+          "repository": "https://github.com/fjellgrunn/rust-sync",
+          "version": "0.1.0",
+          "distribution": "source"
+        },
+        "typescript": {
+          "agent": "https://github.com/fjellgrunn/sync/blob/df4181e4dbfc80c2eb192cc0e66774dade368020/AGENTS.md",
+          "check": "https://github.com/fjellgrunn/sync/actions/runs/51630756561",
+          "commit": "df4181e4dbfc80c2eb192cc0e66774dade368020",
+          "dependencies": [
+            "schema"
+          ],
+          "example": "https://github.com/fjellgrunn/sync/blob/df4181e4dbfc80c2eb192cc0e66774dade368020/examples/demo.mjs",
+          "package": "@fjell/sync",
+          "playbook": "https://github.com/fjellgrunn/sync/blob/df4181e4dbfc80c2eb192cc0e66774dade368020/docs/playbooks.md",
+          "release": "https://github.com/fjellgrunn/sync/releases/tag/v0.1.0",
+          "repository": "https://github.com/fjellgrunn/sync",
+          "version": "0.1.0",
+          "distribution": "source"
+        }
+      }
+    },
+    "time": {
+      "title": "Two clocks",
+      "why": "Ask what was true at the match and what the club knew at a particular reporting date.",
+      "limit": "Define both dates and the correction policy. A record’s last modified timestamp cannot reconstruct a lost observation.",
+      "probe": "Keep match time fixed. Ask before and after the ruling. The two scores should differ and the first answer must remain reproducible.",
+      "implementations": {
+        "python": {
+          "agent": "https://github.com/fjellgrunn/python-time/blob/483c52fea30b11ca0080333fd0f1841737fb1588/AGENTS.md",
+          "check": "https://github.com/fjellgrunn/python-time/actions/runs/51630790885",
+          "commit": "483c52fea30b11ca0080333fd0f1841737fb1588",
+          "dependencies": [
+            "schema"
+          ],
+          "example": "https://github.com/fjellgrunn/python-time/blob/483c52fea30b11ca0080333fd0f1841737fb1588/examples/demo.py",
+          "package": "fjell-time",
+          "playbook": "https://github.com/fjellgrunn/python-time/blob/483c52fea30b11ca0080333fd0f1841737fb1588/docs/playbooks.md",
+          "release": "https://github.com/fjellgrunn/python-time/releases/tag/v0.1.0",
+          "repository": "https://github.com/fjellgrunn/python-time",
+          "version": "0.1.0",
+          "distribution": "source"
+        },
+        "rust": {
+          "agent": "https://github.com/fjellgrunn/rust-time/blob/5bf0231c92ef6163289b503f6c0c1421b7f4ccb4/AGENTS.md",
+          "check": "https://github.com/fjellgrunn/rust-time/actions/runs/51630776591",
+          "commit": "5bf0231c92ef6163289b503f6c0c1421b7f4ccb4",
+          "dependencies": [
+            "schema"
+          ],
+          "example": "https://github.com/fjellgrunn/rust-time/blob/5bf0231c92ef6163289b503f6c0c1421b7f4ccb4/examples/demo.rs",
+          "package": "fjell-time",
+          "playbook": "https://github.com/fjellgrunn/rust-time/blob/5bf0231c92ef6163289b503f6c0c1421b7f4ccb4/docs/playbooks.md",
+          "release": "https://github.com/fjellgrunn/rust-time/releases/tag/v0.1.0",
+          "repository": "https://github.com/fjellgrunn/rust-time",
+          "version": "0.1.0",
+          "distribution": "source"
+        },
+        "typescript": {
+          "agent": "https://github.com/fjellgrunn/time/blob/0c09262a75caf0a7ac1010b47530610c4954a40e/AGENTS.md",
+          "check": "https://github.com/fjellgrunn/time/actions/runs/51630762487",
+          "commit": "0c09262a75caf0a7ac1010b47530610c4954a40e",
+          "dependencies": [
+            "schema"
+          ],
+          "example": "https://github.com/fjellgrunn/time/blob/0c09262a75caf0a7ac1010b47530610c4954a40e/examples/demo.mjs",
+          "package": "@fjell/time",
+          "playbook": "https://github.com/fjellgrunn/time/blob/0c09262a75caf0a7ac1010b47530610c4954a40e/docs/playbooks.md",
+          "release": "https://github.com/fjellgrunn/time/releases/tag/v0.1.0",
+          "repository": "https://github.com/fjellgrunn/time",
+          "version": "0.1.0",
+          "distribution": "source"
+        }
+      }
+    },
+    "types": {
+      "title": "Item identity",
+      "why": "Two registrations can share local ID 0 yet name different players. Key types preserve the kind and the nearest parent first.",
+      "limit": "A type alone cannot check untrusted JSON or grant access.",
+      "probe": "Compare registration 0 in the 2026 seasons of Harbor and Summit. Match neither by shirt nor by local ID alone.",
+      "implementations": {
+        "python": {
+          "agent": "https://github.com/fjellgrunn/python-types/blob/deb16285d7f57ea5e4dc99bd98cae6e60ede4511/AGENTS.md",
+          "check": "https://github.com/fjellgrunn/python-types/actions/runs/51271217573",
+          "commit": "deb16285d7f57ea5e4dc99bd98cae6e60ede4511",
+          "dependencies": [],
+          "package": "fjell-types",
+          "playbook": "https://github.com/fjellgrunn/python-types/blob/deb16285d7f57ea5e4dc99bd98cae6e60ede4511/docs/playbooks.md",
+          "repository": "https://github.com/fjellgrunn/python-types",
+          "version": "0.1.0a1",
+          "distribution": "preview"
+        },
+        "rust": {
+          "agent": "https://github.com/fjellgrunn/rust-types/blob/30fabcb2547019050ce87bb88fb2a0e5c5b86843/AGENTS.md",
+          "check": "https://github.com/fjellgrunn/rust-types/actions/runs/51279894958",
+          "commit": "30fabcb2547019050ce87bb88fb2a0e5c5b86843",
+          "dependencies": [],
+          "package": "fjell-types",
+          "playbook": "https://github.com/fjellgrunn/rust-types/blob/30fabcb2547019050ce87bb88fb2a0e5c5b86843/docs/playbooks.md",
+          "repository": "https://github.com/fjellgrunn/rust-types",
+          "version": "0.1.0-alpha.1",
+          "distribution": "preview"
+        },
+        "typescript": {
+          "dependencies": [],
+          "integrity": "sha512-3lFUutscX20IneljqvFgH1p49Uw9nskw523OLku+XUIopIMG0Y9Zlhv32lbEF7ps83IdvpWw84pOPop8cmMSEQ==",
+          "package": "@fjell/types",
+          "repository": "https://github.com/fjellgrunn/types",
+          "version": "5.0.0",
+          "distribution": "npm",
+          "release": "https://www.npmjs.com/package/@fjell/types/v/5.0.0"
+        }
+      }
+    },
+    "validation": {
+      "title": "Input validation",
+      "why": "Catch incomplete keys and malformed input at the point where it first enters the application.",
+      "limit": "The package vocabulary varies by language. Apply the domain rules for the particular fields and references as well.",
+      "probe": "Round-trip numeric zero. Try an empty location list and a missing parent. Reject the invalid shape before calling the store.",
+      "implementations": {
+        "python": {
+          "agent": "https://github.com/fjellgrunn/python-validation/blob/f35f435b939695f5b3b4d2dd4ee6f919e76302f2/AGENTS.md",
+          "check": "https://github.com/fjellgrunn/python-validation/actions/runs/51271252827",
+          "commit": "f35f435b939695f5b3b4d2dd4ee6f919e76302f2",
+          "dependencies": [
+            "types"
+          ],
+          "package": "fjell-validation",
+          "playbook": "https://github.com/fjellgrunn/python-validation/blob/f35f435b939695f5b3b4d2dd4ee6f919e76302f2/docs/playbooks.md",
+          "repository": "https://github.com/fjellgrunn/python-validation",
+          "version": "0.1.0a1",
+          "distribution": "preview"
+        },
+        "rust": {
+          "agent": "https://github.com/fjellgrunn/rust-validation/blob/3a6840a1b4d2cd8f3fe49d2b20e1df134fb1c66f/AGENTS.md",
+          "check": "https://github.com/fjellgrunn/rust-validation/actions/runs/51279902181",
+          "commit": "3a6840a1b4d2cd8f3fe49d2b20e1df134fb1c66f",
+          "dependencies": [
+            "types"
+          ],
+          "package": "fjell-validation",
+          "playbook": "https://github.com/fjellgrunn/rust-validation/blob/3a6840a1b4d2cd8f3fe49d2b20e1df134fb1c66f/docs/playbooks.md",
+          "repository": "https://github.com/fjellgrunn/rust-validation",
+          "version": "0.1.0-alpha.1",
+          "distribution": "preview"
+        },
+        "typescript": {
+          "dependencies": [
+            "logging",
+            "types"
+          ],
+          "integrity": "sha512-MGLu8fEuvCfsh8QV8B9UfAYNuhhDuP0n5ycNDj8ArQUliq9aKujCGcbQT2IfNBCRVt1yDZbbwKp//LXUy6zDTw==",
+          "package": "@fjell/validation",
+          "repository": "https://github.com/fjellgrunn/validation",
+          "version": "5.0.1",
+          "distribution": "npm",
+          "release": "https://www.npmjs.com/package/@fjell/validation/v/5.0.1"
+        }
+      }
+    },
+    "vue": {
+      "title": "Vue readers",
+      "why": "Keep a Vue 3 view or page bound to its requested parent even when a slow old request completes last.",
+      "limit": "Supply a loader, a non-secret context label and exact named projections. The server must authorize and project before sending.",
+      "probe": "Switch teams, then run Race two reads. Eli Nord must remain visible for Summit. Try an extra field and expect a rejected page.",
+      "implementations": {
+        "typescript": {
+          "repository": "https://github.com/fjellgrunn/vue",
+          "package": "@fjell/vue",
+          "version": "0.1.0",
+          "dependencies": [
+            "schema"
+          ],
+          "release": "https://github.com/fjellgrunn/vue/releases/tag/v0.1.0",
+          "commit": "2772c0efc25190556ab2c3eb3977896e39c396ee",
+          "check": "https://github.com/fjellgrunn/vue/actions/runs/51709701825",
+          "distribution": "source",
+          "agent": "https://github.com/fjellgrunn/vue/blob/2772c0efc25190556ab2c3eb3977896e39c396ee/AGENTS.md",
+          "playbook": "https://github.com/fjellgrunn/vue/blob/2772c0efc25190556ab2c3eb3977896e39c396ee/docs/playbooks.md",
+          "example": "https://github.com/fjellgrunn/vue/blob/2772c0efc25190556ab2c3eb3977896e39c396ee/examples/demo.mjs",
+          "expected": "The server example prints `<span>7</span>`. In the Vite demo, switch to Summit FC, then press **Race two reads**. The older reply arrives last. Eli Nord still holds Summit’s registration zero. [Open the component](examples/Sheet.vue) to see how it works."
+        }
+      }
+    }
+  },
+  "resources": {
+    "conformance": {
+      "repository": "https://github.com/fjellgrunn/conformance",
+      "commit": "608f946c63f59bd7620b80834310e75ba159fc8a",
+      "agent": "https://github.com/fjellgrunn/conformance/blob/608f946c63f59bd7620b80834310e75ba159fc8a/AGENTS.md",
+      "playbook": "https://github.com/fjellgrunn/conformance/blob/608f946c63f59bd7620b80834310e75ba159fc8a/docs/playbooks.md",
+      "check": "https://github.com/fjellgrunn/conformance/actions/runs/51631964514",
+      "release": "https://github.com/fjellgrunn/conformance/releases/tag/v0.1.0"
+    },
+    "doctor": {
+      "repository": "https://github.com/fjellgrunn/doctor",
+      "commit": "b7787c419c9eb71ecf192093a2cefa38d7ced431",
+      "agent": "https://github.com/fjellgrunn/doctor/blob/b7787c419c9eb71ecf192093a2cefa38d7ced431/AGENTS.md",
+      "playbook": "https://github.com/fjellgrunn/doctor/blob/b7787c419c9eb71ecf192093a2cefa38d7ced431/docs/playbooks.md",
+      "check": "https://github.com/fjellgrunn/doctor/actions/runs/51631430575",
+      "release": "https://github.com/fjellgrunn/doctor/releases/tag/v0.1.0"
+    },
+    "example-rust-react": {
+      "repository": "https://github.com/fjellgrunn/example-rust-react",
+      "commit": "da21a5030e51d7a003616235e76c5598b6703830",
+      "agent": "https://github.com/fjellgrunn/example-rust-react/blob/da21a5030e51d7a003616235e76c5598b6703830/AGENTS.md",
+      "playbook": "https://github.com/fjellgrunn/example-rust-react/blob/da21a5030e51d7a003616235e76c5598b6703830/docs/playbooks.md",
+      "check": "https://github.com/fjellgrunn/example-rust-react/actions/runs/51285534042"
+    },
+    "example-team": {
+      "repository": "https://github.com/fjellgrunn/example-team",
+      "commit": "785acd728d555d5a5e91841f5bb22b3ba64e72cc",
+      "agent": "https://github.com/fjellgrunn/example-team/blob/785acd728d555d5a5e91841f5bb22b3ba64e72cc/AGENTS.md",
+      "playbook": "https://github.com/fjellgrunn/example-team/blob/785acd728d555d5a5e91841f5bb22b3ba64e72cc/docs/playbooks.md",
+      "check": "https://github.com/fjellgrunn/example-team/actions/runs/51408435127"
+    },
+    "mcp": {
+      "repository": "https://github.com/fjellgrunn/mcp",
+      "commit": "6cb4bc717e6c3839cb2248af2ff3961cd98acdb7",
+      "agent": "https://github.com/fjellgrunn/mcp/blob/6cb4bc717e6c3839cb2248af2ff3961cd98acdb7/AGENTS.md",
+      "playbook": "https://github.com/fjellgrunn/mcp/blob/6cb4bc717e6c3839cb2248af2ff3961cd98acdb7/docs/playbooks.md",
+      "check": "https://github.com/fjellgrunn/mcp/actions/runs/51632559457",
+      "release": "https://github.com/fjellgrunn/mcp/releases/tag/v0.1.0"
+    },
+    "python": {
+      "repository": "https://github.com/fjellgrunn/python",
+      "commit": "70d68df2005ee45ae6b3626bdf3b77013d9e77dc",
+      "agent": "https://github.com/fjellgrunn/python/blob/70d68df2005ee45ae6b3626bdf3b77013d9e77dc/AGENTS.md",
+      "playbook": "https://github.com/fjellgrunn/python/blob/70d68df2005ee45ae6b3626bdf3b77013d9e77dc/docs/playbooks.md",
+      "check": "https://github.com/fjellgrunn/python/actions/runs/51278235047"
+    },
+    "rust": {
+      "repository": "https://github.com/fjellgrunn/rust",
+      "commit": "a01497a23168ec147918c43022d98001a024f8bf",
+      "agent": "https://github.com/fjellgrunn/rust/blob/a01497a23168ec147918c43022d98001a024f8bf/AGENTS.md",
+      "playbook": "https://github.com/fjellgrunn/rust/blob/a01497a23168ec147918c43022d98001a024f8bf/docs/playbooks.md",
+      "check": "https://github.com/fjellgrunn/rust/actions/runs/51280024096"
+    },
+    "specification": {
+      "repository": "https://github.com/fjellgrunn/specification",
+      "commit": "038f23f94e03d7069ab037d0147753ff5e1e8401",
+      "agent": "https://github.com/fjellgrunn/specification/blob/038f23f94e03d7069ab037d0147753ff5e1e8401/AGENTS.md",
+      "playbook": "https://github.com/fjellgrunn/specification/blob/038f23f94e03d7069ab037d0147753ff5e1e8401/docs/playbooks.md",
+      "check": "https://github.com/fjellgrunn/specification/actions/runs/51628778733",
+      "release": "https://github.com/fjellgrunn/specification/releases/tag/v0.1.0"
+    },
+    "studio": {
+      "repository": "https://github.com/fjellgrunn/studio",
+      "commit": "7c4095bfd883c82b46814cf093a51f2719ae1a59",
+      "agent": "https://github.com/fjellgrunn/studio/blob/7c4095bfd883c82b46814cf093a51f2719ae1a59/AGENTS.md",
+      "playbook": "https://github.com/fjellgrunn/studio/blob/7c4095bfd883c82b46814cf093a51f2719ae1a59/docs/playbooks.md",
+      "check": "https://github.com/fjellgrunn/studio/actions/runs/51632565407",
+      "release": "https://github.com/fjellgrunn/studio/releases/tag/v0.1.0"
+    },
+    "example-matchday": {
+      "repository": "https://github.com/fjellgrunn/example-matchday",
+      "commit": "12bcbc6f7cb111b7b8f50816b6966fbb22266a70",
+      "release": "https://github.com/fjellgrunn/example-matchday/releases/tag/v0.1.0",
+      "agent": "https://github.com/fjellgrunn/example-matchday/blob/12bcbc6f7cb111b7b8f50816b6966fbb22266a70/AGENTS.md",
+      "playbook": "https://github.com/fjellgrunn/example-matchday/blob/12bcbc6f7cb111b7b8f50816b6966fbb22266a70/docs/playbooks.md",
+      "check": "https://github.com/fjellgrunn/example-matchday/actions/runs/51710840959"
+    }
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "format": "fjell.selection/1",
+  "component": "navigator",
+  "repository": "fjellgrunn/navigator",
+  "language": "typescript",
+  "version": "0.1.0",
+  "distribution": "source",
+  "question": "Does the proposed job need Fjell, and which language implementation fits?",
+  "why": "A deterministic local planner matches requested guarantees to pinned evidence. Explain each choice or record the constraint that blocks it.",
+  "constraints": "A static snapshot cannot verify deployments or confer authority. Run the selected implementation’s tests independently.",
+  "verify": [
+    "npm ci && npm test",
+    "npm run example && npm run example:mcp"
+  ],
+  "example": "examples/demo.mjs",
+  "playbook": "docs/playbooks.md",
+  "expected": "The roster example selects MongoDB and Streamlit and identifies a negative case for each."
+}

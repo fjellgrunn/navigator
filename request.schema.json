@@ -1,0 +1,93 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "language",
+    "goals"
+  ],
+  "properties": {
+    "language": {
+      "type": "string",
+      "enum": [
+        "typescript",
+        "python",
+        "rust"
+      ],
+      "description": "Language of the application service. A UI can use another language."
+    },
+    "goals": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "simple",
+          "operations",
+          "logging",
+          "http",
+          "tooling",
+          "interface",
+          "identity",
+          "validation",
+          "projection",
+          "envelope",
+          "transfer",
+          "answers",
+          "history",
+          "offline",
+          "graph",
+          "budget",
+          "rules",
+          "routing",
+          "server",
+          "client",
+          "cache",
+          "point",
+          "create",
+          "guard",
+          "children",
+          "expiry",
+          "totals",
+          "shared",
+          "atomic"
+        ]
+      },
+      "minItems": 1,
+      "maxItems": 8,
+      "uniqueItems": true,
+      "description": "Required jobs for one boundary, including storage guarantees."
+    },
+    "database": {
+      "type": "string",
+      "enum": [
+        "auto",
+        "mongodb",
+        "redis",
+        "duckdb",
+        "postgresql",
+        "sqlite",
+        "firestore",
+        "gcs",
+        "filesystem"
+      ],
+      "default": "auto"
+    },
+    "frontend": {
+      "type": "string",
+      "enum": [
+        "none",
+        "react",
+        "vue",
+        "streamlit"
+      ],
+      "default": "none"
+    },
+    "policy": {
+      "type": "string",
+      "enum": [
+        "review-source",
+        "registry-only"
+      ],
+      "default": "review-source"
+    }
+  }
+}

@@ -1,0 +1,99 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { spawnSync } from "node:child_process";
+import { Client } from "@modelcontextprotocol/sdk/client/index.js";
+import { StdioClientTransport } from "@modelcontextprotocol/sdk/client/stdio.js";
+import { plan, explain, selectionSchema } from "../src/index.mjs";
+const task = { language: "rust", goals: ["guard", "expiry"] };
+function cli(args, input = "") {
+  return spawnSync(process.execPath, ["src/cli.mjs", ...args], {
+    input,
+    encoding: "utf8",
+  });
+}
+test("CLI reads one bounded object and prints only structured answers on success", () => {
+  assert.deepEqual(
+    JSON.parse(cli(["plan"], JSON.stringify(task)).stdout),
+    plan(task),
+  );
+  assert.deepEqual(
+    JSON.parse(cli(["explain", "lib-redis", "rust"]).stdout),
+    explain("lib-redis", "rust"),
+  );
+  assert.equal(JSON.parse(cli(["roles"]).stdout).length, 29);
+  assert.deepEqual(JSON.parse(cli(["schema"]).stdout), selectionSchema);
+  assert.match(cli(["--help"]).stdout, /Navigator/);
+});
+test("malformed input or surplus arguments do not echo user data", () => {
+  for (const [args, input] of [
+    [["plan"], "secret"],
+    [["plan"], " ".repeat(4097) + JSON.stringify(task)],
+    [["plan"], Buffer.from([0x80])],
+    [["plan", "secret"], JSON.stringify(task)],
+    [["explain", "unknown", "rust"], ""],
+  ]) {
+    const { status, stderr, stdout } = cli(args, input);
+    assert.equal(status, 2);
+    assert.equal(stdout, "");
+    assert.doesNotMatch(stderr, /secret/);
+  }
+});
+test("official MCP client, CLI and library agree over a real stdio connection", async () => {
+  const client = new Client({ name: "example", version: "1" });
+  try {
+    await client.connect(
+      new StdioClientTransport({
+        command: process.execPath,
+        args: ["src/mcp.mjs"],
+      }),
+    );
+    const { tools } = await client.listTools();
+    assert.deepEqual(
+      tools.map((t) => t.name),
+      ["fjell_choose", "fjell_explain"],
+    );
+    assert.ok(
+      tools.every(
+        (t) => t.annotations.readOnlyHint && !t.annotations.openWorldHint,
+      ),
+    );
+    for (const [name, args, expected] of [
+      ["fjell_choose", task, plan(task)],
+      [
+        "fjell_choose",
+        { language: "python", goals: ["simple"] },
+        plan({ language: "python", goals: ["simple"] }),
+      ],
+      [
+        "fjell_explain",
+        { role: "lib-redis", language: "rust" },
+        explain("lib-redis", "rust"),
+      ],
+      [
+        "fjell_explain",
+        { role: "providers", language: "python" },
+        explain("providers", "python"),
+      ],
+    ]) {
+      const r = await client.callTool({ name, arguments: args });
+      assert.ok(!r.isError);
+      assert.deepEqual(r.structuredContent, expected);
+      assert.deepEqual(JSON.parse(r.content[0].text), expected);
+    }
+    for (const [name, args] of [
+      ["fjell_choose", { ...task, host: "hidden" }],
+      [
+        "fjell_explain",
+        { language: "rust", role: "lib-redis", path: "hidden" },
+      ],
+      ["fjell_explain", {}],
+      ["unlisted", { key: "hidden" }],
+    ]) {
+      const result = await client.callTool({ name, arguments: args });
+      assert.ok(result.isError);
+      assert.doesNotMatch(JSON.stringify(result), /hidden/);
+    }
+  } finally {
+    await client.close();
+  }
+});
