@@ -54,10 +54,14 @@ for (const [role, row] of Object.entries(catalog.roles)) {
     const contract = at(project, guideRevision, "FJELL_AGENT.json");
     assert.equal(
       createHash("sha256").update(contract).digest("hex"),
-      guide.sha256,
+      guide.sourceSha256 ?? guide.sha256,
       guide.id,
     );
-    assert.equal(JSON.parse(contract).id, guide.id);
+    const sourceContract = JSON.parse(contract);
+    assert.equal(sourceContract.id, guide.id);
+    assert.equal(sourceContract.distribution.version, check.evidence.version);
+    assert.deepEqual(sourceContract.integration.surface, guide.surface);
+    assert.equal(sourceContract.exercise.reject, guide.counterexample);
     if (check.kind === "consumer") {
       const {
         package: name,
@@ -67,17 +71,23 @@ for (const [role, row] of Object.entries(catalog.roles)) {
         playbook,
         repository: pkg,
       } = check.evidence;
-      assert.equal(lock["node_modules/" + name].version, version);
-      assert.equal(lock["node_modules/" + name].integrity, integrity);
+      const consumer = check.consumer ?? { version, integrity, tagSource };
+      assert.equal(lock["node_modules/" + name].version, consumer.version);
+      assert.equal(lock["node_modules/" + name].integrity, consumer.integrity);
+      const testedRevision = consumer.tagSource.split("/").at(-1);
+      assert.equal(consumer.tagSource, pkg + "/tree/" + testedRevision);
+      const testedManifest = JSON.parse(at(pkg, testedRevision, "package.json"));
+      assert.equal(testedManifest.name, name);
+      assert.equal(testedManifest.version, consumer.version);
       assert.equal(examples[role].sha256, check.sha256);
       assert.equal(examples[role].expected, check.expected);
-      assert.equal(examples[role].tagSource, tagSource);
+      assert.equal(examples[role].tagSource, consumer.tagSource);
       assert.equal(guide.source, tagSource);
       assert.equal(check.evidence.agent, pkg + "/blob/" + guideRevision + "/AGENTS.md");
       const files = Object.entries(examples[role].agentFiles);
       assert.equal(files.length, 6);
       for (const [file, hash] of files) {
-        const data = at(pkg, guideRevision, file);
+        const data = at(pkg, testedRevision, file);
         assert.equal(createHash("sha256").update(data).digest("hex"), hash);
       }
       const manifest = JSON.parse(

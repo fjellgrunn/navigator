@@ -1,4 +1,4 @@
-# Verify @fjell/navigator 0.4.0
+# Verify @fjell/navigator 0.5.0
 
 ## Reproduce from source
 

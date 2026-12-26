@@ -1,7 +1,7 @@
 import { Client } from "@modelcontextprotocol/sdk/client/index.js";
 import { StdioClientTransport } from "@modelcontextprotocol/sdk/client/stdio.js";
-import task from "./roster.json" with { type: "json" };
-const client = new Client({ name: "matchday-editor", version: "1.0.0" });
+import task from "./entries.json" with { type: "json" };
+const client = new Client({ name: "entry-editor", version: "1.0.0" });
 try {
   await client.connect(
     new StdioClientTransport({

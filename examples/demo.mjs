@@ -1,5 +1,5 @@
 import { plan } from "../src/index.mjs";
-import task from "./roster.json" with { type: "json" };
+import task from "./entries.json" with { type: "json" };
 const answer = plan(task);
 console.log(answer.outcome, answer.database);
 for (const part of answer.components) {

@@ -36,8 +36,19 @@ for (const [role, row] of Object.entries(catalog.roles)) {
   for (const [language, pkg] of Object.entries(row.implementations)) {
     const id = pkg.repository.split("/").at(-1);
     assert.match(id, /^[a-z0-9-]+$/);
-    const ref = byID.get(id);
-    assert.equal(ref?.origin, pkg.repository);
+    const current = byID.get(id);
+    assert.equal(current?.origin, pkg.repository);
+    const archived = current.version !== pkg.version;
+    const prior = archived
+      ? current.earlier?.find((item) => item.version === pkg.version)
+      : null;
+    if (archived) {
+      assert.ok(prior, id + " missing exact version");
+      assert.match(pkg.version, /^[0-9]+\.[0-9]+\.[0-9]+$/);
+      if (prior.reference && current.channel !== "npm")
+        assert.ok(prior.checkout?.revision, id + " missing earlier checkout");
+    }
+    const ref = archived ? { ...current, ...prior } : current;
     assert.equal(ref.role, role);
     assert.equal(ref.language, language);
     assert.equal(ref.name, pkg.package);
@@ -46,7 +57,9 @@ for (const [role, row] of Object.entries(catalog.roles)) {
     if (ref.channel === "npm")
       assert.equal(ref.integrity, pkg.integrity, id + " npm integrity");
     else assert.equal(ref.reference, pkg.commit, id + " revision");
-    const path = "guides/" + id + "/FJELL_AGENT.json";
+    const path = archived
+      ? "earlier/" + id + "/" + pkg.version + "/FJELL_AGENT.json"
+      : "guides/" + id + "/FJELL_AGENT.json";
     assert.equal(ref.contract, path);
     const buffer = read(path);
     const digest = sha(buffer);
@@ -69,6 +82,8 @@ for (const [role, row] of Object.entries(catalog.roles)) {
         ? pkg.tagSource.split("/").at(-1)
         : ref.checkout.revision;
     assert.match(revision, /^[0-9a-f]{40}$/);
+    const sourceHash = !archived && ref.sourceHashes?.["FJELL_AGENT.json"];
+    if (sourceHash) assert.match(sourceHash, /^[0-9a-f]{64}$/);
     pkg.guide = {
       source: pkg.repository + "/tree/" + revision,
       id,
@@ -79,6 +94,7 @@ for (const [role, row] of Object.entries(catalog.roles)) {
         "/" +
         path,
       sha256: digest,
+      ...(sourceHash && sourceHash !== digest ? { sourceSha256: sourceHash } : {}),
       surface: d.integration.surface,
       counterexample: d.exercise.reject,
     };

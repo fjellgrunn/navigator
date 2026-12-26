@@ -188,3 +188,20 @@ test("lookup rejects non-codes, lost evidence and extra CLI arguments", async ()
     assert.doesNotMatch(p.stderr, /secret/);
   }
 });
+
+test("a recorded consumer result identifies the exact version that was run", () => {
+  const check = recipe("lib-sequelize", "typescript");
+  assert.equal(check.evidence.version, "5.3.0");
+  assert.deepEqual(check.evidence.guide.surface, [
+    "wrapSequelizeInstance",
+    "createQueryObserver",
+  ]);
+  assert.equal(check.consumer.version, "5.2.1");
+  assert.notEqual(check.consumer.tagSource, check.evidence.tagSource);
+  assert.notEqual(check.consumer.integrity, check.evidence.integrity);
+  const { sha256, sourceSha256 } = check.evidence.guide;
+  assert.match(sourceSha256, /^[0-9a-f]{64}$/);
+  assert.notEqual(sha256, sourceSha256);
+  assert.equal(recipe("types", "typescript").consumer, undefined);
+  assert.equal(recipe("lib-sequelize", "rust").consumer, undefined);
+});

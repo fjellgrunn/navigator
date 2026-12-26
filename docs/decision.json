@@ -3,9 +3,9 @@
   "component": "navigator",
   "repository": "fjellgrunn/navigator",
   "language": "typescript",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "distribution": "source",
-  "question": "Does the proposed job need Fjell, and which language implementation fits?",
+  "question": "Which Fjell packages support the requested operations in this language and database?",
   "why": "A deterministic local planner matches requested guarantees to pinned evidence. Explain each choice or record the constraint that blocks it.",
   "constraints": "A static snapshot cannot verify deployments or confer authority. Run the selected implementation’s tests independently.",
   "verify": [
@@ -14,5 +14,5 @@
   ],
   "example": "examples/demo.mjs",
   "playbook": "docs/playbooks.md",
-  "expected": "The roster example selects MongoDB and Streamlit and identifies a negative case for each."
+  "expected": "The child-record query example selects MongoDB and Streamlit and identifies a negative case for each."
 }

@@ -40,10 +40,10 @@ test("a topic has the same bounded reading path offline as in the books", () => 
     const guide = reading(topic);
     assert.equal(guide.question, question);
     assert.deepEqual(JSON.parse(cli(["read", topic]).stdout), guide);
-    assert.equal(guide.edition, 3);
+    assert.equal(guide.edition, 4);
     assert.equal(
       guide.source,
-      "https://github.com/fjellgrunn/books/tree/v0.3.0",
+      "https://github.com/fjellgrunn/books/tree/v0.4.0",
     );
     assert.ok(guide.reading.length >= 2 && guide.reading.length <= 5);
     for (const chapter of guide.reading) {

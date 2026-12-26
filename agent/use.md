@@ -1,4 +1,4 @@
-# Navigator in TypeScript · @fjell/navigator 0.4.0
+# Navigator in TypeScript · @fjell/navigator 0.5.0
 
 A feature request can span several libraries. Compare a small set of goals against the implementations and release channels actually available.
 

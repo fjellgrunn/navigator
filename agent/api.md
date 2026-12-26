@@ -1,4 +1,4 @@
-# Source map · @fjell/navigator 0.4.0
+# Source map · @fjell/navigator 0.5.0
 
 Resolve `@fjell/navigator` in the consuming workspace. Check the exact export map, declarations and ESM entry point before generating an import.
 

@@ -80,6 +80,12 @@ for (const [role, { implementations }] of Object.entries(catalog.roles)) {
     assert.match(item.guide.sha256, /^[a-f0-9]{64}$/);
     if (item.distribution === "npm") {
       assert.equal(check.kind, "consumer");
+      if (check.consumer) {
+        assert.notEqual(check.consumer.version, item.version);
+        assert.match(check.consumer.version, /^[0-9]+\.[0-9]+\.[0-9]+$/);
+        assert.match(check.consumer.integrity, /^sha512-[A-Za-z0-9+/]{86}==$/);
+        assert.ok(check.consumer.tagSource.startsWith(item.repository + "/tree/"));
+      }
       assert.equal(
         check.checkout.commit,
         catalog.resources["example-node"].commit,
@@ -136,7 +142,7 @@ for (const repo of [
   const entry = catalog.resources[repo];
   assert.equal(entry.repository, "https://github.com/fjellgrunn/" + repo);
   const tag =
-    repo === "books" ? "v0.3.0" : repo === "example-node" ? "v0.2.0" : "v0.1.0";
+    repo === "books" ? "v0.4.0" : repo === "example-node" ? "v0.2.0" : "v0.1.0";
   assert.equal(entry.release, entry.repository + "/releases/tag/" + tag);
 }
 const load = (file) => JSON.parse(readFileSync(new URL(file, import.meta.url)));
@@ -165,8 +171,8 @@ console.log(
 const { edition, routes: readingRoutes, chapters, source } = catalog.library;
 assert.equal(catalog.version, load("../package.json").version);
 assert.equal(catalog.version, load("../docs/decision.json").version);
-assert.equal(edition, 3);
-assert.equal(source, "https://github.com/fjellgrunn/books/tree/v0.3.0");
+assert.equal(edition, 4);
+assert.equal(source, "https://github.com/fjellgrunn/books/tree/v0.4.0");
 const seen = new Set();
 for (const [id, route] of Object.entries(readingRoutes)) {
   assert.match(id, /^[a-z]+$/);
@@ -192,7 +198,7 @@ for (const [id, route] of Object.entries(readingRoutes)) {
     for (const code of chapter.excerpts) {
       assert.match(
         code.url,
-        /^https:\/\/github\.com\/fjellgrunn\/books\/blob\/v0\.3\.0\/examples\/[a-z0-9/.\-_]+#L\d+-L\d+$/i,
+        /^https:\/\/github\.com\/fjellgrunn\/books\/blob\/v0\.(?:1|3)\.0\/examples\/[a-z0-9/.\-_]+#L\d+-L\d+$/i,
       );
       assert.match(code.sha256, /^[a-f0-9]{64}$/);
     }

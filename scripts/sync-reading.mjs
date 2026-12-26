@@ -15,8 +15,8 @@ const { author, publisher, edition, source, volumes } = fromBooks(
   "output/catalog.json",
 );
 const routes = fromBooks("docs/routes.json");
-assert.equal(edition, 3);
-assert.equal(source, "https://github.com/fjellgrunn/books/tree/v0.3.0");
+assert.equal(edition, 4);
+assert.equal(source, "https://github.com/fjellgrunn/books/tree/v0.4.0");
 const chapters = {};
 const wanted = new Set(Object.values(routes).flatMap((r) => r.chapters));
 for (const volume of volumes) {

@@ -37,14 +37,13 @@ test("every recommendation names a local entry point and an immutable guide", ()
       } else {
         assert.equal(guide.entry, "AGENTS.md");
       }
+      const path = role === "sync" ? "/earlier/" + guide.id + "/0.1.0" : "/guides/" + guide.id;
       assert.equal(
         guide.contract,
         "https://raw.githubusercontent.com/fjellgrunn/agent-guides/" +
-          commit +
-          "/guides/" +
-          guide.id +
-          "/FJELL_AGENT.json",
+          commit + path + "/FJELL_AGENT.json",
       );
+      if (role === "sync") assert.equal(choice.evidence.version, "0.1.0");
       assert.match(guide.sha256, /^[a-f0-9]{64}$/);
       assert.ok(
         guide.surface.length && guide.surface.every((name) => name.trim()),
