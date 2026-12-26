@@ -1,19 +1,17 @@
-[![Fjell · Navigator · Choose a library by its guarantees](docs/cover.jpg)](https://getfjell.com/)
-
 # Fjell Navigator
 
-**Should this job use Fjell?** A shirt number changes. A registration number repeats. A player moves to a different team. A match report still has to identify the right player, in a database, a service, a cache and a browser.
+Navigator is a local command-line tool and JavaScript library for selecting Fjell packages. Supply the programming language, database operations and installation policy. It returns matching packages, unsupported requirements, API names and tests for the selected versions.
 
-Use Fjell when the cost of losing that meaning justifies a shared contract. Keep one simple local record in the existing model. Navigator helps a developer or agent tell the difference before choosing a package.
+The catalog covers 79 implementations in TypeScript, Python and Rust. The CLI reads a JSON request from standard input. It does not connect to a database. An optional MCP server exposes the same lookup functions to coding tools.
 
 [Agent skill](skills/choose-fjell/SKILL.md) · [Decision cases](fixtures/tasks.json) · [Catalog](catalog.json) · [Request schema](request.schema.json) · [Playbooks](docs/playbooks.md) · [Working example](https://github.com/fjellgrunn/example-matchday)
 
-## Get a decision without installing anything
+## Select an adapter
 
 With Node.js 22.14+ or 24, from this checkout, run the following.
 
 ```sh
-node src/cli.mjs plan < examples/roster.json
+node src/cli.mjs plan < examples/entries.json
 node src/cli.mjs explain lib-redis rust
 node src/cli.mjs recipe lib-redis rust
 node src/cli.mjs topics
@@ -32,7 +30,7 @@ The first request asks a Python service for direct child pages, stale edit prote
 }
 ```
 
-The result recommends Python MongoDB for the roster and Streamlit for the screen. Redis can expire an individual key but cannot serve the child page through this adapter. DuckDB can page a frozen edition but cannot change it in place. The native SQL stores can page children and guard edits. A shared three-language physical layout is unverified for them.
+The result recommends the Python MongoDB adapter for child records and Streamlit for the user interface. Redis can expire an individual key but cannot serve the child page through this adapter. DuckDB can page a frozen edition but cannot change it in place. The native SQL stores can page children and guard edits. A shared three-language physical layout is unverified for them.
 
 Remove `shared` and the result becomes `clarify`. Choose the database your application already operates, or explain another requirement. Each proposal includes a **reason**, a **limit**, a **test** and evidence for the actual language implementation.
 
@@ -49,7 +47,7 @@ The CLI reads one UTF-8 JSON object of at most 4,096 bytes from standard input. 
 
 ## From a plan to a test
 
-The roster can have two editors. An edit by one must survive the second editor’s stale save. This is the first topic suggested by the plan.
+Two clients read the same revision of an entry. After the first update succeeds, an update from the second client using the old revision must fail. The plan suggests a concurrency check for this condition.
 
 Run `node src/cli.mjs read concurrency`. It returns the question, a proposed test and a short reading path through the [Fjell Field Library](https://github.com/fjellgrunn/books). Save 1300 cents in account A, then attempt a second change based on the earlier 1250. Expect a conflict. Check that B still has 900. Compare Python and Rust, then run the same check against your chosen adapter.
 
@@ -80,6 +78,8 @@ node src/cli.mjs recipe lib-sequelize rust
 Each result explains when to skip the library, identifies a specific test or program, and gives a pinned checkout, prerequisites, arguments and expected observation. The MongoDB example races edits on a disposable local service. The TypeScript file example checks the first record after a second create. The Rust relational example races SQLite connections. None of these lookups runs a command for you.
 
 The 16 npm checks run inside a separate [Node.js consumer](https://github.com/fjellgrunn/example-node). The other 63 point into the implementation’s own repository. A lookup is always marked `reference-only`. Check your installed version, run the case in isolation and carry out the proposed application test separately.
+
+For `@fjell/lib-sequelize`, `evidence.version` identifies the selected package (5.3.0). The pinned Node.js Lab used 5.2.1. Its `consumer` object records the version, integrity and source for that check. Reproduce a check against your installed version before relying on the result.
 
 ## Use the agent tools
 
@@ -114,7 +114,7 @@ All four tools are read-only. Send operation codes only. Never send records, pat
 
 ## Why the whole key matters
 
-Ask Navigator for `transfer` and `answers`. In the separate [Database Crossing lab](https://github.com/fjellgrunn/example-crossing/tree/v0.1.0), both clubs have a registration zero. A join on the number alone credits each goal twice. A valid foreign key can still credit the wrong club. Use the [receipt](https://github.com/fjellgrunn/example-crossing/blob/v0.1.0/fixtures/expected.json) to turn those two mistakes into acceptance checks.
+Use `transfer` and `answers` to compare records before and after migration. A join on the local ID alone can duplicate rows when two parents each contain entry 0. Compare counts, complete keys and exact query results. The [Database Crossing example](https://github.com/fjellgrunn/example-crossing/tree/v0.1.0) includes a [reference result](https://github.com/fjellgrunn/example-crossing/blob/v0.1.0/fixtures/expected.json) for this check.
 
 The linked lab is in Python. The questions and the 27 synthetic Items also work as design inputs for Rust or TypeScript. The exercise uses an application-specific SQL mapping and a separate MongoDB adapter. It does not provide a transaction across stores.
 
@@ -125,6 +125,8 @@ This source release has **29 roles, 79 implementations and 13 related projects**
 The [operation table](docs/playbooks.md) records demonstrated guarantees. An unlisted capability may be possible in the underlying database. Treat it as unverified here. Selection never substitutes one database for an explicitly chosen one or treats a language-specific UI as a server library. If you request a database without naming any storage operation, Navigator checks a point read.
 
 The catalog is a snapshot. Verify release and dependency status again before adoption. Matchday and the Streamlit example document an open [Pillow advisory](https://github.com/advisories/GHSA-rr9w-vmjp-9cg9). The Rust DuckDB project describes its transitive chrono maintenance warning.
+
+This catalog retains Sync 0.1.0 for its portable examples. For Sync 0.2.0, query observation, placement and the application MCP adapter, use the [versioned guide reader](https://github.com/fjellgrunn/agent-guides). These newer operations are outside the selector’s capability matrix.
 
 ## Read the dependency check
 

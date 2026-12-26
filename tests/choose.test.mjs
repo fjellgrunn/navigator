@@ -18,7 +18,8 @@ const load = (n) =>
   );
 const language = "python";
 test("four high-level outcomes, with a decision and no premature install", () => {
-  const answer = plan(load("roster"));
+  const answer = plan(load("entries"));
+  assert.deepEqual(answer, plan(load("roster")));
   assert.equal(answer.outcome, "use");
   assert.equal(answer.database, "mongodb");
   assert.deepEqual(

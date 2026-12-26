@@ -7,9 +7,9 @@ description: Decide whether a data boundary needs Fjell. Use when a project move
 
 ## Start with the failure
 
-Write one concrete sentence. “A stale roster edit must never move a goal to the other team’s registration zero.” Find the language, authoritative store, release policy and required operations in the project’s public interfaces. A single local value may need no library.
+Write one concrete sentence. “A stale update to entry 0 under A must fail without modifying A or B.” Find the language, authoritative store, release policy and required operations in the project’s public interfaces. A single local value may need no library.
 
-Model the independent identity as a primary Item. Model a record that needs its owner to be identified as a contained Item. Its location list starts at the immediate parent. A player referenced from a registration keeps an independent key. Authorize that link separately.
+Model the independent identity as a primary Item. Model a record that needs its owner to be identified as a contained Item. Its location list starts at the immediate parent. An invoice referenced by an entry keeps an independent key. Authorize that link separately.
 
 ## Select
 

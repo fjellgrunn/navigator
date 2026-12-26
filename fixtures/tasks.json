@@ -1,6 +1,6 @@
 [
   {
-    "task": "Only the score of a local game is stored. It never leaves the device.",
+    "task": "Keep one numeric preference on this device only.",
     "request": {
       "language": "rust",
       "goals": [
@@ -11,7 +11,7 @@
     "repositories": []
   },
   {
-    "task": "Keep Harbor and Summit registration zero separate.",
+    "task": "Distinguish entry 0 under two different accounts.",
     "request": {
       "language": "python",
       "goals": [
@@ -53,7 +53,7 @@
     ]
   },
   {
-    "task": "A Python coach needs direct child pages, stale edit rejection and shared bytes.",
+    "task": "A Python application needs direct child pages, stale edit rejection and shared bytes.",
     "request": {
       "language": "python",
       "goals": [
@@ -86,7 +86,7 @@
     "database": "redis"
   },
   {
-    "task": "Read a stable goal total from a closed set.",
+    "task": "Read a stable sum of amounts from a closed set.",
     "request": {
       "language": "typescript",
       "goals": [
@@ -135,7 +135,7 @@
     "repositories": []
   },
   {
-    "task": "A team wants a native PostgreSQL read and an authenticated Rust endpoint.",
+    "task": "The service needs a native PostgreSQL read and an authenticated Rust endpoint.",
     "request": {
       "language": "rust",
       "goals": [

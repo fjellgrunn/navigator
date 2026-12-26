@@ -1,4 +1,4 @@
-# Using @fjell/navigator 0.4.0 with an agent
+# Using @fjell/navigator 0.5.0 with an agent
 
 A feature request can span several libraries. Compare a small set of goals against the implementations and release channels actually available.
 
